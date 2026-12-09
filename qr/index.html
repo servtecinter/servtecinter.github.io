@@ -97,7 +97,7 @@
         temporizador = setTimeout(mostrarBoton, 6000);
 
         var script = document.createElement("script");
-        script.src = ENDPOINT + "?slot=" + encodeURIComponent(slot) + "&format=json&callback=qrCb";
+        script.src = ENDPOINT + "?slot=" + encodeURIComponent(slot) + "&format=json&callback=qrCb&_=" + Date.now();
         script.onerror = function () { /* el temporizador muestra el botón */ };
         document.head.appendChild(script);
       })();
