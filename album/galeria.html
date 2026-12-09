@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Álbum del evento — TorreSZStore</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #14100d;
+    color: #f3e9d7;
+    min-height: 100vh;
+    padding: 28px 16px 48px;
+    text-align: center;
+  }
+  .adorno { color: #c9a45c; letter-spacing: 6px; font-size: 14px; margin-bottom: 12px; }
+  h1 { font-size: 30px; font-weight: normal; line-height: 1.25; margin-bottom: 6px; }
+  .fecha { color: #c9a45c; font-size: 16px; margin-bottom: 8px; }
+  .conteo { color: #b8a888; font-size: 15px; margin-bottom: 24px; }
+  .cuadricula {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .foto {
+    border: 1px solid rgba(201,164,92,0.45);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.04);
+    cursor: pointer;
+  }
+  .foto img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+  }
+  .foto .quien {
+    padding: 8px 6px;
+    font-size: 13px;
+    color: #e8dcc4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #mensaje { font-size: 17px; color: #b8a888; line-height: 1.6; margin-top: 30px; }
+  .enlace-subir {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 14px 28px;
+    color: #14100d;
+    background: linear-gradient(180deg, #e3c37e, #c9a45c);
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 17px;
+  }
+  .pie { margin-top: 34px; font-size: 13px; color: #8a7a5f; letter-spacing: 1px; }
+
+  /* Vista grande */
+  #visor {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.94);
+    z-index: 50;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  #visor img { max-width: 100%; max-height: 82vh; border-radius: 10px; }
+  #visor .quien-grande { margin-top: 14px; font-size: 17px; color: #e8dcc4; }
+  #visor .cerrar {
+    position: absolute;
+    top: 16px; right: 20px;
+    font-size: 34px;
+    color: #c9a45c;
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  /* Slideshow para pantalla del salón */
+  body.slideshow { padding: 0; background: #000; overflow: hidden; }
+  body.slideshow .encabezado, body.slideshow .cuadricula,
+  body.slideshow .enlace-subir, body.slideshow .pie { display: none; }
+  #pantalla {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  body.slideshow #pantalla { display: flex; }
+  #pantalla img {
+    max-width: 100vw;
+    max-height: 92vh;
+    transition: opacity 0.8s ease;
+  }
+  #pantalla .quien-pantalla {
+    color: #c9a45c;
+    font-size: 22px;
+    margin-top: 10px;
+    min-height: 28px;
+  }
+</style>
+</head>
+<body>
+  <div class="encabezado">
+    <div class="adorno">✦ ✦ ✦</div>
+    <h1 id="nombre-evento">Álbum del evento</h1>
+    <div class="fecha" id="fecha-evento"></div>
+    <div class="conteo" id="conteo"></div>
+  </div>
+
+  <div class="cuadricula" id="cuadricula"></div>
+  <div id="mensaje">Cargando el álbum…</div>
+  <a class="enlace-subir" id="link-subir" href="#">📸 Subir mis fotos</a>
+  <div class="pie">ÁLBUM QR · TORRESZSTORE</div>
+
+  <div id="visor">
+    <button class="cerrar" id="visor-cerrar" aria-label="Cerrar">×</button>
+    <img id="visor-img" alt="Foto del evento">
+    <div class="quien-grande" id="visor-quien"></div>
+  </div>
+
+  <div id="pantalla">
+    <img id="pantalla-img" alt="Foto del evento">
+    <div class="quien-pantalla" id="pantalla-quien"></div>
+  </div>
+
+<script>
+// ============================================================
+// CONFIGURACIÓN: pegar aquí la URL /exec del Apps Script
+// (la limpia, sin el segmento /u/N/).
+var EXEC_URL = "PEGAR_AQUI_URL_EXEC";
+// ============================================================
+
+var params = new URLSearchParams(location.search);
+var EVENTO = (params.get('evento') || '').trim();
+var SLIDESHOW = params.get('slideshow') === '1';
+if (SLIDESHOW) document.body.classList.add('slideshow');
+
+document.getElementById('link-subir').href =
+  'index.html?evento=' + encodeURIComponent(EVENTO);
+
+var fotosActuales = [];
+var idsMostrados = {};
+var indicePantalla = 0;
+
+function miniatura(id) {
+  return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w600';
+}
+function grande(id) {
+  return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w1600';
+}
+
+// --- JSONP con cache-buster ---
+var jsonpContador = 0;
+function jsonp(url, cb) {
+  var nombre = 'albumCb' + (++jsonpContador);
+  var script = document.createElement('script');
+  var listo = false;
+  window[nombre] = function (datos) {
+    listo = true;
+    cb(null, datos);
+    delete window[nombre];
+    script.remove();
+  };
+  script.onerror = function () {
+    if (!listo) { cb(new Error('red')); delete window[nombre]; script.remove(); }
+  };
+  script.src = url + '&callback=' + nombre + '&_=' + Date.now();
+  document.body.appendChild(script);
+  setTimeout(function () {
+    if (!listo) { listo = true; cb(new Error('tiempo')); delete window[nombre]; script.remove(); }
+  }, 20000);
+}
+
+function pintarCuadricula() {
+  var cuadricula = document.getElementById('cuadricula');
+  var mensaje = document.getElementById('mensaje');
+  document.getElementById('conteo').textContent =
+    fotosActuales.length === 0 ? '' :
+    fotosActuales.length === 1 ? '1 foto compartida' :
+    fotosActuales.length + ' fotos compartidas';
+
+  if (fotosActuales.length === 0) {
+    mensaje.textContent = 'Aún no hay fotos. ¡Sé la primera persona en compartir una!';
+    return;
+  }
+  mensaje.textContent = '';
+
+  // Solo se agregan las fotos nuevas, sin recargar la página.
+  fotosActuales.forEach(function (foto) {
+    if (idsMostrados[foto.id]) return;
+    idsMostrados[foto.id] = true;
+    var div = document.createElement('div');
+    div.className = 'foto';
+    var img = document.createElement('img');
+    img.loading = 'lazy';
+    img.src = miniatura(foto.id);
+    img.alt = 'Foto de ' + (foto.invitado || 'invitado');
+    var quien = document.createElement('div');
+    quien.className = 'quien';
+    quien.textContent = foto.invitado || 'Invitado';
+    div.appendChild(img);
+    div.appendChild(quien);
+    div.addEventListener('click', function () { abrirVisor(foto); });
+    // Las más recientes van primero.
+    if (cuadricula.firstChild) cuadricula.insertBefore(div, cuadricula.firstChild);
+    else cuadricula.appendChild(div);
+  });
+}
+
+function abrirVisor(foto) {
+  document.getElementById('visor-img').src = grande(foto.id);
+  document.getElementById('visor-quien').textContent = foto.invitado || 'Invitado';
+  document.getElementById('visor').style.display = 'flex';
+}
+function cerrarVisor() {
+  document.getElementById('visor').style.display = 'none';
+  document.getElementById('visor-img').src = '';
+}
+document.getElementById('visor-cerrar').addEventListener('click', cerrarVisor);
+document.getElementById('visor').addEventListener('click', function (e) {
+  if (e.target === this) cerrarVisor();
+});
+
+// --- Slideshow: foto completa cada 5 segundos ---
+function avanzarPantalla() {
+  if (!SLIDESHOW || fotosActuales.length === 0) return;
+  var foto = fotosActuales[indicePantalla % fotosActuales.length];
+  indicePantalla++;
+  var img = document.getElementById('pantalla-img');
+  img.style.opacity = '0';
+  setTimeout(function () {
+    img.src = grande(foto.id);
+    document.getElementById('pantalla-quien').textContent = foto.invitado || '';
+    img.onload = function () { img.style.opacity = '1'; };
+  }, 400);
+}
+
+function cargar() {
+  if (!EVENTO) {
+    document.getElementById('mensaje').textContent = 'Este enlace no trae código de evento.';
+    return;
+  }
+  if (EXEC_URL.indexOf('PEGAR_AQUI') === 0) {
+    document.getElementById('mensaje').textContent = 'El álbum aún se está preparando.';
+    return;
+  }
+  jsonp(EXEC_URL + '?accion=fotos&evento=' + encodeURIComponent(EVENTO), function (err, datos) {
+    if (err) return; // se reintenta en el siguiente ciclo
+    if (!datos.ok) {
+      document.getElementById('mensaje').textContent = 'Este álbum no existe. Verifica el código QR.';
+      return;
+    }
+    document.getElementById('nombre-evento').textContent = datos.evento.nombre || 'Álbum del evento';
+    document.title = (datos.evento.nombre || 'Álbum del evento') + ' — TorreSZStore';
+    if (datos.evento.fecha) {
+      document.getElementById('fecha-evento').textContent = datos.evento.fecha;
+    }
+    fotosActuales = datos.fotos || [];
+    pintarCuadricula();
+  });
+}
+
+cargar();
+setInterval(cargar, 20000);          // se actualiza sola cada 20 s
+if (SLIDESHOW) setInterval(avanzarPantalla, 5000);
+</script>
+</body>
+</html>
