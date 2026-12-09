@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Redirección QR TorreSZStore</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: #111;
+        color: #fff;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .abriendo {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 0;
+        letter-spacing: 0.01em;
+      }
+      .marca {
+        margin-top: 14px;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.45);
+        letter-spacing: 0.08em;
+      }
+      #btnAbrir {
+        display: none;
+        margin-top: 32px;
+        min-height: 56px;
+        padding: 16px 48px;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #fff;
+        background: #c8102e;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        text-decoration: none;
+        line-height: 1.2;
+      }
+      #btnAbrir:active { background: #a50d26; }
+      body.fallback #btnAbrir { display: inline-block; }
+      body.fallback .abriendo { font-size: 1.15rem; font-weight: 500; }
+    </style>
+  </head>
+  <body>
+    <p class="abriendo" id="mensaje">Abriendo…</p>
+    <a id="btnAbrir" href="https://lnk.bio/torreSZStore">Abrir</a>
+    <p class="marca">TorreSZStore</p>
+
+    <script>
+      (function () {
+        var FALLBACK_URL = "https://lnk.bio/torreSZStore";
+        var ENDPOINT = "https://script.google.com/macros/s/AKfycbz1jWBM8ignHa2623o97B6KZO1DKRwTHkqhg68-J-sB3JqNEPG8CM6XqvRY-S-z2E0C/exec";
+        var resuelto = false;
+        var temporizador = null;
+
+        function mostrarBoton() {
+          if (resuelto) return;
+          resuelto = true;
+          if (temporizador) clearTimeout(temporizador);
+          document.getElementById("mensaje").textContent = "Toca para continuar";
+          document.body.classList.add("fallback");
+        }
+
+        var params = new URLSearchParams(window.location.search);
+        var slot = (params.get("slot") || params.get("s") || "").trim().toUpperCase();
+
+        if (!slot) {
+          mostrarBoton();
+          return;
+        }
+
+        window.qrCb = function (data) {
+          if (resuelto) return;
+          var destino = data && typeof data.destino === "string" ? data.destino.trim() : "";
+          if (/^https?:\/\//i.test(destino)) {
+            resuelto = true;
+            if (temporizador) clearTimeout(temporizador);
+            window.location.replace(destino);
+          } else {
+            mostrarBoton();
+          }
+        };
+
+        temporizador = setTimeout(mostrarBoton, 6000);
+
+        var script = document.createElement("script");
+        script.src = ENDPOINT + "?slot=" + encodeURIComponent(slot) + "&format=json&callback=qrCb";
+        script.onerror = function () { /* el temporizador muestra el botón */ };
+        document.head.appendChild(script);
+      })();
+    </script>
+  </body>
+</html>
