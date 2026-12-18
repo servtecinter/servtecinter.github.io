@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galería Pantalla Viva · Los Boneless de la Granja</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#fff;font-family:system-ui,Arial,sans-serif}
+header{padding:22px 18px 14px;text-align:center;background:radial-gradient(circle at 50% 0,#4a1018,#111 72%)}
+h1{margin:0;font-size:clamp(24px,6vw,40px)}h1 span{color:#f5c518}
+.sub{color:#ddd;margin:8px auto 0;max-width:640px;line-height:1.45}
+.barra{position:sticky;top:0;z-index:3;background:rgba(17,17,17,.96);padding:12px 14px;border-bottom:1px solid #333}
+input{width:100%;max-width:720px;display:block;margin:auto;padding:13px 15px;border-radius:14px;border:1px solid #555;background:#1d1d1d;color:#fff;font-size:16px}
+#estado{text-align:center;color:#ccc;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px;padding:16px;max-width:1100px;margin:auto}
+.card{background:#1d1d1d;border:1px solid #333;border-radius:18px;overflow:hidden}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#000}
+.info{padding:11px}.nombre{font-weight:900;overflow-wrap:anywhere}.meta{color:#bbb;font-size:13px;margin:4px 0 10px}
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+a.btn{display:block;text-align:center;text-decoration:none;font-weight:900;border-radius:11px;padding:10px 6px}
+.ver{background:#333;color:#fff}.descargar{background:#f5c518;color:#111}
+footer{text-align:center;color:#999;font-size:13px;padding:8px 18px 28px;line-height:1.5}
+</style></head><body>
+<header>
+<h1>📸 Galería <span>Pantalla Viva</span></h1>
+<p class="sub">Los Boneless de la Granja · Fotos aprobadas de los últimos 30 días. Busca tu foto y descárgala.</p>
+</header>
+<div class="barra"><input id="buscar" type="search" placeholder="Buscar por nombre, mesa o fecha…" aria-label="Buscar fotos"></div>
+<div id="estado">Cargando fotos aprobadas…</div>
+<main id="grid" class="grid" aria-live="polite"></main>
+<footer>Solo aparecen fotos aprobadas por el negocio. Las fotos se retiran de esta galería después de 30 días.<br>Galería Pantalla Viva v1 · modo prueba</footer>
+<script>
+/* Galería Pantalla Viva v1 (2026-12-16): consume el mismo /exec de
+   Boneless con ?action=pantalla_aprobadas&galeria=1. El servidor ya
+   filtra SOLO aprobadas de los últimos 30 días; esta página nunca
+   pide pendientes ni rechazadas y no lleva PIN. */
+var CONFIG={GOOGLE_SCRIPT_URL:"https://script.google.com/macros/s/AKfycbyC0Nh-7wIa-LubSyjLsSdVisbqgKLWF2EclwJXEthqZc2GA8gTiKkvlSMAVUm2pT8Z/exec"};
+var fotos=[];
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function normalizar(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function pintar(){
+  var q=normalizar(document.getElementById("buscar").value.trim());
+  var lista=fotos.filter(function(f){
+    if(!q)return true;
+    return normalizar([f.nombre,f.mesa,f.fecha,f.sucursal].join(" ")).indexOf(q)>-1;
+  });
+  var grid=document.getElementById("grid"), estado=document.getElementById("estado");
+  if(!lista.length){
+    grid.innerHTML="";
+    estado.textContent=fotos.length?"No encontré fotos con esa búsqueda.":"Todavía no hay fotos aprobadas en la galería.";
+    return;
+  }
+  estado.textContent=lista.length+(lista.length===1?" foto aprobada":" fotos aprobadas");
+  grid.innerHTML=lista.map(function(f){
+    var id=encodeURIComponent(f.archivoId||"");
+    var titulo=f.nombre?esc(f.nombre):"Foto Pantalla Viva";
+    var meta=[f.mesa?"Mesa "+esc(f.mesa):"",esc(f.fecha||""),esc(f.sucursal||"")].filter(Boolean).join(" · ");
+    return '<article class="card">'
+      +'<a href="https://drive.google.com/thumbnail?id='+id+'&sz=w1600" target="_blank" rel="noopener"><img loading="lazy" src="https://drive.google.com/thumbnail?id='+id+'&sz=w700" alt="'+titulo+'"></a>'
+      +'<div class="info"><div class="nombre">'+titulo+'</div><div class="meta">'+meta+'</div>'
+      +'<div class="acciones"><a class="btn ver" href="https://drive.google.com/thumbnail?id='+id+'&sz=w1600" target="_blank" rel="noopener">Ver grande</a>'
+      +'<a class="btn descargar" href="https://drive.google.com/uc?export=download&id='+id+'" target="_blank" rel="noopener">⬇ Descargar</a></div></div></article>';
+  }).join("");
+}
+document.getElementById("buscar").addEventListener("input",pintar);
+fetch(CONFIG.GOOGLE_SCRIPT_URL+"?action=pantalla_aprobadas&galeria=1&_="+Date.now())
+  .then(function(r){if(!r.ok)throw new Error("http");return r.json()})
+  .then(function(d){
+    if(!d||!d.ok||!Array.isArray(d.fotos))throw new Error("respuesta");
+    fotos=d.fotos.filter(function(f){return f&&f.archivoId});
+    pintar();
+  })
+  .catch(function(){
+    document.getElementById("estado").textContent="No pude cargar la galería. Revisa tu internet e inténtalo otra vez.";
+  });
+</script></body></html>

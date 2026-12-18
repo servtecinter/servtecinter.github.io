@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pantalla Viva · Los Boneless de la Granja</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,Arial,sans-serif;overflow:hidden;cursor:none}
+#escenario{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1.2s ease;background:#000}
+.slide.activa{opacity:1}
+.slide img{width:100%;height:100%;object-fit:contain}
+.promo{flex-direction:column;text-align:center;padding:6vh 8vw;background:radial-gradient(circle at 50% 35%,#3a0d12,#000 72%)}
+.promo .logo{font-size:5.2vmin;font-weight:900;letter-spacing:.02em;color:#f5c518}
+.promo .grande{font-size:8.5vmin;font-weight:900;line-height:1.08;margin:3vh 0}
+.promo .chico{font-size:3.6vmin;color:#eee;max-width:80vw}
+.promo .ejemplo{margin-top:3vh;font-size:2.4vmin;color:#bbb;border:2px solid #666;border-radius:999px;padding:.6em 1.2em}
+#pie{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:2.2vmin 3.5vmin;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:3vmin;font-weight:800;z-index:5}
+#pie .marca{color:#f5c518}
+#pie .cta{color:#fff}
+</style></head><body>
+<div id="escenario"></div>
+<div id="pie"><span class="marca">Los Boneless de la Granja</span><span class="cta">📸 Sube tu foto desde el menú de tu mesa y sal en pantalla</span></div>
+<script>
+/* Pantalla Viva · TV/kiosco v1 (2026-12-16): SOLO fotos APROBADAS en
+   comandera. Refresco cada 20 s, cada foto 6 s, promo de Ejemplo
+   intercalada cada 4 fotos. Sin controles visibles. */
+var CONFIG={GOOGLE_SCRIPT_URL:"https://script.google.com/macros/s/AKfycbyC0Nh-7wIa-LubSyjLsSdVisbqgKLWF2EclwJXEthqZc2GA8gTiKkvlSMAVUm2pT8Z/exec",NEGOCIO:"Los Boneless de la Granja",SEGUNDOS_POR_FOTO:6,PROMO_CADA:4};
+var PROMOS=[
+ {grande:"📸 Sal en nuestras pantallas",chico:"Sube la foto de tu platillo desde el menú de tu mesa."},
+ {grande:"🍗 Boneless recién hechos",chico:"Pregunta por las promos del día en caja."},
+ {grande:"⭐ Junta tus visitas",chico:"Pregunta por tu tarjeta de lealtad en caja."}
+];
+var fotos=[],indice=0,desdePromo=0,promoIdx=0,actual=null;
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function mostrar(html){
+  var esc2=document.getElementById("escenario");
+  var d=document.createElement("div"); d.className="slide"; d.innerHTML=html;
+  esc2.appendChild(d);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add("activa");});});
+  if(actual){var viejo=actual; setTimeout(function(){if(viejo.parentNode)viejo.remove();},1400);}
+  actual=d;
+}
+function mostrarPromo(){
+  var p=PROMOS[promoIdx%PROMOS.length]; promoIdx++;
+  mostrar('<div class="promo" style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%">'
+    +'<div class="logo">'+esc(CONFIG.NEGOCIO)+'</div>'
+    +'<div class="grande">'+esc(p.grande)+'</div>'
+    +'<div class="chico">'+esc(p.chico)+'</div>'
+    +'<div class="ejemplo">Promo de Ejemplo · texto por confirmar por el negocio</div></div>');
+}
+function siguiente(){
+  if(!fotos.length||desdePromo>=CONFIG.PROMO_CADA){desdePromo=0;mostrarPromo();return;}
+  var f=fotos[indice%fotos.length]; indice++; desdePromo++;
+  var pieFoto=(f.nombre?esc(f.nombre):"")+(f.mesa?" · Mesa "+esc(f.mesa):"");
+  mostrar('<img src="https://drive.google.com/thumbnail?id='+encodeURIComponent(f.archivoId)+'&sz=w1600" alt="">'
+    +(pieFoto?'<div style="position:absolute;left:3.5vmin;bottom:9vmin;background:rgba(0,0,0,.65);border-radius:14px;padding:1.2vmin 2.2vmin;font-size:3.4vmin;font-weight:900">'+pieFoto+'</div>':""));
+}
+function cargar(){
+  fetch(CONFIG.GOOGLE_SCRIPT_URL+"?action=pantalla_aprobadas&_="+Date.now())
+    .then(function(r){return r.json();})
+    .then(function(d){if(d&&d.ok&&Array.isArray(d.fotos))fotos=d.fotos;})
+    .catch(function(){/* sin internet: sigue con lo que ya tenía */});
+}
+cargar(); setInterval(cargar,20000);
+siguiente(); setInterval(siguiente,CONFIG.SEGUNDOS_POR_FOTO*1000);
+document.addEventListener("click",function(){
+  if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){});
+});
+</script></body></html>
