@@ -35,7 +35,32 @@
 .reorder-box small{display:block;color:var(--muted)}
 #tipCustom{margin-top:8px}
 
-.aviso-config{background:#fff3cd;color:#664d03;border:1px solid #ffecb5;border-radius:12px;padding:10px 14px;font-weight:700;margin:14px 0}</style><style>.hero-photo:has(img[hidden]){display:none}</style><style>[hidden]{display:none!important}</style></head>
+.aviso-config{background:#fff3cd;color:#664d03;border:1px solid #ffecb5;border-radius:12px;padding:10px 14px;font-weight:700;margin:14px 0}</style><style>.hero-photo:has(img[hidden]){display:none}</style><style>[hidden]{display:none!important}</style>
+<style>
+/* v5 confirmar visible (2026-12-17): la hoja manda, las barras no tapan. */
+body.hoja-abierta #avisosMesaBar,body.hoja-abierta .sticky-bar{display:none!important}
+.overlay{z-index:10002}
+.sheet{max-height:100dvh;height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:0}
+@media(min-width:640px){.sheet{height:auto;max-height:92dvh}}
+.sheet-footer{position:sticky;bottom:0;background:var(--surface);border-top:2px solid var(--line);padding:10px 0 calc(12px + env(safe-area-inset-bottom));margin-top:12px;z-index:3}
+.sheet-footer .totals{margin:0 0 8px}
+.sheet-actions{position:sticky;bottom:0;background:var(--surface);padding:10px 0 calc(12px + env(safe-area-inset-bottom));z-index:3}
+.sheet-footer .sheet-actions{position:static;padding:0}
+.field input,.field select,.field textarea{font-size:16px}
+#branchSeg{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+#branchSeg button{white-space:normal;min-width:0;line-height:1.25}
+.seg{flex-wrap:wrap}.seg button{min-width:0}
+.cart-item{border-bottom:1px dashed var(--line);padding:10px 0}
+.cart-item .cart-line{border-bottom:0;padding:0}
+.extras-btn{width:100%;margin-top:8px;border:2px dashed var(--pink);background:var(--surface2);color:var(--ink);border-radius:12px;padding:10px 12px;font-weight:900;cursor:pointer;font-family:'Nunito',sans-serif;text-align:left}
+.extras-elegidos{font-weight:800;color:var(--pink-dark);margin-top:6px;font-size:.92rem}
+.extras-box{margin-top:8px}
+.extras-chips{display:flex;flex-wrap:wrap;gap:6px}
+.extra-chip{border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--surface);color:var(--ink);cursor:pointer;font-size:.92rem;font-weight:700;font-family:'Nunito',sans-serif;min-height:40px}
+.extra-chip[aria-pressed="true"]{background:#1a7f37;border-color:#1a7f37;color:#fff}
+.extras-nota{color:var(--muted);font-weight:700;font-size:.85rem;margin:7px 0 0}
+</style>
+</head>
 
 <body>
 <header class="topnav"><div class="wrap">
@@ -108,9 +133,9 @@
 <div class="field"><label for="nameInput">Tu nombre</label><input id="nameInput" type="text" placeholder="¿A nombre de quién va el pedido?" autocomplete="name" /></div>
 <div class="field"><label for="phoneInput">Tu teléfono</label><input id="phoneInput" type="tel" placeholder="Ej. 81 1234 5678" autocomplete="tel" /></div>
 <div class="field field-comments"><label for="notesInput">Agregar comentarios</label><textarea id="notesInput" rows="3" placeholder="Ej. sin cebolla, salsa habanero aparte, bolsitas extra…"></textarea><p class="comments-hint">Escribe aquí cualquier detalle: sabor de Joya, bolsitas de salsa extra, etc. La tortilla (harina/maíz) se elige en cada taco del menú.</p></div>
-<div class="totals"><span>Subtotal: <b id="sheetSubtotal">$0.00</b></span><span id="sheetShipRow" hidden>Envío: <b>$40.00</b></span><span id="sheetDescRow" hidden>Descuento combos: <b>-$0.00</b></span><span id="sheetTipRow" hidden>Propina: <b>$0.00</b></span><span class="grand">Total: <b id="sheetTotal">$0.00</b></span></div>
+<div class="sheet-footer"><div class="totals"><span>Subtotal: <b id="sheetSubtotal">$0.00</b></span><span id="sheetShipRow" hidden>Envío: <b>$40.00</b></span><span id="sheetDescRow" hidden>Descuento combos: <b>-$0.00</b></span><span id="sheetTipRow" hidden>Propina: <b>$0.00</b></span><span class="grand">Total: <b id="sheetTotal">$0.00</b></span></div>
 <p class="err" id="cartErr"></p>
-<div class="sheet-actions"><button class="btn btn-outline" id="closeCartBtn">Seguir viendo</button><button class="btn btn-wa" id="confirmBtn">Confirmar pedido</button></div>
+<div class="sheet-actions"><button class="btn btn-outline" id="closeCartBtn">Seguir viendo</button><button class="btn btn-wa" id="confirmBtn">Confirmar pedido</button></div></div>
 </div></div>
 <div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-label="Confirmar pedido"><div class="sheet">
 <h3>¿Todo correcto?</h3><p class="sub" id="confirmSub">Este es el mensaje que se enviará al WhatsApp del negocio:</p>
@@ -396,6 +421,7 @@ var CONFIG = {
 };
 /* ===== Fin de CONFIG: de aquí para abajo no se edita por cliente ===== */
 var LINK_BIO = CONFIG.linkBio;
+var LINK_BIO_VALIDO = !!LINK_BIO && LINK_BIO.indexOf("PLACEHOLDER") === -1;
 var GOOGLE_SCRIPT_URL = CONFIG.googleScriptUrl;
 var RED_EXEC_URL = CONFIG.redExecUrl;
 var COSTO_ENVIO = CONFIG.costoEnvio;
@@ -411,6 +437,50 @@ CONFIG.sucursales.forEach(function (s) {
 });
 var branch = CONFIG.sucursales[0].id;
 var cart = {}, activeCat = "todo", delivery = "recoger";
+/* v5: salsas/toppings/adicionales POR PRODUCTO (2026-12-17).
+   Sin precios inventados: van en el texto del pedido y en notas,
+   disponibilidad y costo por confirmar, como los chips globales v4. */
+var EXTRAS_OPCIONES = ["Salsa Búfalo", "Salsa BBQ", "Salsa Barbecue Hot", "Salsa Mango Habanero", "Salsa Tóxica", "Salsa Spicy Lemon", "Ranch extra", "Papas extra", "Queso extra", "Tocino extra", "Sin picante", "Extra picante"];
+var extrasPorProducto = {};
+var extrasAbiertos = {};
+function extrasDe(id) { return (extrasPorProducto[id] || []).slice(); }
+function resumenExtrasTexto() {
+  var partes = [];
+  Object.keys(cart).forEach(function (id) {
+    var ex = extrasDe(id); if (!ex.length) return;
+    var p = productById(id);
+    partes.push((p ? p.name : id) + ": " + ex.join(", "));
+  });
+  return partes.length ? "Salsas/toppings/adicionales por producto: " + partes.join(" · ") : "";
+}
+function notasPedido() {
+  var partes = [];
+  if (delivery === "mesa") partes.push("Mesa " + (byId("mesaInput").value.trim() || "sin número"));
+  var ex = resumenExtrasTexto(); if (ex) partes.push(ex);
+  var notas = byId("notesInput").value.trim(); if (notas) partes.push(notas);
+  return partes.join(" · ");
+}
+document.addEventListener("click", function (e) {
+  var tog = e.target.closest("[data-extras-toggle]");
+  if (tog) {
+    var tid = tog.getAttribute("data-extras-toggle");
+    extrasAbiertos[tid] = !extrasAbiertos[tid];
+    renderCartLines();
+    return;
+  }
+  var chip = e.target.closest("[data-extra-chip]");
+  if (chip) {
+    var pid = chip.getAttribute("data-extra-product");
+    var nombre = chip.getAttribute("data-extra-chip");
+    var lista = extrasPorProducto[pid] || (extrasPorProducto[pid] = []);
+    var i = lista.indexOf(nombre);
+    if (i >= 0) lista.splice(i, 1); else lista.push(nombre);
+    if (!lista.length) delete extrasPorProducto[pid];
+    extrasAbiertos[pid] = true;
+    renderCartLines();
+  }
+});
+
 var money = function (n) { return "$" + Number(n).toFixed(2); };
 var byId = function (id) { return document.getElementById(id); };
 function escTxt(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -561,24 +631,24 @@ function cartSubtotal() { var s = 0; for (var k in cart) { var p = productById(k
 var tabsEl = byId("catTabs");
 function renderTabs() { tabsEl.innerHTML = ""; CATS.forEach(function (c) { var b = document.createElement("button"); b.type = "button"; b.className = "tab" + (activeCat === c.id ? " active" : ""); b.textContent = c.label; b.setAttribute("role", "tab"); b.addEventListener("click", function () { activeCat = c.id; renderTabs(); renderProducts(); }); tabsEl.appendChild(b); }); }
 function renderProducts() { var q = (byId("searchInput").value || "").toLowerCase().trim(), grid = byId("productGrid"); grid.innerHTML = ""; var shown = 0; PRODUCTS.forEach(function (p) { if (activeCat !== "todo" && p.cat !== activeCat) return; if (q && p.name.toLowerCase().indexOf(q) === -1 && (p.desc || "").toLowerCase().indexOf(q) === -1) return; shown++; var card = document.createElement("article"); card.className = "card" + (esAgotado(p) ? " agotado" : ""); var html = ""; if (p.img) html += '<img class="ph" src="' + escTxt(p.img) + '" alt="' + escTxt(p.alt || p.name) + '" />'; html += '<div class="body">' + (esAgotado(p) ? '<span class="badge-agotado">Agotado</span>' : '') + '<h3>' + escTxt(p.name) + '</h3><p class="desc">' + escTxt(p.desc || "") + "</p>"; html += '<div class="price-row"><span class="price">' + money(p.price) + "</span>"; var qty = cart[p.id] || 0; if (esAgotado(p)) html += '<button type="button" class="add-btn" disabled>Agotado</button>'; else if (qty > 0) html += '<span class="qty-ctrl show"><button type="button" data-dec="' + escTxt(p.id) + '" aria-label="Quitar uno">−</button><b>' + qty + '</b><button type="button" data-inc="' + escTxt(p.id) + '" aria-label="Agregar uno">+</button></span>'; else html += '<button type="button" class="add-btn" data-inc="' + escTxt(p.id) + '">Agregar</button>'; html += "</div></div>"; card.innerHTML = html; grid.appendChild(card); }); byId("emptyNote").hidden = shown > 0; updateTotals(); }
-function changeQty(id, delta) { if (delta > 0) { var _p = productById(id); if (_p && esAgotado(_p)) return; } var q = (cart[id] || 0) + delta; if (q <= 0) delete cart[id]; else cart[id] = q; renderProducts(); renderCartLines(); }
+function changeQty(id, delta) { if (delta > 0) { var _p = productById(id); if (_p && esAgotado(_p)) return; } var q = (cart[id] || 0) + delta; if (q <= 0) { delete cart[id]; delete extrasPorProducto[id]; delete extrasAbiertos[id]; } else cart[id] = q; renderProducts(); renderCartLines(); }
 document.addEventListener("click", function (e) { var inc = e.target.closest("[data-inc]"); if (inc) { changeQty(inc.getAttribute("data-inc"), 1); return; } var dec = e.target.closest("[data-dec]"); if (dec) { changeQty(dec.getAttribute("data-dec"), -1); return; } var combo = e.target.closest("[data-combo]"); if (combo) { var c = null; COMBOS.forEach(function (x) { if (x.id === combo.getAttribute("data-combo")) c = x; }); if (c) { c.items.forEach(function (it) { var _pp = productById(it.id); if (_pp && esAgotado(_pp)) return; cart[it.id] = (cart[it.id] || 0) + it.cant; }); renderProducts(); renderCartLines(); } return; } var add = e.target.closest("[data-add]"); if (add) { changeQty(add.getAttribute("data-add"), 1); byId("pedir").scrollIntoView({ behavior: "smooth" }); return; } });
 byId("searchInput").addEventListener("input", renderProducts);
 function actualizarEntrega() { var sub = cartSubtotal(), ok = sub >= MINIMO_DOMICILIO, seg = byId("deliverySeg"), btn = seg ? seg.querySelector('[data-delivery="domicilio"]') : null, hint = byId("deliveryHint"); if (!btn) return; if (!ok) { if (delivery === "domicilio") { delivery = "recoger"; var btns = seg.querySelectorAll("button"); for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", btns[i].getAttribute("data-delivery") === "recoger"); byId("addressField").hidden = true; } btn.disabled = true; btn.classList.remove("disponible"); } else { btn.disabled = false; btn.classList.add("disponible"); } if (hint) hint.textContent = ok ? (delivery === "domicilio" ? "Envío a domicilio: " + money(COSTO_ENVIO) + " · " + CONFIG.zonaEntrega : "Envío a domicilio disponible · " + money(COSTO_ENVIO) + " · " + CONFIG.zonaEntrega) : "Te faltan $" + (MINIMO_DOMICILIO - sub) + " en productos para envío a domicilio (mínimo $" + MINIMO_DOMICILIO + ")."; }
 function updateTotals() { actualizarEntrega(); actualizarTipField(); var c = cartCount(), s = cartSubtotal(), desc = comboDescuento(), env = (delivery === "domicilio" ? COSTO_ENVIO : 0), tip = (delivery === "domicilio" ? propina : 0), t = s - desc + env + tip; byId("barCount").textContent = c; byId("barSubtotal").textContent = money(s); byId("barTotal").textContent = money(t); byId("sheetSubtotal").textContent = money(s); byId("sheetTotal").textContent = money(t); var sr = byId("sheetShipRow"); sr.hidden = delivery !== "domicilio"; sr.innerHTML = "Envío: <b>" + money(COSTO_ENVIO) + "</b>"; var dr = byId("sheetDescRow"); if (dr) { dr.hidden = desc <= 0; dr.innerHTML = "Descuento combos: <b>-" + money(desc) + "</b>"; } var tr = byId("sheetTipRow"); if (tr) { tr.hidden = tip <= 0; tr.innerHTML = "Propina: <b>" + money(tip) + "</b>"; } var nt = byId("navTotal"); nt.textContent = "Total " + money(t); nt.disabled = c === 0; byId("stickyBar").classList.toggle("show", c > 0); renderSugerencias(); }
-function renderCartLines() { var box = byId("cartLines"); box.innerHTML = ""; var ids = Object.keys(cart); if (!ids.length) { box.innerHTML = '<p class="sub">Tu pedido está vacío. Agrega algo desde el menú.</p>'; updateTotals(); return; } ids.forEach(function (id) { var p = productById(id); if (!p) return; var line = document.createElement("div"); line.className = "cart-line"; line.innerHTML = '<span class="nm">' + escTxt(p.name) + "<small>" + money(p.price) + ' c/u</small></span><span class="qty-ctrl show"><button type="button" data-dec="' + escTxt(id) + '" aria-label="Quitar uno">−</button><b>' + cart[id] + '</b><button type="button" data-inc="' + escTxt(id) + '" aria-label="Agregar uno">+</button></span><b>' + money(p.price * cart[id]) + "</b>"; box.appendChild(line); }); updateTotals(); }
-function openCart() { renderCartLines(); byId("cartErr").textContent = ""; byId("cartOverlay").classList.add("open"); }
-function closeCart() { byId("cartOverlay").classList.remove("open"); }
+function renderCartLines() { var box = byId("cartLines"); box.innerHTML = ""; var ids = Object.keys(cart); if (!ids.length) { box.innerHTML = '<p class="sub">Tu pedido está vacío. Agrega algo desde el menú.</p>'; updateTotals(); return; } ids.forEach(function (id) { var p = productById(id); if (!p) return; var ex = extrasDe(id); var abierto = !!extrasAbiertos[id]; var item = document.createElement("div"); item.className = "cart-item"; var html = '<div class="cart-line"><span class="nm">' + escTxt(p.name) + "<small>" + money(p.price) + ' c/u</small></span><span class="qty-ctrl show"><button type="button" data-dec="' + escTxt(id) + '" aria-label="Quitar uno">−</button><b>' + cart[id] + '</b><button type="button" data-inc="' + escTxt(id) + '" aria-label="Agregar uno">+</button></span><b>' + money(p.price * cart[id]) + "</b></div>"; if (ex.length) html += '<div class="extras-elegidos">＋ ' + escTxt(ex.join(", ")) + "</div>"; html += '<button type="button" class="extras-btn" data-extras-toggle="' + escTxt(id) + '" aria-expanded="' + abierto + '">' + (abierto ? "▾" : "＋") + " Salsas / toppings / adicionales" + (ex.length ? " (" + ex.length + ")" : "") + "</button>"; if (abierto) { html += '<div class="extras-box"><div class="extras-chips">' + EXTRAS_OPCIONES.map(function (op) { var on = ex.indexOf(op) >= 0; return '<button type="button" class="extra-chip" data-extra-product="' + escTxt(id) + '" data-extra-chip="' + escTxt(op) + '" aria-pressed="' + on + '">' + escTxt(op) + "</button>"; }).join("") + '</div><p class="extras-nota">Se agregan a los comentarios de este producto. Disponibilidad y costo por confirmar.</p></div>'; } item.innerHTML = html; box.appendChild(item); }); updateTotals(); }
+function openCart() { renderCartLines(); byId("cartErr").textContent = ""; document.body.classList.add("hoja-abierta"); byId("cartOverlay").classList.add("open"); var _sh = byId("cartOverlay").querySelector(".sheet"); if (_sh) _sh.scrollTop = 0; }
+function closeCart() { byId("cartOverlay").classList.remove("open"); if (!byId("confirmOverlay").classList.contains("open")) document.body.classList.remove("hoja-abierta"); }
 byId("openCartBtn").addEventListener("click", openCart);
 byId("navTotal").addEventListener("click", function () { if (cartCount() > 0) openCart(); });
 byId("closeCartBtn").addEventListener("click", closeCart);
 byId("cartOverlay").addEventListener("click", function (e) { if (e.target === this) closeCart(); });
-byId("confirmOverlay").addEventListener("click", function (e) { if (e.target === this) { resetEnvio(); this.classList.remove("open"); } });
+byId("confirmOverlay").addEventListener("click", function (e) { if (e.target === this) { resetEnvio(); this.classList.remove("open"); document.body.classList.remove("hoja-abierta"); } });
 function segWire(id, cb) { var seg = byId(id); seg.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; var btns = seg.querySelectorAll("button"); for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active"); b.classList.add("active"); cb(b); }); }
 /* Mensaje de WhatsApp: link de redes PRIMERO, un saludo y el ticket
    solo, sin fences ``` ni detalles duplicados. */
-function buildMessage() { var lines = []; lines.push("Síguenos en nuestras redes: " + LINK_BIO); lines.push("Hola " + CONFIG.nombreNegocio + ", quiero hacer un pedido:"); lines.push(""); lines.push(generarTicketTexto(pedidoActualParaTicket())); return lines.join("\n"); }
-function logOrder() { if (!esExecValida(GOOGLE_SCRIPT_URL)) return; var now = new Date(), fecha = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mexico_City", day: "2-digit", month: "2-digit", year: "numeric" }).format(now), hora = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now), items = []; Object.keys(cart).forEach(function (id) { var p = productById(id); if (!p) return; items.push(cart[id] + " x " + p.name + " — " + money(p.price * cart[id])); }); var entregaTxt = (delivery === "domicilio" ? "A domicilio" : delivery === "mesa" ? "En mesa " + (byId("mesaInput").value.trim() || "sin número") : "Para recoger") + " · Sucursal: " + BRANCHES[branch].label; var payload = { tipo: "pedido", folio: pedidoActualParaTicket().folio, negocio: CONFIG.nombreNegocio, cliente: byId("nameInput").value.trim(), telefono: byId("phoneInput").value.trim(), direccion: delivery === "domicilio" ? byId("addressInput").value.trim() : delivery === "mesa" ? "Mesa " + (byId("mesaInput").value.trim() || "sin número") : "", entrega: entregaTxt, productos: items.join("\n"), subtotal: cartSubtotal(), envio: (delivery === "domicilio" ? COSTO_ENVIO : 0), total: totalPedido(), propina: (delivery === "domicilio" ? propina : 0), descuento_combos: comboDescuento(), pago: "", notas: (delivery === "mesa" ? "Mesa " + (byId("mesaInput").value.trim() || "sin número") + (byId("notesInput").value.trim() ? " · " : "") : "") + byId("notesInput").value.trim(), fecha: fecha, hora: hora }; try { fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); } catch (e) {} }
+function buildMessage() { var lines = []; if (LINK_BIO_VALIDO) lines.push("Síguenos en nuestras redes: " + LINK_BIO); lines.push("Hola " + CONFIG.nombreNegocio + ", quiero hacer un pedido:"); lines.push(""); lines.push(generarTicketTexto(pedidoActualParaTicket())); return lines.join("\n"); }
+function logOrder() { if (!esExecValida(GOOGLE_SCRIPT_URL)) return; var now = new Date(), fecha = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mexico_City", day: "2-digit", month: "2-digit", year: "numeric" }).format(now), hora = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now), items = []; Object.keys(cart).forEach(function (id) { var p = productById(id); if (!p) return; var _ex = extrasDe(id); items.push(cart[id] + " x " + p.name + (_ex.length ? " (＋ " + _ex.join(", ") + ")" : "") + " — " + money(p.price * cart[id])); }); var entregaTxt = (delivery === "domicilio" ? "A domicilio" : delivery === "mesa" ? "En mesa " + (byId("mesaInput").value.trim() || "sin número") : "Para recoger") + " · Sucursal: " + BRANCHES[branch].label; var payload = { tipo: "pedido", folio: pedidoActualParaTicket().folio, negocio: CONFIG.nombreNegocio, cliente: byId("nameInput").value.trim(), telefono: byId("phoneInput").value.trim(), direccion: delivery === "domicilio" ? byId("addressInput").value.trim() : delivery === "mesa" ? "Mesa " + (byId("mesaInput").value.trim() || "sin número") : "", entrega: entregaTxt, productos: items.join("\n"), subtotal: cartSubtotal(), envio: (delivery === "domicilio" ? COSTO_ENVIO : 0), total: totalPedido(), propina: (delivery === "domicilio" ? propina : 0), descuento_combos: comboDescuento(), pago: "", notas: notasPedido(), fecha: fecha, hora: hora }; try { fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); } catch (e) {} }
 /* Ticket térmico texto plano 80 mm = 48 caracteres por línea
    (rollo de 58 mm: cambiar TICKET_ANCHO a 32). */
 var TICKET_ANCHO = 48;
@@ -603,6 +673,7 @@ function generarTicketTexto(p) {
     var lineas = ticketEnvolver(it.cant + "x " + it.nombre, TICKET_ANCHO - 10);
     lineas.forEach(function (lin) { L.push(lin); });
     if (it.precio !== null && it.precio !== undefined) L[L.length - 1] = ticketFila(L[L.length - 1], ticketDinero(it.precio));
+    if (it.extras && it.extras.length) ticketEnvolver("  + Salsas/toppings: " + it.extras.join(", ")).forEach(function (lin) { L.push(lin); });
   });
   L.push(ticketSeparador());
   L.push(ticketFila("Subtotal", ticketDinero(p.subtotal)));
@@ -638,14 +709,14 @@ function pedidoActualParaTicket() {
     cliente: byId("nameInput").value.trim(),
     tel: byId("phoneInput").value.trim(),
     direccion: esDom ? byId("addressInput").value.trim() : delivery === "mesa" ? "Mesa " + (byId("mesaInput").value.trim() || "sin número") : "Para recoger",
-    items: Object.keys(cart).map(function (id) { var p = productById(id); return { cant: cart[id], nombre: p.name, precio: p.price * cart[id] }; }),
+    items: Object.keys(cart).map(function (id) { var p = productById(id); return { cant: cart[id], nombre: p.name, precio: p.price * cart[id], extras: extrasDe(id) }; }),
     subtotal: sub,
     envio: esDom ? COSTO_ENVIO : 0,
     descuento: comboDescuento(),
     propina: esDom ? propina : 0,
     total: sub - comboDescuento() + (esDom ? COSTO_ENVIO : 0) + (esDom ? propina : 0),
     pago: "Por confirmar",
-    notas: (delivery === "mesa" ? "Mesa " + (byId("mesaInput").value.trim() || "sin número") + (byId("notesInput").value.trim() ? " · " : "") : "") + byId("notesInput").value.trim(),
+    notas: notasPedido(),
     pagoLineas: CONFIG.pagoLineas
   };
 }
@@ -730,7 +801,7 @@ function pintarConfig() {
   var waHero = byId("waHero");
   if (waHero) waHero.href = "https://wa.me/" + CONFIG.whatsappPedidos + "?text=" + encodeURIComponent("Hola " + CONFIG.nombreNegocio + ", quiero hacer un pedido");
   var linkBioEl = byId("footerLinkBio");
-  if (linkBioEl) linkBioEl.href = LINK_BIO;
+  if (linkBioEl) { if (LINK_BIO_VALIDO) { linkBioEl.href = LINK_BIO; } else { linkBioEl.style.display = "none"; } }
   var aviso = byId("avisoConfig");
   if (aviso) aviso.hidden = esExecValida(GOOGLE_SCRIPT_URL);
   /* Selector de sucursal desde CONFIG (una o varias). */
@@ -766,15 +837,15 @@ byId("tipSeg").addEventListener("click", function (e) { var b = e.target.closest
 byId("tipCustom").addEventListener("input", function () { setPropina(this.value); });
 byId("reorderBtn").addEventListener("click", aplicarReorder);
 byId("phoneInput").addEventListener("input", function () { if (leerUltimoPedido()) return; var tel = digitosTelefono(this.value); if (tel.length === 10) consultarUltimoPedidoHoja(tel); else { ultimoTelConsultado = ""; if (!leerUltimoPedido()) { pedidoReorder = null; byId("reorderBox").hidden = true; } } });
-byId("confirmBtn").addEventListener("click", function () { resetEnvio(); var err = byId("cartErr"); function falla(msg) { err.textContent = msg; mostrarAvisoEl(err); } if (cartCount() === 0) { falla("Agrega al menos un producto para pedir."); return; } if (delivery === "domicilio" && cartSubtotal() < MINIMO_DOMICILIO) { falla("Para envío a domicilio necesitas al menos $" + MINIMO_DOMICILIO + " en productos. Te faltan $" + (MINIMO_DOMICILIO - cartSubtotal()) + "."); return; } if (!byId("nameInput").value.trim()) { falla("Escribe tu nombre para poder enviar el pedido."); return; } if (!byId("phoneInput").value.trim()) { falla("Escribe tu teléfono para poder enviar el pedido."); return; } if (delivery === "domicilio" && !byId("addressInput").value.trim()) { falla("Escribe tu dirección para el envío a domicilio."); return; } if (delivery === "mesa" && !byId("mesaInput").value.trim()) { falla("Escribe el número de tu mesa."); return; } err.textContent = ""; lastLoggedFolio = ""; ticketCongelado = null; ticketCongelado = pedidoActualParaTicket(); byId("summaryBox").textContent = buildMessage(); closeCart(); byId("confirmOverlay").classList.add("open"); });
+byId("confirmBtn").addEventListener("click", function () { resetEnvio(); var err = byId("cartErr"); function falla(msg) { err.textContent = msg; mostrarAvisoEl(err); } if (cartCount() === 0) { falla("Agrega al menos un producto para pedir."); return; } if (delivery === "domicilio" && cartSubtotal() < MINIMO_DOMICILIO) { falla("Para envío a domicilio necesitas al menos $" + MINIMO_DOMICILIO + " en productos. Te faltan $" + (MINIMO_DOMICILIO - cartSubtotal()) + "."); return; } if (!byId("nameInput").value.trim()) { falla("Escribe tu nombre para poder enviar el pedido."); return; } if (!byId("phoneInput").value.trim()) { falla("Escribe tu teléfono para poder enviar el pedido."); return; } if (delivery === "domicilio" && !byId("addressInput").value.trim()) { falla("Escribe tu dirección para el envío a domicilio."); return; } if (delivery === "mesa" && !byId("mesaInput").value.trim()) { falla("Escribe el número de tu mesa."); return; } err.textContent = ""; lastLoggedFolio = ""; ticketCongelado = null; ticketCongelado = pedidoActualParaTicket(); byId("summaryBox").textContent = buildMessage(); closeCart(); document.body.classList.add("hoja-abierta"); byId("confirmOverlay").classList.add("open"); var _cs = byId("confirmOverlay").querySelector(".sheet"); if (_cs) _cs.scrollTop = 0; });
 byId("backBtn").addEventListener("click", function () { resetEnvio(); byId("confirmOverlay").classList.remove("open"); openCart(); });
-byId("sendBtn").addEventListener("click", function () { if (enviando) return; enviando = true; byId("sendBtn").disabled = true; var f = pedidoActualParaTicket().folio; if (f !== lastLoggedFolio) { logOrder(); lastLoggedFolio = f; } var wa = (BRANCHES[branch] && BRANCHES[branch].wa) || CONFIG.whatsappPedidos; var url = "https://wa.me/" + wa + "?text=" + encodeURIComponent(buildMessage()); var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); guardarUltimoPedido(); cart = {}; renderCartLines(); ticketCongelado = null; byId("confirmOverlay").classList.remove("open"); });
+byId("sendBtn").addEventListener("click", function () { if (enviando) return; enviando = true; byId("sendBtn").disabled = true; var f = pedidoActualParaTicket().folio; if (f !== lastLoggedFolio) { logOrder(); lastLoggedFolio = f; } var wa = (BRANCHES[branch] && BRANCHES[branch].wa) || CONFIG.whatsappPedidos; var url = "https://wa.me/" + wa + "?text=" + encodeURIComponent(buildMessage()); var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); guardarUltimoPedido(); cart = {}; extrasPorProducto = {}; extrasAbiertos = {}; renderCartLines(); ticketCongelado = null; byId("confirmOverlay").classList.remove("open"); document.body.classList.remove("hoja-abierta"); });
 var lb = byId("lightbox"), lbImg = byId("lightboxImg"), lbCap = byId("lightboxCap");
 document.addEventListener("click", function (e) { var t = e.target.closest("[data-full]"); if (!t) return; var src = t.getAttribute("data-full"), cap = t.getAttribute("data-cap") || "", imgEl = t.tagName === "IMG" ? t : t.querySelector("img"); lbImg.src = src; lbImg.alt = imgEl ? imgEl.getAttribute("alt") || "" : ""; lbCap.textContent = cap; lb.classList.add("open"); });
 function closeLb() { lb.classList.remove("open"); lbImg.src = ""; }
 byId("lightboxClose").addEventListener("click", closeLb);
 lb.addEventListener("click", function (e) { if (e.target === lb || e.target === lbImg) closeLb(); });
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeLb(); closeCart(); resetEnvio(); byId("confirmOverlay").classList.remove("open"); } });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeLb(); closeCart(); resetEnvio(); byId("confirmOverlay").classList.remove("open"); document.body.classList.remove("hoja-abierta"); } });
 pintarConfig(); actualizarEstadoHorario(); setInterval(actualizarEstadoHorario, 60000); cargarResenas();
 segWire("branchSeg", function (b) { branch = b.getAttribute("data-branch"); });
 try { var _mesaParam = new URLSearchParams(window.location.search).get("mesa") || new URLSearchParams((window.location.hash||"").replace(/^#/,"")).get("mesa") || (window.__MESA_PRESET?String(window.__MESA_PRESET):null); if(_mesaParam && !/^\d{1,3}$/.test(String(_mesaParam).trim())) _mesaParam=null; if (_mesaParam) { byId("mesaInput").value = _mesaParam; delivery = "mesa"; var _db = byId("deliverySeg").querySelectorAll("button"); for (var _i = 0; _i < _db.length; _i++) _db[_i].classList.toggle("active", _db[_i].getAttribute("data-delivery") === "mesa"); byId("mesaField").hidden = false; byId("addressField").hidden = true; } } catch (e) {}
@@ -782,8 +853,7 @@ segWire("deliverySeg", function (b) { if (b.disabled) return; delivery = b.getAt
 renderTabs(); renderProducts(); renderCombos(); mostrarReorder(); updateTotals(); cargarAgotados();
 
 </script>
-<p style="text-align:center;font-size:12px;color:#888">Los Boneless de la Granja · página PRO v4 QR mesa · avisos mesero/cuenta · hacer pedido</p><script>(function(){var T=["Salsa Búfalo", "Salsa BBQ", "Salsa Barbecue Hot", "Salsa Mango Habanero", "Salsa Tóxica", "Salsa Spicy Lemon", "Ranch extra", "Papas extra", "Queso extra", "Tocino extra", "Sin picante", "Extra picante"];var f=document.querySelector('.field-comments');if(f){var d=document.createElement('div');d.className='field';d.innerHTML='<label>Salsas y extras (toca para agregar)</label><div id="toppingChips" style="display:flex;flex-wrap:wrap;gap:6px"></div><p class="comments-hint">Se agregan a los comentarios. Disponibilidad sujeta a existencia.</p>';f.parentNode.insertBefore(d,f);var box=d.querySelector('#toppingChips');T.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='border:1px solid #ccc;border-radius:999px;padding:6px 12px;background:#fff;cursor:pointer;font-size:14px';b.onclick=function(){var n=document.getElementById('notesInput');if(!n)return;var tag='Extra: '+t;if(b.dataset.on){n.value=n.value.replace(tag,'').replace(/\s*·\s*·\s*/g,' · ').replace(/^\s*·\s*/,'').trim();b.dataset.on='';b.style.background='#fff';b.style.color='';}else{n.value=(n.value.trim()?n.value.trim()+' · ':'')+tag;b.dataset.on='1';b.style.background='#1a7f37';b.style.color='#fff';}};box.appendChild(b);});}
-try{if(typeof GOOGLE_SCRIPT_URL!=='undefined'&&GOOGLE_SCRIPT_URL.indexOf('https://script.google.com/macros/s/AKfycbyC0Nh-7wIa-LubSyjLsSdVisbqgKLWF2EclwJXEthqZc2GA8gTiKkvlSMAVUm2pT8Z/exec')!==0){fetch(GOOGLE_SCRIPT_URL+'?action=menu').then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&Array.isArray(d.productos)&&d.productos.length&&typeof PRODUCTS!=='undefined'){PRODUCTS.length=0;d.productos.forEach(function(p){PRODUCTS.push(p)});if(typeof renderProducts==='function')renderProducts();}}).catch(function(){});}}catch(e){}})();</script><script>(function(){var X=[{"id": "aderezo-ranch-extra", "name": "Aderezo ranch extra (por confirmar)", "price": 15, "cat": "extras", "desc": "Porción extra de ranch. El ranch ya viene en medio kilo y Kilo On Fire; venta suelta por confirmar."}, {"id": "aderezo-blue-cheese", "name": "Aderezo blue cheese (por confirmar)", "price": 15, "cat": "extras", "desc": "Clásico del giro boneless/alitas. Por confirmar si lo venden."}, {"id": "aderezo-chipotle", "name": "Aderezo chipotle (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aderezo-honey-mustard", "name": "Aderezo honey mustard (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aros-cebolla", "name": "Aros de cebolla (por confirmar)", "price": 79, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "dedos-queso", "name": "Dedos de queso (por confirmar)", "price": 95, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "apio-zanahoria", "name": "Apio y zanahoria (por confirmar)", "price": 35, "cat": "papas", "desc": "Vegetales para acompañar boneless. Por confirmar si lo venden."}, {"id": "ensalada", "name": "Ensalada (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si la venden."}, {"id": "poppers-jalapeno", "name": "Poppers de jalapeño (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "nachos", "name": "Nachos (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "pepsi-400", "name": "Pepsi 400 ml (por confirmar)", "price": 25, "cat": "extras", "desc": "La Pepsi 400 ml viene en el Kilo On Fire; venta suelta y precio por confirmar."}, {"id": "agua-sabor", "name": "Agua de sabor (por confirmar)", "price": 30, "cat": "extras", "desc": "Por confirmar si la venden."}];if(typeof PRODUCTS!=="undefined"){X.forEach(function(p){if(!PRODUCTS.some(function(q){return q.id===p.id}))PRODUCTS.push(p)});if(typeof renderProducts==="function")renderProducts();}})();</script>
+<p style="text-align:center;font-size:12px;color:#888">Los Boneless de la Granja · página PRO v5 confirmar visible · extras por producto · avisos mesero/cuenta · hacer pedido · Pantalla Viva</p><script>(function(){/* v5: chips globales retirados; extras por producto en cada renglón del carrito. */try{if(typeof GOOGLE_SCRIPT_URL!=='undefined'&&GOOGLE_SCRIPT_URL.indexOf('https://script.google.com/macros/s/AKfycbyC0Nh-7wIa-LubSyjLsSdVisbqgKLWF2EclwJXEthqZc2GA8gTiKkvlSMAVUm2pT8Z/exec')!==0){fetch(GOOGLE_SCRIPT_URL+'?action=menu').then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&Array.isArray(d.productos)&&d.productos.length&&typeof PRODUCTS!=='undefined'){PRODUCTS.length=0;d.productos.forEach(function(p){PRODUCTS.push(p)});if(typeof renderProducts==='function')renderProducts();}}).catch(function(){});}}catch(e){}})();</script><script>(function(){var X=[{"id": "aderezo-ranch-extra", "name": "Aderezo ranch extra (por confirmar)", "price": 15, "cat": "extras", "desc": "Porción extra de ranch. El ranch ya viene en medio kilo y Kilo On Fire; venta suelta por confirmar."}, {"id": "aderezo-blue-cheese", "name": "Aderezo blue cheese (por confirmar)", "price": 15, "cat": "extras", "desc": "Clásico del giro boneless/alitas. Por confirmar si lo venden."}, {"id": "aderezo-chipotle", "name": "Aderezo chipotle (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aderezo-honey-mustard", "name": "Aderezo honey mustard (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aros-cebolla", "name": "Aros de cebolla (por confirmar)", "price": 79, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "dedos-queso", "name": "Dedos de queso (por confirmar)", "price": 95, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "apio-zanahoria", "name": "Apio y zanahoria (por confirmar)", "price": 35, "cat": "papas", "desc": "Vegetales para acompañar boneless. Por confirmar si lo venden."}, {"id": "ensalada", "name": "Ensalada (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si la venden."}, {"id": "poppers-jalapeno", "name": "Poppers de jalapeño (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "nachos", "name": "Nachos (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "pepsi-400", "name": "Pepsi 400 ml (por confirmar)", "price": 25, "cat": "extras", "desc": "La Pepsi 400 ml viene en el Kilo On Fire; venta suelta y precio por confirmar."}, {"id": "agua-sabor", "name": "Agua de sabor (por confirmar)", "price": 30, "cat": "extras", "desc": "Por confirmar si la venden."}];if(typeof PRODUCTS!=="undefined"){X.forEach(function(p){if(!PRODUCTS.some(function(q){return q.id===p.id}))PRODUCTS.push(p)});if(typeof renderProducts==="function")renderProducts();}})();</script>
 <script>
 /* Avisos de mesa + Hacer pedido (2026-12-15): botones fijos solo en modo En mesa.
    Doble toque para confirmar (Sites bloquea confirm/alert), enfriamiento
@@ -861,6 +931,120 @@ try{if(typeof GOOGLE_SCRIPT_URL!=='undefined'&&GOOGLE_SCRIPT_URL.indexOf('https:
     destino.scrollIntoView({behavior:"smooth"});
     mensaje("Pide algo más del menú; se suma a la cuenta de tu mesa "+(mesaActual()||"")+".");
   };
+})();
+</script>
+
+<script>
+/* Pantalla Viva v4 (2026-12-16): botón en barra de mesa + invitación
+   tras enviar pedido. La foto pasa a REVISIÓN en comandera; nunca
+   sale en pantalla sin aprobación. Compresión en el celular. */
+(function(){
+  var CODIGO_PV="BONELESS";
+  var css="position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px";
+  var ov=document.createElement("div"); ov.id="pvOverlay"; ov.style.cssText=css;
+  ov.innerHTML='<div style="background:#fff;color:#111;max-width:420px;width:100%;border-radius:18px;padding:20px;max-height:92vh;overflow:auto">'
+    +'<h3 style="margin:0 0 6px;font-size:24px">📸 Sal en nuestras pantallas</h3>'
+    +'<p style="margin:0 0 12px">Sube la foto de tu platillo o de tu reunión. <b>Tu foto puede aparecer en las pantallas del negocio</b> después de que la revisemos.</p>'
+    +'<label style="display:block;font-weight:800;margin:10px 0 4px">Tu foto</label>'
+    +'<input id="pvFoto" type="file" accept="image/*" capture="environment" style="width:100%;font-size:16px">'
+    +'<img id="pvPreview" alt="" style="display:none;width:100%;border-radius:12px;margin-top:10px">'
+    +'<label style="display:block;font-weight:800;margin:12px 0 4px">Tu nombre (opcional)</label>'
+    +'<input id="pvNombre" type="text" maxlength="40" placeholder="Ej. Familia Torres" style="width:100%;font-size:17px;padding:11px;border:1px solid #bbb;border-radius:10px;box-sizing:border-box">'
+    +'<label style="display:block;font-weight:800;margin:12px 0 4px">Mesa (opcional)</label>'
+    +'<input id="pvMesa" type="text" inputmode="numeric" maxlength="10" style="width:100%;font-size:17px;padding:11px;border:1px solid #bbb;border-radius:10px;box-sizing:border-box">'
+    +'<p id="pvMsg" style="font-weight:800;min-height:22px"></p>'
+    +'<button id="pvEnviar" type="button" style="width:100%;background:#d92323;color:#fff;border:0;border-radius:12px;padding:15px;font-size:18px;font-weight:900;cursor:pointer">Enviar foto a revisión</button>'
+    +'<button id="pvCerrar" type="button" style="width:100%;background:#eee;color:#111;border:0;border-radius:12px;padding:13px;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px">Ahora no</button>'
+    +'</div>';
+  document.body.appendChild(ov);
+  function mesaActual(){var i=document.getElementById("mesaInput");return i?i.value.trim():"";}
+  function abrir(){
+    document.getElementById("pvMesa").value=mesaActual();
+    var n=document.getElementById("nameInput");
+    if(n&&n.value.trim())document.getElementById("pvNombre").value=n.value.trim();
+    document.getElementById("pvMsg").textContent="";
+    ov.style.display="flex";
+  }
+  function cerrar(){ov.style.display="none";}
+  document.getElementById("pvCerrar").onclick=cerrar;
+  ov.addEventListener("click",function(e){if(e.target===ov)cerrar();});
+  var fotoComprimida=null;
+  document.getElementById("pvFoto").addEventListener("change",function(){
+    var f=this.files&&this.files[0]; fotoComprimida=null;
+    var msg=document.getElementById("pvMsg");
+    if(!f)return;
+    if(f.type.indexOf("image/")!==0){msg.textContent="Elige una foto, por favor.";return;}
+    msg.textContent="Preparando tu foto…";
+    var img=new Image(), url=URL.createObjectURL(f);
+    img.onload=function(){
+      var max=1280, esc=Math.min(1,max/Math.max(img.width,img.height));
+      var c=document.createElement("canvas");
+      c.width=Math.round(img.width*esc); c.height=Math.round(img.height*esc);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      var dataUrl=c.toDataURL("image/jpeg",0.82);
+      fotoComprimida=dataUrl.split(",")[1];
+      var prev=document.getElementById("pvPreview");
+      prev.src=dataUrl; prev.style.display="block";
+      msg.textContent="Foto lista. Toca Enviar foto a revisión.";
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);msg.textContent="No se pudo leer esa foto, intenta con otra.";};
+    img.src=url;
+  });
+  document.getElementById("pvEnviar").onclick=function(){
+    var msg=document.getElementById("pvMsg"), btn=this;
+    if(!fotoComprimida){msg.textContent="Primero elige tu foto.";return;}
+    btn.disabled=true; msg.textContent="Enviando tu foto…";
+    var suc=""; try{suc=BRANCHES[branch].label;}catch(e){}
+    fetch(GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({tipo:"foto_pantalla_viva",codigo:CODIGO_PV,
+        nombre:document.getElementById("pvNombre").value.trim(),
+        mesa:document.getElementById("pvMesa").value.trim(),
+        sucursal:suc,mimeType:"image/jpeg",base64:fotoComprimida})})
+    .then(function(){
+      msg.textContent="✅ Foto enviada. Pasa a revisión y, si se aprueba, saldrá en nuestras pantallas. ¡Gracias!";
+      fotoComprimida=null;
+      document.getElementById("pvFoto").value="";
+      document.getElementById("pvPreview").style.display="none";
+      setTimeout(cerrar,3500);
+    })
+    .catch(function(){msg.textContent="No se pudo enviar, revisa tu internet e inténtalo de nuevo.";})
+    .then(function(){btn.disabled=false;});
+  };
+  /* Botón fijo en la barra de mesa (fila completa bajo los 4 botones). */
+  function agregarBotonBarra(){
+    var bar=document.getElementById("avisosMesaBar");
+    if(!bar||document.getElementById("btnPantallaViva"))return;
+    var b=document.createElement("button");
+    b.type="button"; b.id="btnPantallaViva";
+    b.textContent="📸 Sal en nuestras pantallas";
+    b.style.cssText="flex:1 1 100%;font-size:16px;font-weight:900;padding:13px 6px;border:0;border-radius:12px;cursor:pointer;background:#7b1fa2;color:#fff";
+    b.onclick=abrir;
+    var msgBar=document.getElementById("avisosMesaMsg");
+    if(msgBar)bar.insertBefore(b,msgBar); else bar.appendChild(b);
+  }
+  setInterval(agregarBotonBarra,600); agregarBotonBarra();
+  /* Invitación justo después de enviar el pedido (mientras espera). */
+  var send=document.getElementById("sendBtn");
+  if(send)send.addEventListener("click",function(){
+    setTimeout(function(){
+      if(document.getElementById("pvInvitacion"))return;
+      var d=document.createElement("div"); d.id="pvInvitacion";
+      d.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:10000;background:#111;color:#fff;border:2px solid #f5c518;border-radius:16px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.5)";
+      d.innerHTML='<b style="font-size:17px">Mientras llega tu pedido 📸</b><div style="margin:4px 0 10px">Sube tu foto y sal en nuestras pantallas.</div>';
+      var b=document.createElement("button");
+      b.type="button"; b.textContent="📸 Sal en nuestras pantallas";
+      b.style.cssText="width:100%;background:#7b1fa2;color:#fff;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:900;cursor:pointer";
+      b.onclick=function(){d.remove();abrir();};
+      var x=document.createElement("button");
+      x.type="button"; x.textContent="Ahora no";
+      x.style.cssText="width:100%;background:transparent;color:#ccc;border:0;padding:9px;font-size:15px;cursor:pointer";
+      x.onclick=function(){d.remove();};
+      d.appendChild(b); d.appendChild(x); document.body.appendChild(d);
+      setTimeout(function(){if(d.parentNode)d.remove();},30000);
+    },900);
+  });
 })();
 </script>
 </body></html>
