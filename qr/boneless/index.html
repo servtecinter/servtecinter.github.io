@@ -133,6 +133,20 @@ body.hoja-abierta #avisosMesaBar,body.hoja-abierta .sticky-bar{display:none!impo
 <div class="field"><label for="nameInput">Tu nombre</label><input id="nameInput" type="text" placeholder="¿A nombre de quién va el pedido?" autocomplete="name" /></div>
 <div class="field"><label for="phoneInput">Tu teléfono</label><input id="phoneInput" type="tel" placeholder="Ej. 81 1234 5678" autocomplete="tel" /></div>
 <div class="field field-comments"><label for="notesInput">Agregar comentarios</label><textarea id="notesInput" rows="3" placeholder="Ej. sin cebolla, salsa habanero aparte, bolsitas extra…"></textarea><p class="comments-hint">Escribe aquí cualquier detalle: sabor de Joya, bolsitas de salsa extra, etc. La tortilla (harina/maíz) se elige en cada taco del menú.</p></div>
+<div class="field"><label>¿Para cuándo?</label><div class="seg" id="cuandoSeg"><button type="button" data-cuando="ahora" class="active">Para ahora</button><button type="button" data-cuando="programar">📅 Programar para otra fecha</button></div>
+<div id="programadoField" hidden>
+<div class="field"><label for="progFecha">Fecha del pedido</label><input id="progFecha" type="date" /></div>
+<div class="field"><label for="progHora">Hora de entrega o recogida</label><input id="progHora" type="time" /></div>
+<div class="field"><label for="progNota">Nota del evento (opcional)</label><input id="progNota" type="text" placeholder="Ej. cumpleaños, banquete, oficina" /></div>
+<p class="delivery-hint">Tu pedido queda apartado; el negocio te confirma por WhatsApp. Si pide anticipo para apartar, te lo dice en esa confirmación.</p></div></div>
+<div class="field"><label><input type="checkbox" id="facturaCheck" style="width:auto" /> 🧾 Necesito factura</label>
+<div id="facturaField" hidden>
+<div class="field"><label for="facRfc">RFC</label><input id="facRfc" type="text" maxlength="13" placeholder="Ej. XAXX010101000" style="text-transform:uppercase" /></div>
+<div class="field"><label for="facRazon">Razón social / nombre</label><input id="facRazon" type="text" placeholder="Como aparece en tu constancia fiscal" /></div>
+<div class="field"><label for="facCp">Código postal fiscal</label><input id="facCp" type="text" inputmode="numeric" maxlength="5" placeholder="Ej. 67170" /></div>
+<div class="field"><label for="facRegimen">Régimen fiscal</label><select id="facRegimen"><option value="">Elige tu régimen…</option><option>601 - General de Ley Personas Morales</option><option>603 - Personas Morales con Fines no Lucrativos</option><option>605 - Sueldos y Salarios e Ingresos Asimilados a Salarios</option><option>606 - Arrendamiento</option><option>612 - Personas Físicas con Actividades Empresariales y Profesionales</option><option>616 - Sin obligaciones fiscales</option><option>621 - Incorporación Fiscal</option><option>626 - Régimen Simplificado de Confianza</option><option>Otro (escríbelo en comentarios)</option></select></div>
+<div class="field"><label for="facUso">Uso CFDI</label><select id="facUso"><option value="">Elige el uso…</option><option>G03 - Gastos en general</option><option>S01 - Sin efectos fiscales</option><option>D01 - Honorarios médicos, dentales y gastos hospitalarios</option><option>Otro (escríbelo en comentarios)</option></select></div>
+<p class="delivery-hint">Tus datos viajan en el pedido y el negocio emite tu factura (CFDI).</p></div></div>
 <div class="sheet-footer"><p class="extras-nota" id="extrasLeyenda" hidden>Extras sujetos a disponibilidad y costo por confirmar en caja</p><div class="totals"><span>Subtotal: <b id="sheetSubtotal">$0.00</b></span><span id="sheetShipRow" hidden>Envío: <b>$40.00</b></span><span id="sheetDescRow" hidden>Descuento combos: <b>-$0.00</b></span><span id="sheetTipRow" hidden>Propina: <b>$0.00</b></span><span class="grand">Total: <b id="sheetTotal">$0.00</b></span></div>
 <p class="err" id="cartErr"></p>
 <div class="sheet-actions"><button class="btn btn-outline" id="closeCartBtn">Seguir viendo</button><button class="btn btn-wa" id="confirmBtn">Confirmar pedido</button></div></div>
@@ -455,11 +469,47 @@ function resumenExtrasTexto() {
   });
   return partes.length ? "Salsas/toppings/adicionales por producto: " + partes.join(" · ") : "";
 }
+/* v5.4 ventas programadas + datos para factura (2026-12-18).
+   EXTRA, no va en la base. Sin precios inventados: anticipación
+   mínima y anticipo los define cada negocio y se confirman por
+   WhatsApp. El negocio emite el CFDI, no TorreSZStore. */
+var cuandoPedido = "ahora";
+function datosProgramado() {
+  if (cuandoPedido !== "programar") return null;
+  var f = byId("progFecha").value, h = byId("progHora").value;
+  if (!f || !h) return null;
+  var partes = f.split("-");
+  return { fecha: f, hora: h, fechaTxt: partes[2] + "/" + partes[1] + "/" + partes[0], nota: byId("progNota").value.trim() };
+}
+function datosFactura() {
+  var chk = byId("facturaCheck");
+  if (!chk || !chk.checked) return null;
+  return { rfc: byId("facRfc").value.trim().toUpperCase(), razon: byId("facRazon").value.trim(), cp: byId("facCp").value.trim(), regimen: byId("facRegimen").value, uso: byId("facUso").value };
+}
+document.addEventListener("click", function (e) {
+  var b = e.target.closest ? e.target.closest("[data-cuando]") : null;
+  if (!b) return;
+  cuandoPedido = b.getAttribute("data-cuando");
+  var btns = byId("cuandoSeg").querySelectorAll("button");
+  for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", btns[i] === b);
+  byId("programadoField").hidden = cuandoPedido !== "programar";
+  if (cuandoPedido === "programar") {
+    var hoy = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    byId("progFecha").min = hoy.getFullYear() + "-" + pad(hoy.getMonth() + 1) + "-" + pad(hoy.getDate());
+  }
+});
+document.addEventListener("change", function (e) {
+  if (e.target && e.target.id === "facturaCheck") byId("facturaField").hidden = !e.target.checked;
+});
 function notasPedido() {
   var partes = [];
   if (delivery === "mesa") partes.push("Mesa " + (byId("mesaInput").value.trim() || "sin número"));
   var ex = resumenExtrasTexto(); if (ex) partes.push(ex);
   var notas = byId("notesInput").value.trim(); if (notas) partes.push(notas);
+  var prog = datosProgramado();
+  if (prog) partes.push("PEDIDO PROGRAMADO " + prog.fechaTxt + " " + prog.hora + (prog.nota ? " (" + prog.nota + ")" : ""));
+  var fac = datosFactura();
+  if (fac) partes.push("FACTURA RFC " + fac.rfc + " · " + fac.razon + " · CP " + fac.cp + " · " + fac.regimen + " · Uso " + fac.uso);
   return partes.join(" · ");
 }
 document.addEventListener("click", function (e) {
@@ -650,7 +700,7 @@ function segWire(id, cb) { var seg = byId(id); seg.addEventListener("click", fun
 /* Mensaje de WhatsApp: link de redes PRIMERO, un saludo y el ticket
    solo, sin fences ``` ni detalles duplicados. */
 function buildMessage() { var lines = []; if (LINK_BIO_VALIDO) lines.push("Síguenos en nuestras redes: " + LINK_BIO); lines.push("Hola " + CONFIG.nombreNegocio + ", quiero hacer un pedido:"); lines.push(""); lines.push(generarTicketTexto(pedidoActualParaTicket())); return lines.join("\n"); }
-function logOrder() { if (!esExecValida(GOOGLE_SCRIPT_URL)) return; var now = new Date(), fecha = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mexico_City", day: "2-digit", month: "2-digit", year: "numeric" }).format(now), hora = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now), items = []; Object.keys(cart).forEach(function (id) { var p = productById(id); if (!p) return; var _ex = extrasDe(id); items.push(cart[id] + " x " + p.name + (_ex.length ? " (＋ " + _ex.join(", ") + ")" : "") + " — " + money(p.price * cart[id])); }); var entregaTxt = (delivery === "domicilio" ? "A domicilio" : delivery === "mesa" ? "En mesa " + (byId("mesaInput").value.trim() || "sin número") : "Para recoger") + " · Sucursal: " + BRANCHES[branch].label; var payload = { tipo: "pedido", folio: pedidoActualParaTicket().folio, negocio: CONFIG.nombreNegocio, cliente: byId("nameInput").value.trim(), telefono: byId("phoneInput").value.trim(), direccion: delivery === "domicilio" ? byId("addressInput").value.trim() : delivery === "mesa" ? "Mesa " + (byId("mesaInput").value.trim() || "sin número") : "", entrega: entregaTxt, productos: items.join("\n"), subtotal: cartSubtotal(), envio: (delivery === "domicilio" ? COSTO_ENVIO : 0), total: totalPedido(), propina: (delivery === "domicilio" ? propina : 0), descuento_combos: comboDescuento(), pago: "", notas: notasPedido(), fecha: fecha, hora: hora }; try { fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); } catch (e) {} }
+function logOrder() { if (!esExecValida(GOOGLE_SCRIPT_URL)) return; var now = new Date(), fecha = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mexico_City", day: "2-digit", month: "2-digit", year: "numeric" }).format(now), hora = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now), items = []; Object.keys(cart).forEach(function (id) { var p = productById(id); if (!p) return; var _ex = extrasDe(id); items.push(cart[id] + " x " + p.name + (_ex.length ? " (＋ " + _ex.join(", ") + ")" : "") + " — " + money(p.price * cart[id])); }); var entregaTxt = (delivery === "domicilio" ? "A domicilio" : delivery === "mesa" ? "En mesa " + (byId("mesaInput").value.trim() || "sin número") : "Para recoger") + " · Sucursal: " + BRANCHES[branch].label; var payload = { tipo: "pedido", folio: pedidoActualParaTicket().folio, negocio: CONFIG.nombreNegocio, cliente: byId("nameInput").value.trim(), telefono: byId("phoneInput").value.trim(), direccion: delivery === "domicilio" ? byId("addressInput").value.trim() : delivery === "mesa" ? "Mesa " + (byId("mesaInput").value.trim() || "sin número") : "", entrega: entregaTxt, productos: items.join("\n"), subtotal: cartSubtotal(), envio: (delivery === "domicilio" ? COSTO_ENVIO : 0), total: totalPedido(), propina: (delivery === "domicilio" ? propina : 0), descuento_combos: comboDescuento(), pago: "", notas: notasPedido(), fecha: fecha, hora: hora, programado: datosProgramado(), factura: datosFactura() }; try { fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); } catch (e) {} }
 /* Ticket térmico texto plano 80 mm = 48 caracteres por línea
    (rollo de 58 mm: cambiar TICKET_ANCHO a 32). */
 var TICKET_ANCHO = 48;
@@ -665,6 +715,13 @@ function generarTicketTexto(p) {
   if (p.sub) L.push(ticketCentro(p.sub));
   L.push(ticketCentro("Sucursal: " + p.sucursal));
   L.push(ticketSeparador());
+  if (p.programado) {
+    L.push(ticketCentro("*** PEDIDO PROGRAMADO ***"));
+    L.push(ticketCentro(p.programado.fechaTxt + "  " + p.programado.hora));
+    if (p.programado.nota) ticketEnvolver("Evento: " + p.programado.nota).forEach(function (lin) { L.push(ticketCentro(lin)); });
+    L.push(ticketCentro("No preparar antes de esa fecha"));
+    L.push(ticketSeparador());
+  }
   L.push("Fecha: " + p.fecha + "  Hora: " + p.hora);
   L.push("Pedido: " + p.folio + "  " + p.entrega);
   L.push("Cliente: " + p.cliente);
@@ -689,6 +746,15 @@ function generarTicketTexto(p) {
   L.push("Pago: " + p.pago);
   if (p.notas) ticketEnvolver("Notas: " + p.notas).forEach(function (lin) { L.push(lin); });
   if (p.pagoLineas) p.pagoLineas.forEach(function (lin) { ticketEnvolver(lin).forEach(function (l2) { L.push(l2); }); });
+  if (p.factura) {
+    L.push(ticketSeparador());
+    L.push("FACTURA (el negocio emite el CFDI):");
+    ticketEnvolver("RFC: " + p.factura.rfc).forEach(function (lin) { L.push(lin); });
+    ticketEnvolver("Razon social: " + p.factura.razon).forEach(function (lin) { L.push(lin); });
+    L.push("CP fiscal: " + p.factura.cp);
+    ticketEnvolver("Regimen: " + p.factura.regimen).forEach(function (lin) { L.push(lin); });
+    ticketEnvolver("Uso CFDI: " + p.factura.uso).forEach(function (lin) { L.push(lin); });
+  }
   L.push(ticketCentro("¡Gracias por su compra!"));
   ticketEnvolver("TorreSZStore · Tu Negocio en un Toque").forEach(function (lin) { L.push(ticketCentro(lin)); });
   return L.join("\n") + "\n";
@@ -720,7 +786,9 @@ function pedidoActualParaTicket() {
     total: sub - comboDescuento() + (esDom ? COSTO_ENVIO : 0) + (esDom ? propina : 0),
     pago: "Por confirmar",
     notas: notasPedido(),
-    pagoLineas: CONFIG.pagoLineas
+    pagoLineas: CONFIG.pagoLineas,
+    programado: datosProgramado(),
+    factura: datosFactura()
   };
 }
 function descargarTicket() {
@@ -840,7 +908,7 @@ byId("tipSeg").addEventListener("click", function (e) { var b = e.target.closest
 byId("tipCustom").addEventListener("input", function () { setPropina(this.value); });
 byId("reorderBtn").addEventListener("click", aplicarReorder);
 byId("phoneInput").addEventListener("input", function () { if (leerUltimoPedido()) return; var tel = digitosTelefono(this.value); if (tel.length === 10) consultarUltimoPedidoHoja(tel); else { ultimoTelConsultado = ""; if (!leerUltimoPedido()) { pedidoReorder = null; byId("reorderBox").hidden = true; } } });
-byId("confirmBtn").addEventListener("click", function () { resetEnvio(); var err = byId("cartErr"); function falla(msg) { err.textContent = msg; mostrarAvisoEl(err); } if (cartCount() === 0) { falla("Agrega al menos un producto para pedir."); return; } if (delivery === "domicilio" && cartSubtotal() < MINIMO_DOMICILIO) { falla("Para envío a domicilio necesitas al menos $" + MINIMO_DOMICILIO + " en productos. Te faltan $" + (MINIMO_DOMICILIO - cartSubtotal()) + "."); return; } if (!byId("nameInput").value.trim()) { falla("Escribe tu nombre para poder enviar el pedido."); return; } if (!byId("phoneInput").value.trim()) { falla("Escribe tu teléfono para poder enviar el pedido."); return; } if (delivery === "domicilio" && !byId("addressInput").value.trim()) { falla("Escribe tu dirección para el envío a domicilio."); return; } if (delivery === "mesa" && !byId("mesaInput").value.trim()) { falla("Escribe el número de tu mesa."); return; } err.textContent = ""; lastLoggedFolio = ""; ticketCongelado = null; ticketCongelado = pedidoActualParaTicket(); byId("summaryBox").textContent = buildMessage(); closeCart(); document.body.classList.add("hoja-abierta"); byId("confirmOverlay").classList.add("open"); var _cs = byId("confirmOverlay").querySelector(".sheet"); if (_cs) _cs.scrollTop = 0; });
+byId("confirmBtn").addEventListener("click", function () { resetEnvio(); var err = byId("cartErr"); function falla(msg) { err.textContent = msg; mostrarAvisoEl(err); } if (cartCount() === 0) { falla("Agrega al menos un producto para pedir."); return; } if (delivery === "domicilio" && cartSubtotal() < MINIMO_DOMICILIO) { falla("Para envío a domicilio necesitas al menos $" + MINIMO_DOMICILIO + " en productos. Te faltan $" + (MINIMO_DOMICILIO - cartSubtotal()) + "."); return; } if (!byId("nameInput").value.trim()) { falla("Escribe tu nombre para poder enviar el pedido."); return; } if (!byId("phoneInput").value.trim()) { falla("Escribe tu teléfono para poder enviar el pedido."); return; } if (delivery === "domicilio" && !byId("addressInput").value.trim()) { falla("Escribe tu dirección para el envío a domicilio."); return; } if (delivery === "mesa" && !byId("mesaInput").value.trim()) { falla("Escribe el número de tu mesa."); return; } if (cuandoPedido === "programar") { if (delivery === "mesa") { falla("En mesa el pedido es para ahora. Para programar elige Para recoger o A domicilio."); return; } var _pf = byId("progFecha").value, _ph = byId("progHora").value; if (!_pf || !_ph) { falla("Elige la fecha y la hora de tu pedido programado."); return; } if (new Date(_pf + "T" + _ph) <= new Date()) { falla("La fecha y hora programadas ya pasaron. Elige una fecha futura."); return; } } var _fac = datosFactura(); if (_fac) { if (!/^[A-ZÑ&]{3,4}[0-9]{6}[A-Z0-9]{3}$/.test(_fac.rfc)) { falla("Revisa tu RFC: deben ser 12 o 13 caracteres, como en tu constancia fiscal."); return; } if (!_fac.razon) { falla("Escribe la razón social o nombre para la factura."); return; } if (!/^[0-9]{5}$/.test(_fac.cp)) { falla("El código postal fiscal son 5 dígitos."); return; } if (!_fac.regimen || !_fac.uso) { falla("Elige tu régimen fiscal y el uso CFDI para la factura."); return; } } err.textContent = ""; lastLoggedFolio = ""; ticketCongelado = null; ticketCongelado = pedidoActualParaTicket(); byId("summaryBox").textContent = buildMessage(); closeCart(); document.body.classList.add("hoja-abierta"); byId("confirmOverlay").classList.add("open"); var _cs = byId("confirmOverlay").querySelector(".sheet"); if (_cs) _cs.scrollTop = 0; });
 byId("backBtn").addEventListener("click", function () { resetEnvio(); byId("confirmOverlay").classList.remove("open"); openCart(); });
 byId("sendBtn").addEventListener("click", function () { if (enviando) return; enviando = true; byId("sendBtn").disabled = true; var f = pedidoActualParaTicket().folio; if (f !== lastLoggedFolio) { logOrder(); lastLoggedFolio = f; } var wa = (BRANCHES[branch] && BRANCHES[branch].wa) || CONFIG.whatsappPedidos; var url = "https://wa.me/" + wa + "?text=" + encodeURIComponent(buildMessage()); var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); guardarUltimoPedido(); cart = {}; extrasPorProducto = {}; extrasAbiertos = {}; renderCartLines(); ticketCongelado = null; byId("confirmOverlay").classList.remove("open"); document.body.classList.remove("hoja-abierta"); });
 var lb = byId("lightbox"), lbImg = byId("lightboxImg"), lbCap = byId("lightboxCap");
@@ -851,12 +919,12 @@ lb.addEventListener("click", function (e) { if (e.target === lb || e.target === 
 document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeLb(); closeCart(); resetEnvio(); byId("confirmOverlay").classList.remove("open"); document.body.classList.remove("hoja-abierta"); } });
 pintarConfig(); actualizarEstadoHorario(); setInterval(actualizarEstadoHorario, 60000); cargarResenas();
 segWire("branchSeg", function (b) { branch = b.getAttribute("data-branch"); });
-try { var _mesaParam = new URLSearchParams(window.location.search).get("mesa") || new URLSearchParams((window.location.hash||"").replace(/^#/,"")).get("mesa") || (window.__MESA_PRESET?String(window.__MESA_PRESET):null); if(_mesaParam && !/^\d{1,3}$/.test(String(_mesaParam).trim())) _mesaParam=null; if (_mesaParam) { byId("mesaInput").value = _mesaParam; delivery = "mesa"; var _db = byId("deliverySeg").querySelectorAll("button"); for (var _i = 0; _i < _db.length; _i++) _db[_i].classList.toggle("active", _db[_i].getAttribute("data-delivery") === "mesa"); byId("mesaField").hidden = false; byId("addressField").hidden = true; } } catch (e) {}
+try { var _mesaParam = new URLSearchParams(window.location.search).get("mesa"); if (_mesaParam) { byId("mesaInput").value = _mesaParam; delivery = "mesa"; var _db = byId("deliverySeg").querySelectorAll("button"); for (var _i = 0; _i < _db.length; _i++) _db[_i].classList.toggle("active", _db[_i].getAttribute("data-delivery") === "mesa"); byId("mesaField").hidden = false; byId("addressField").hidden = true; } } catch (e) {}
 segWire("deliverySeg", function (b) { if (b.disabled) return; delivery = b.getAttribute("data-delivery"); byId("addressField").hidden = delivery !== "domicilio"; byId("mesaField").hidden = delivery !== "mesa"; updateTotals(); });
 renderTabs(); renderProducts(); renderCombos(); mostrarReorder(); updateTotals(); cargarAgotados();
 
 </script>
-<p style="text-align:center;font-size:12px;color:#888">Los Boneless de la Granja · página PRO v5.3 enlace galería · confirmar visible · leyenda extras · extras por producto · avisos mesero/cuenta · hacer pedido · Pantalla Viva</p><script>(function(){/* v5: chips globales retirados; extras por producto en cada renglón del carrito. */try{if(typeof GOOGLE_SCRIPT_URL!=='undefined'&&GOOGLE_SCRIPT_URL.indexOf('https://script.google.com/macros/s/AKfycbyC0Nh-7wIa-LubSyjLsSdVisbqgKLWF2EclwJXEthqZc2GA8gTiKkvlSMAVUm2pT8Z/exec')!==0){fetch(GOOGLE_SCRIPT_URL+'?action=menu').then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&Array.isArray(d.productos)&&d.productos.length&&typeof PRODUCTS!=='undefined'){PRODUCTS.length=0;d.productos.forEach(function(p){PRODUCTS.push(p)});if(typeof renderProducts==='function')renderProducts();}}).catch(function(){});}}catch(e){}})();</script><script>(function(){var X=[{"id": "aderezo-ranch-extra", "name": "Aderezo ranch extra (por confirmar)", "price": 15, "cat": "extras", "desc": "Porción extra de ranch. El ranch ya viene en medio kilo y Kilo On Fire; venta suelta por confirmar."}, {"id": "aderezo-blue-cheese", "name": "Aderezo blue cheese (por confirmar)", "price": 15, "cat": "extras", "desc": "Clásico del giro boneless/alitas. Por confirmar si lo venden."}, {"id": "aderezo-chipotle", "name": "Aderezo chipotle (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aderezo-honey-mustard", "name": "Aderezo honey mustard (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aros-cebolla", "name": "Aros de cebolla (por confirmar)", "price": 79, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "dedos-queso", "name": "Dedos de queso (por confirmar)", "price": 95, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "apio-zanahoria", "name": "Apio y zanahoria (por confirmar)", "price": 35, "cat": "papas", "desc": "Vegetales para acompañar boneless. Por confirmar si lo venden."}, {"id": "ensalada", "name": "Ensalada (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si la venden."}, {"id": "poppers-jalapeno", "name": "Poppers de jalapeño (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "nachos", "name": "Nachos (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "pepsi-400", "name": "Pepsi 400 ml (por confirmar)", "price": 25, "cat": "extras", "desc": "La Pepsi 400 ml viene en el Kilo On Fire; venta suelta y precio por confirmar."}, {"id": "agua-sabor", "name": "Agua de sabor (por confirmar)", "price": 30, "cat": "extras", "desc": "Por confirmar si la venden."}];if(typeof PRODUCTS!=="undefined"){X.forEach(function(p){if(!PRODUCTS.some(function(q){return q.id===p.id}))PRODUCTS.push(p)});if(typeof renderProducts==="function")renderProducts();}})();</script>
+<p style="text-align:center;font-size:12px;color:#888">Los Boneless de la Granja · página PRO v5.4 ventas programadas + factura · enlace galería · confirmar visible · leyenda extras · extras por producto · avisos mesero/cuenta · hacer pedido · Pantalla Viva</p><script>(function(){/* v5: chips globales retirados; extras por producto en cada renglón del carrito. */try{if(typeof GOOGLE_SCRIPT_URL!=='undefined'&&GOOGLE_SCRIPT_URL.indexOf('https://script.google.com/macros/s/AKfycbyC0Nh-7wIa-LubSyjLsSdVisbqgKLWF2EclwJXEthqZc2GA8gTiKkvlSMAVUm2pT8Z/exec')!==0){fetch(GOOGLE_SCRIPT_URL+'?action=menu').then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&Array.isArray(d.productos)&&d.productos.length&&typeof PRODUCTS!=='undefined'){PRODUCTS.length=0;d.productos.forEach(function(p){PRODUCTS.push(p)});if(typeof renderProducts==='function')renderProducts();}}).catch(function(){});}}catch(e){}})();</script><script>(function(){var X=[{"id": "aderezo-ranch-extra", "name": "Aderezo ranch extra (por confirmar)", "price": 15, "cat": "extras", "desc": "Porción extra de ranch. El ranch ya viene en medio kilo y Kilo On Fire; venta suelta por confirmar."}, {"id": "aderezo-blue-cheese", "name": "Aderezo blue cheese (por confirmar)", "price": 15, "cat": "extras", "desc": "Clásico del giro boneless/alitas. Por confirmar si lo venden."}, {"id": "aderezo-chipotle", "name": "Aderezo chipotle (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aderezo-honey-mustard", "name": "Aderezo honey mustard (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aros-cebolla", "name": "Aros de cebolla (por confirmar)", "price": 79, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "dedos-queso", "name": "Dedos de queso (por confirmar)", "price": 95, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "apio-zanahoria", "name": "Apio y zanahoria (por confirmar)", "price": 35, "cat": "papas", "desc": "Vegetales para acompañar boneless. Por confirmar si lo venden."}, {"id": "ensalada", "name": "Ensalada (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si la venden."}, {"id": "poppers-jalapeno", "name": "Poppers de jalapeño (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "nachos", "name": "Nachos (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "pepsi-400", "name": "Pepsi 400 ml (por confirmar)", "price": 25, "cat": "extras", "desc": "La Pepsi 400 ml viene en el Kilo On Fire; venta suelta y precio por confirmar."}, {"id": "agua-sabor", "name": "Agua de sabor (por confirmar)", "price": 30, "cat": "extras", "desc": "Por confirmar si la venden."}];if(typeof PRODUCTS!=="undefined"){X.forEach(function(p){if(!PRODUCTS.some(function(q){return q.id===p.id}))PRODUCTS.push(p)});if(typeof renderProducts==="function")renderProducts();}})();</script>
 <script>
 /* Avisos de mesa + Hacer pedido (2026-12-15): botones fijos solo en modo En mesa.
    Doble toque para confirmar (Sites bloquea confirm/alert), enfriamiento
@@ -874,7 +942,7 @@ renderTabs(); renderProducts(); renderCombos(); mostrarReorder(); updateTotals()
     +'<div id="avisosMesaMsg" style="flex-basis:100%;color:#fff;font-size:15px;font-weight:700;text-align:center;display:none"></div>';
   document.body.appendChild(bar);
   function mesaActual(){var i=document.getElementById("mesaInput");return i?i.value.trim():"";}
-  function enMesa(){return (typeof delivery!=="undefined"&&delivery==="mesa")||!!new URLSearchParams(window.location.search).get("mesa")||!!new URLSearchParams((window.location.hash||"").replace(/^#/,"")).get("mesa")||!!window.__MESA_PRESET;}
+  function enMesa(){return (typeof delivery!=="undefined"&&delivery==="mesa")||!!new URLSearchParams(window.location.search).get("mesa");}
   function refrescar(){var v=enMesa();bar.style.display=v?"flex":"none";bar.style.flexWrap="wrap";document.body.style.paddingBottom=v?"190px":"";}
   setInterval(refrescar,600);refrescar();
   document.addEventListener("click",function(){setTimeout(refrescar,50);});
