@@ -113,6 +113,11 @@ body.hoja-abierta #avisosMesaBar,body.hoja-abierta .sticky-bar{display:none!impo
 <div class="field"><label for="resenaEstrellas">Calificación</label><select id="resenaEstrellas"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option><option value="2">★★ (2)</option><option value="1">★ (1)</option></select></div>
 <div class="field"><label for="resenaComentario">Tu comentario</label><textarea id="resenaComentario" rows="3" placeholder="¿Qué te pareció tu pedido?"></textarea></div>
 <button class="btn btn-pink" type="button" id="resenaBtn">Enviar reseña</button>
+<div style="margin-top:18px;border-top:1px solid #ddd;padding-top:16px">
+<p style="font-weight:800;margin:0 0 6px">⭐ No olvides dejar tu reseña en Google</p>
+<p class="sub" style="margin:0 0 12px">La reseña de esta página se publica aquí cuando el negocio la autoriza en su hoja. La de Google va directo a Maps, publicada con tu cuenta de Google.</p>
+<a class="btn btn-outline btnResenaGoogle" href="https://search.google.com/local/writereview?placeid=ChIJ1zXebgGTYoYRiD-z0vbqxoI" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">⭐ Déjanos tu reseña en Google</a>
+</div>
 <p class="err" id="resenaAviso" role="status"></p>
 </div></div></div></div></section>
 </main>
@@ -192,6 +197,7 @@ var CONFIG = {
   "pagoLineas": [],
   "googleRating": "",
   "googleResenas": "",
+  "googleResenaUrl": "https://search.google.com/local/writereview?placeid=ChIJ1zXebgGTYoYRiD-z0vbqxoI",
   "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=25.786591,-100.332997",
   "sucursales": [
     {
@@ -924,7 +930,7 @@ segWire("deliverySeg", function (b) { if (b.disabled) return; delivery = b.getAt
 renderTabs(); renderProducts(); renderCombos(); mostrarReorder(); updateTotals(); cargarAgotados();
 
 </script>
-<p style="text-align:center;font-size:12px;color:#888">Los Boneless de la Granja · página PRO v5.4 ventas programadas + factura · enlace galería · confirmar visible · leyenda extras · extras por producto · avisos mesero/cuenta · hacer pedido · Pantalla Viva</p><script>(function(){/* v5: chips globales retirados; extras por producto en cada renglón del carrito. */try{if(typeof GOOGLE_SCRIPT_URL!=='undefined'&&GOOGLE_SCRIPT_URL.indexOf('https://script.google.com/macros/s/AKfycbyC0Nh-7wIa-LubSyjLsSdVisbqgKLWF2EclwJXEthqZc2GA8gTiKkvlSMAVUm2pT8Z/exec')!==0){fetch(GOOGLE_SCRIPT_URL+'?action=menu').then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&Array.isArray(d.productos)&&d.productos.length&&typeof PRODUCTS!=='undefined'){PRODUCTS.length=0;d.productos.forEach(function(p){PRODUCTS.push(p)});if(typeof renderProducts==='function')renderProducts();}}).catch(function(){});}}catch(e){}})();</script><script>(function(){var X=[{"id": "aderezo-ranch-extra", "name": "Aderezo ranch extra (por confirmar)", "price": 15, "cat": "extras", "desc": "Porción extra de ranch. El ranch ya viene en medio kilo y Kilo On Fire; venta suelta por confirmar."}, {"id": "aderezo-blue-cheese", "name": "Aderezo blue cheese (por confirmar)", "price": 15, "cat": "extras", "desc": "Clásico del giro boneless/alitas. Por confirmar si lo venden."}, {"id": "aderezo-chipotle", "name": "Aderezo chipotle (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aderezo-honey-mustard", "name": "Aderezo honey mustard (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aros-cebolla", "name": "Aros de cebolla (por confirmar)", "price": 79, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "dedos-queso", "name": "Dedos de queso (por confirmar)", "price": 95, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "apio-zanahoria", "name": "Apio y zanahoria (por confirmar)", "price": 35, "cat": "papas", "desc": "Vegetales para acompañar boneless. Por confirmar si lo venden."}, {"id": "ensalada", "name": "Ensalada (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si la venden."}, {"id": "poppers-jalapeno", "name": "Poppers de jalapeño (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "nachos", "name": "Nachos (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "pepsi-400", "name": "Pepsi 400 ml (por confirmar)", "price": 25, "cat": "extras", "desc": "La Pepsi 400 ml viene en el Kilo On Fire; venta suelta y precio por confirmar."}, {"id": "agua-sabor", "name": "Agua de sabor (por confirmar)", "price": 30, "cat": "extras", "desc": "Por confirmar si la venden."}];if(typeof PRODUCTS!=="undefined"){X.forEach(function(p){if(!PRODUCTS.some(function(q){return q.id===p.id}))PRODUCTS.push(p)});if(typeof renderProducts==="function")renderProducts();}})();</script>
+<p style="text-align:center;font-size:12px;color:#888">Los Boneless de la Granja · página PRO v5.4.1 reseña Google · ventas programadas + factura · enlace galería · confirmar visible · leyenda extras · extras por producto · avisos mesero/cuenta · hacer pedido · Pantalla Viva</p><script>(function(){/* v5: chips globales retirados; extras por producto en cada renglón del carrito. */try{if(typeof GOOGLE_SCRIPT_URL!=='undefined'&&GOOGLE_SCRIPT_URL.indexOf('https://script.google.com/macros/s/AKfycbyC0Nh-7wIa-LubSyjLsSdVisbqgKLWF2EclwJXEthqZc2GA8gTiKkvlSMAVUm2pT8Z/exec')!==0){fetch(GOOGLE_SCRIPT_URL+'?action=menu').then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&Array.isArray(d.productos)&&d.productos.length&&typeof PRODUCTS!=='undefined'){PRODUCTS.length=0;d.productos.forEach(function(p){PRODUCTS.push(p)});if(typeof renderProducts==='function')renderProducts();}}).catch(function(){});}}catch(e){}})();</script><script>(function(){var X=[{"id": "aderezo-ranch-extra", "name": "Aderezo ranch extra (por confirmar)", "price": 15, "cat": "extras", "desc": "Porción extra de ranch. El ranch ya viene en medio kilo y Kilo On Fire; venta suelta por confirmar."}, {"id": "aderezo-blue-cheese", "name": "Aderezo blue cheese (por confirmar)", "price": 15, "cat": "extras", "desc": "Clásico del giro boneless/alitas. Por confirmar si lo venden."}, {"id": "aderezo-chipotle", "name": "Aderezo chipotle (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aderezo-honey-mustard", "name": "Aderezo honey mustard (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aros-cebolla", "name": "Aros de cebolla (por confirmar)", "price": 79, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "dedos-queso", "name": "Dedos de queso (por confirmar)", "price": 95, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "apio-zanahoria", "name": "Apio y zanahoria (por confirmar)", "price": 35, "cat": "papas", "desc": "Vegetales para acompañar boneless. Por confirmar si lo venden."}, {"id": "ensalada", "name": "Ensalada (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si la venden."}, {"id": "poppers-jalapeno", "name": "Poppers de jalapeño (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "nachos", "name": "Nachos (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "pepsi-400", "name": "Pepsi 400 ml (por confirmar)", "price": 25, "cat": "extras", "desc": "La Pepsi 400 ml viene en el Kilo On Fire; venta suelta y precio por confirmar."}, {"id": "agua-sabor", "name": "Agua de sabor (por confirmar)", "price": 30, "cat": "extras", "desc": "Por confirmar si la venden."}];if(typeof PRODUCTS!=="undefined"){X.forEach(function(p){if(!PRODUCTS.some(function(q){return q.id===p.id}))PRODUCTS.push(p)});if(typeof renderProducts==="function")renderProducts();}})();</script>
 <script>
 /* Avisos de mesa + Hacer pedido (2026-12-15): botones fijos solo en modo En mesa.
    Doble toque para confirmar (Sites bloquea confirm/alert), enfriamiento
@@ -1121,10 +1127,49 @@ renderTabs(); renderProducts(); renderCombos(); mostrarReorder(); updateTotals()
       g.href="https://servtecinter.github.io/qr/boneless/galeria/"; g.target="_blank"; g.rel="noopener";
       g.textContent="⬇ Descargar fotos de la galería";
       g.style.cssText="display:block;text-align:center;text-decoration:none;width:100%;background:transparent;color:#f5c518;border:2px solid #f5c518;border-radius:12px;padding:12px;font-size:16px;font-weight:900;cursor:pointer;margin-top:8px;box-sizing:border-box";
-      d.appendChild(b); d.appendChild(g); d.appendChild(x); document.body.appendChild(d);
+      var rg=document.createElement("a");
+      rg.href=(typeof CONFIG!=="undefined"&&CONFIG.googleResenaUrl)?CONFIG.googleResenaUrl:"https://search.google.com/local/writereview?placeid=ChIJ1zXebgGTYoYRiD-z0vbqxoI"; rg.target="_blank"; rg.rel="noopener";
+      rg.textContent="⭐ Déjanos tu reseña en Google";
+      rg.style.cssText="display:block;text-align:center;text-decoration:none;width:100%;background:#fff;color:#111;border:0;border-radius:12px;padding:12px;font-size:16px;font-weight:900;cursor:pointer;margin-top:8px;box-sizing:border-box";
+      var fr=document.createElement("div"); fr.textContent="No olvides dejar tu reseña en Google"; fr.style.cssText="margin-top:12px;font-weight:800;font-size:15px";
+      d.appendChild(b); d.appendChild(g); d.appendChild(fr); d.appendChild(rg); d.appendChild(x); document.body.appendChild(d);
       setTimeout(function(){if(d.parentNode)d.remove();},30000);
     },900);
   });
+})();
+</script>
+
+<script>
+/* v5.4.1 reseña Google: tras pedir la cuenta en mesa se invita a reseñar
+   en Google (pestaña nueva, sin bloquear el aviso a cocina/caja). */
+(function(){
+  var url=(typeof CONFIG!=="undefined"&&CONFIG.googleResenaUrl)?CONFIG.googleResenaUrl:"https://search.google.com/local/writereview?placeid=ChIJ1zXebgGTYoYRiD-z0vbqxoI";
+  var links=document.querySelectorAll(".btnResenaGoogle");
+  for(var i=0;i<links.length;i++){links[i].href=url;}
+  var mostrado=false;
+  function mostrar(){
+    if(mostrado||document.getElementById("resenaGoogleMesa"))return;
+    mostrado=true;
+    var d=document.createElement("div"); d.id="resenaGoogleMesa";
+    d.style.cssText="position:fixed;left:12px;right:12px;bottom:200px;z-index:10000;background:#111;color:#fff;border:2px solid #f5c518;border-radius:16px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.5)";
+    d.innerHTML='<b style="font-size:17px">¡Gracias por tu visita! ⭐</b><div style="margin:4px 0 10px">No olvides dejar tu reseña en Google.</div>';
+    var a=document.createElement("a");
+    a.href=url; a.target="_blank"; a.rel="noopener";
+    a.textContent="⭐ Déjanos tu reseña en Google";
+    a.style.cssText="display:block;text-align:center;text-decoration:none;width:100%;background:#fff;color:#111;border-radius:12px;padding:14px;font-size:17px;font-weight:900;box-sizing:border-box";
+    var x=document.createElement("button");
+    x.type="button"; x.textContent="Ahora no";
+    x.style.cssText="width:100%;background:transparent;color:#ccc;border:0;padding:9px;font-size:15px;cursor:pointer";
+    x.onclick=function(){d.remove();};
+    d.appendChild(a); d.appendChild(x); document.body.appendChild(d);
+    setTimeout(function(){if(d.parentNode)d.remove();},60000);
+  }
+  var msg=document.getElementById("avisosMesaMsg");
+  if(msg&&window.MutationObserver){
+    new MutationObserver(function(){
+      if(msg.textContent.indexOf("Cuenta pedida")===0)mostrar();
+    }).observe(msg,{childList:true,characterData:true,subtree:true});
+  }
 })();
 </script>
 </body></html>
