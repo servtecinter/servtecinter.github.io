@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarjeta de Lealtad - Los Boneless de la Granja | 5ª visita 50% OFF</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#d92323;--pink2:#ff7ab8;--blue:#0b1e3a;--blue2:#123058;--gold:#ffc61a;--green:#25D366}
+body{font-family:'Poppins',sans-serif;background:var(--blue);color:#fff;line-height:1.5}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 40px}
+.topbar{text-align:center;padding:28px 16px 10px}
+.badge{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:12px;letter-spacing:1.5px;padding:7px 14px;border-radius:999px;text-transform:uppercase}
+h1{font-family:'Bebas Neue',sans-serif;font-size:58px;line-height:.95;letter-spacing:1px;margin:14px 0 6px}
+h1 span{color:var(--pink2)}
+.subtitle{color:#d7e6f5;font-size:17px;max-width:620px;margin:0 auto}
+.subtitle b{color:#fff}
+.card{background:linear-gradient(145deg,#1a3a66,#0b1e3a);border:2px solid var(--pink);border-radius:24px;padding:24px;margin:26px 0;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 0 6px rgba(233,30,140,.12);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:radial-gradient(circle,var(--pink) 0%,transparent 70%);opacity:.3}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;position:relative}
+.store{font-weight:900;font-size:26px;letter-spacing:.5px}
+.store small{display:block;font-size:12px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.promo{background:var(--gold);color:#000;font-weight:900;padding:10px 14px;border-radius:14px;text-align:center;line-height:1.1}
+.promo strong{font-size:28px;display:block}
+.promo span{font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.rule{background:#fff;color:#111;border-radius:12px;padding:12px 14px;margin:18px 0;font-size:14px;display:flex;gap:10px;align-items:center}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0 8px}
+.stamp{aspect-ratio:1;border-radius:50%;border:3px dashed #5b7ba3;background:#123058;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;transition:.25s}
+.stamp.filled{border:3px solid var(--gold);background:linear-gradient(180deg,#ffc61a,#f5a800);color:#000;transform:scale(1.03)}
+.stamp.reward.filled{background:var(--green);color:#fff;border-color:#fff}
+.stamp .num{font-size:22px;font-weight:900;line-height:1}
+.stamp .label{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-top:4px;line-height:1.1}
+.stamp .check{font-size:18px;display:none}
+.stamp.filled .check{display:block}
+.stamp.filled .num{display:none}
+.progress{height:10px;background:#123058;border-radius:999px;overflow:hidden;margin:14px 0 6px}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--pink),var(--gold));width:0%;transition:.4s}
+.progress-text{font-size:13px;color:#d7e6f5;text-align:center}
+.box{background:#fff;color:#111;border-radius:20px;padding:22px;margin:22px 0}
+.box h2{font-size:22px;margin-bottom:6px}
+.box p{color:#555;font-size:14px;margin-bottom:16px}
+.box.dark{background:#123058;color:#fff;border:2px solid var(--pink)}
+.box.dark p{color:#cfe4f7}
+label{font-weight:700;font-size:13px;display:block;margin:12px 0 6px}
+input,select{width:100%;padding:14px;border:2px solid #e5e5e5;border-radius:12px;font-size:16px;font-family:inherit;background:#fff;color:#111}
+input:focus,select:focus{outline:none;border-color:var(--pink)}
+.btn{width:100%;border:none;cursor:pointer;padding:16px;border-radius:14px;font-weight:800;font-size:16px;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.btn-wa{background:var(--green);color:#fff}
+.btn-pink{background:var(--pink);color:#fff}
+.btn-reward{background:#000;color:#fff}
+.btn-outline{background:#fff;color:#111;border:2px solid #ddd;font-size:14px;padding:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:12px;color:#666;text-align:center;margin-top:10px;line-height:1.4}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){h1{font-size:44px}.stamps{gap:8px}.stamp .label{font-size:8px}.grid{grid-template-columns:1fr}}
+.wallet-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:640px){.wallet-btns{grid-template-columns:1fr}}
+.wallet-btn{background:#000;color:#fff;border-radius:14px;padding:16px;text-align:center;text-decoration:none;display:block;border:2px solid #333}
+.wallet-btn b{display:block;font-size:17px}
+.wallet-btn span{font-size:12px;color:#bbb}
+.wallet-btn.google{border-color:#4285F4}
+.wallet-btn.apple{border-color:#fff}
+.prox{background:#123058;border:2px solid var(--pink);border-radius:20px;padding:22px;margin:22px 0}
+.prox h2{font-size:22px}
+.prox p{color:#cfe4f7;font-size:14px;margin:8px 0}
+.dist{font-size:44px;font-weight:900;color:var(--gold);text-align:center;margin:10px 0 2px}
+.dist small{font-size:16px;color:#fff}
+.status-pill{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:800;font-size:13px;background:#0b1e3a;color:#ffc61a}
+.status-pill.near{background:var(--green);color:#fff}
+.alert-banner{display:none;background:var(--green);color:#fff;border-radius:14px;padding:16px;font-weight:800;text-align:center;margin-top:14px;font-size:17px}
+.alert{background:#e8fff1;border:1px solid #b6f0c9;color:#065f2e;padding:12px;border-radius:12px;font-size:13px;margin-top:12px;display:none}
+.qr-box{text-align:center;margin-top:16px}
+.qr-box img{width:220px;height:220px;border:10px solid #fff;border-radius:16px;background:#fff}
+.ranking{background:linear-gradient(160deg,#123058,#0b1e3a);border:2px solid var(--pink);border-radius:24px;padding:24px;margin:26px 0}
+.ranking h2{font-size:26px;text-align:center}
+.ranking .sub{text-align:center;color:#cfe4f7;font-size:14px;margin:6px 0 18px}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end;margin:18px 0}
+@media(max-width:640px){.podium{grid-template-columns:1fr 1fr 1fr;gap:8px}}
+.pod{background:#1a3a66;border:1px solid #2c4f80;border-radius:16px;padding:16px 10px;text-align:center}
+.pod.first{background:linear-gradient(180deg,#ffc61a,#f5a800);color:#000;border-color:#fff;transform:translateY(-8px)}
+.pod .medal{font-size:30px}
+.pod .pname{font-weight:900;font-size:15px;line-height:1.2;margin:6px 0 2px;word-break:break-word}
+.pod .pdata{font-size:12px;opacity:.85}
+.rank-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.rank-table th{background:#1a3a66;color:var(--gold);text-align:left;padding:10px;border-bottom:2px solid #2c4f80;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+.rank-table td{padding:11px 10px;border-bottom:1px solid #2c4f80;color:#eee}
+.rank-table tr.top1 td{background:rgba(255,198,26,.14);font-weight:700}
+.badge-mini{display:inline-block;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800}
+.badge-ready{background:var(--green);color:#fff}
+.badge-progress{background:#0b1e3a;color:#ffc61a;border:1px solid #5b7ba3}
+.mini-bar{height:7px;background:#123058;border-radius:999px;overflow:hidden;margin-top:6px;min-width:90px}
+.mini-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--gold))}
+.rank-empty{background:#123058;border:1px dashed #5b7ba3;border-radius:14px;padding:18px;text-align:center;color:#cfe4f7;font-size:14px}
+.rank-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.btn-small{border:2px solid var(--gold);background:transparent;color:var(--gold);padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer;font-size:13px;text-decoration:none}
+.owner{background:#FFF8D6;color:#111;border-radius:18px;padding:20px;margin:24px 0;border:2px dashed #d4a017}
+.owner h2{font-size:19px;margin-bottom:10px}
+.owner ol{margin-left:18px;font-size:14px;line-height:1.7}
+.owner code{background:#111;color:var(--gold);padding:2px 6px;border-radius:6px;font-size:12px}
+.cajero{background:#fff;color:#111;border-radius:20px;padding:22px;margin:22px 0;border:2px solid var(--pink)}
+.cajero h2{font-size:22px;margin-bottom:6px}
+.cajero p{color:#555;font-size:14px;margin-bottom:12px}
+.lista-cliente{border:1px solid #ddd;border-radius:12px;padding:12px;margin:8px 0;font-size:14px}
+.lista-cliente b{font-size:15px}
+.lista-cliente .acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn-mini{border:2px solid var(--pink);background:#fff;color:var(--pink);padding:8px 12px;border-radius:999px;font-weight:800;cursor:pointer;font-size:12px}
+.btn-mini.green{border-color:var(--green);color:#0a7a33}
+.plantilla{background:#f4f9ff;border:1px solid #d7e6f5;border-radius:12px;padding:12px;margin:10px 0;font-size:13px;color:#123058;white-space:pre-wrap}
+.footer{text-align:center;color:#8fb0cf;font-size:12px;padding:20px}
+.sucursal-line{font-size:13px;color:#cfe4f7;text-align:center;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <span class="badge">🌮 Tarjeta digital • Sin mensualidad</span>
+    <h1>TARJETA DE <span>LEALTAD</span><br>Los Boneless de la Granja</h1>
+    <p class="subtitle">Boneless, burgers y papas en 5 sucursales. <b>En tu 5ª visita te llevas 50% DE DESCUENTO.</b> Calificación de Google por confirmar.</p>
+    <p class="sucursal-line">📍 5 sucursales: Escobedo, Aztlán, Guadalupe, Santa Lucía y San Nicolás · Mar–dom 12:00–23:30 (por confirmar)</p>
+  </div>
+
+  <!-- TARJETA -->
+  <div class="card" id="tarjeta">
+    <div class="card-head">
+      <div class="store">Los Boneless de la Granja<small>El antojo vive en la Granja · Cliente Frecuente</small></div>
+      <div class="promo"><strong>50% OFF</strong><span>En tu 5ª visita</span></div>
+    </div>
+    <div class="rule">🎟️ <div><b>1 sello = 1 visita con compra mayor a $300 MXN.</b><br>Junta 4 sellos y la 5ª visita es con 50% de descuento. Válido en sucursales participantes.</div></div>
+    <div class="stamps" id="stamps">
+      <div class="stamp" data-i="1"><span class="check">✓</span><span class="num">1</span><span class="label">Visita<br>+$300</span></div>
+      <div class="stamp" data-i="2"><span class="check">✓</span><span class="num">2</span><span class="label">Visita<br>+$300</span></div>
+      <div class="stamp" data-i="3"><span class="check">✓</span><span class="num">3</span><span class="label">Visita<br>+$300</span></div>
+      <div class="stamp" data-i="4"><span class="check">✓</span><span class="num">4</span><span class="label">Visita<br>+$300</span></div>
+      <div class="stamp reward" data-i="5"><span class="check">🎁</span><span class="num">5</span><span class="label">50% OFF<br>¡Premio!</span></div>
+    </div>
+    <div class="progress"><div class="progress-bar" id="bar"></div></div>
+    <p class="progress-text" id="progressText">Llevas 0 de 4 sellos • Te faltan 4 visitas para tu premio</p>
+    <p style="text-align:center;font-size:12px;color:#a9c3dc;margin-top:10px">Consulta tu avance con tu número de WhatsApp abajo. Los sellos los valida el personal en el local.</p>
+  </div>
+
+  <!-- MI TARJETA + QR -->
+  <div class="box">
+    <h2>🔎 Ver mi tarjeta</h2>
+    <p>Escribe tu WhatsApp (10 dígitos) y consulta tus sellos en tiempo real. También genera tu código QR para sellar en caja.</p>
+    <label>Tu WhatsApp (10 dígitos)</label>
+    <input type="tel" id="consultaTel" placeholder="Ej. 8112345678" maxlength="10">
+    <button class="btn btn-pink" onclick="consultarTarjeta()">🔎 CONSULTAR MI AVANCE</button>
+    <div class="alert" id="alertConsulta"></div>
+    <div class="qr-box" id="qrBox" style="display:none">
+      <p style="color:#555;font-size:14px;margin-bottom:10px">Tu código QR para sellar en caja — muéstralo al cajero:</p>
+      <img id="qrImg" alt="Código QR de tu tarjeta Los Boneless de la Granja">
+      <p class="small">El cajero lo escanea y se abre el WhatsApp de el local con tu sello listo para confirmar.</p>
+    </div>
+  </div>
+
+  <!-- REGISTRO -->
+  <div class="box">
+    <h2>📲 Regístrate gratis</h2>
+    <p>Completa tus datos y presiona el botón. Se abrirá WhatsApp con tu registro listo y quedas guardado en la base de lealtad de Los Boneless de la Granja.</p>
+    <label>Tu nombre completo</label>
+    <input type="text" id="nombre" placeholder="Ej. María González">
+    <div class="grid">
+      <div>
+        <label>Tu WhatsApp (10 dígitos)</label>
+        <input type="tel" id="telefono" placeholder="Ej. 8112345678" maxlength="10">
+      </div>
+      <div>
+        <label>Tu cumpleaños</label>
+        <input type="date" id="cumpleanos">
+      </div>
+    </div>
+    <label>Local donde te registras</label>
+    <select id="sucursal">
+      <option value="Escobedo (Acueducto)">Escobedo (Acueducto) — Av. Acueducto 134, Provileón, 67170 Cd. Gral. Escobedo, N.L.</option>
+      <option value="Aztlán (Monterrey)">Aztlán (Monterrey) — Av. Aztlán 7001, Burócratas de Moctezuma, 66218 Monterrey, N.L.</option>
+      <option value="Guadalupe">Guadalupe — Gral. Plutarco Elías Calles 1533, Valle de las Sabinas, 67169 Guadalupe, N.L.</option>
+      <option value="Santa Lucía (Monterrey)">Santa Lucía (Monterrey) — Calle Pedregal 3533, 64240 Monterrey, N.L. (coordenadas por confirmar)</option>
+      <option value="San Nicolás (dirección por confirmar)">San Nicolás (dirección por confirmar) — Antiguo Camino a Lagrange 306, Arboledas de Santo Domingo, 66448 San Nicolás (otra versión: José María Pino Suárez 177 — por confirmar)</option>
+      
+      
+    </select>
+    <button class="btn btn-wa" onclick="registrarme()">🟢 REGISTRARME POR WHATSAPP</button>
+    <div class="alert" id="alertRegistro"></div>
+    <p class="small">Tu cumpleaños solo se usa para felicitarte. Tu número nunca se muestra en el ranking público.</p>
+  </div>
+
+  <!-- REGISTRAR VISITA (CLIENTE) -->
+  <div class="box">
+    <h2>🎟️ Registrar mi visita de hoy</h2>
+    <p>Ya compraste más de $300 en el local: repórtalo aquí. El cajero lo confirma y tu sello aparece en tu tarjeta.</p>
+    <div class="grid">
+      <div>
+        <label>Tu WhatsApp (10 dígitos)</label>
+        <input type="tel" id="visitaTel" placeholder="Ej. 8112345678" maxlength="10">
+      </div>
+      <div>
+        <label>Monto de tu compra de hoy (MXN)</label>
+        <input type="number" id="visitaMonto" placeholder="Ej. 350 — mayor a $300" min="0">
+      </div>
+    </div>
+    <label>Local de hoy</label>
+    <select id="visitaSucursal">
+      <option value="Escobedo (Acueducto)">Escobedo (Acueducto) — Av. Acueducto 134, Provileón, 67170 Cd. Gral. Escobedo, N.L.</option>
+      <option value="Aztlán (Monterrey)">Aztlán (Monterrey) — Av. Aztlán 7001, Burócratas de Moctezuma, 66218 Monterrey, N.L.</option>
+      <option value="Guadalupe">Guadalupe — Gral. Plutarco Elías Calles 1533, Valle de las Sabinas, 67169 Guadalupe, N.L.</option>
+      <option value="Santa Lucía (Monterrey)">Santa Lucía (Monterrey) — Calle Pedregal 3533, 64240 Monterrey, N.L. (coordenadas por confirmar)</option>
+      <option value="San Nicolás (dirección por confirmar)">San Nicolás (dirección por confirmar) — Antiguo Camino a Lagrange 306, Arboledas de Santo Domingo, 66448 San Nicolás (otra versión: José María Pino Suárez 177 — por confirmar)</option>
+      
+      
+    </select>
+    <button class="btn btn-pink" onclick="registrarVisita()">🎟️ REGISTRAR MI VISITA POR WHATSAPP</button>
+    <div class="alert" id="alertVisita"></div>
+    <p class="small">Si aún no estás registrado, regístrate primero arriba. El sello se confirma en el local; mientras tanto queda como "Pendiente".</p>
+  </div>
+
+  <!-- CANJE -->
+  <div class="box dark">
+    <h2>🎁 Canjear mi 5ª visita — 50% OFF</h2>
+    <p>¿Ya completaste tus 4 sellos? Avisa por WhatsApp a el local y canjea tu 50% de descuento en tu próxima compra.</p>
+    <button class="btn btn-reward" onclick="canjearPremio()">🎁 QUIERO CANJEAR MI 50% OFF</button>
+  </div>
+
+  <!-- PROMOS -->
+  <div class="box" id="promos">
+    <h2>🔥 Promos del mes</h2>
+    <p id="promosTexto">El 50% OFF de tu 5ª visita siempre está activo. Las promos especiales del mes se anuncian por WhatsApp y en el local — pregunta en caja.</p>
+    <div id="promosLista"></div>
+  </div>
+
+  <!-- WALLET -->
+  <div class="box dark">
+    <h2>📱 Agrégala a tu Wallet</h2>
+    <p>Llévala siempre en tu celular, sin descargar nada más. Elige tu sistema y se agrega como pase de lealtad con tus sellos.</p>
+    <div class="wallet-btns">
+      <a class="wallet-btn apple" id="btnApple" href="#" onclick="return agregarWallet('apple')"><b>🍎 Apple Wallet</b><span>Agregar a Wallet en iPhone</span></a>
+      <a class="wallet-btn google" id="btnGoogle" href="#" onclick="return agregarWallet('google')"><b>G Google Wallet</b><span>Guardar en Google Wallet</span></a>
+    </div>
+    <p class="small" style="color:#999" id="walletNota">Si el botón no abre tu Wallet, el pase todavía no está publicado por la tienda (ver instrucciones al final). Mientras tanto, guarda esta página en tu pantalla de inicio: en Android, menú ⋮ → "Agregar a pantalla de inicio"; en iPhone, Compartir → "Agregar a inicio".</p>
+  </div>
+
+  <!-- ALERTA DE CERCANÍA 200 m -->
+  <div class="prox" id="seccionProximidad">
+    <div style="text-align:center"><span class="badge">📍 Alerta de cercanía • 200 metros</span></div>
+    <h2 style="margin-top:12px;text-align:center">¿Estás cerca de Los Boneless de la Granja?</h2>
+    <p style="text-align:center">Activa las alertas y cuando estés a menos de <b style="color:#fff">200 metros</b> del local te avisamos para que pases por tu sello o tu premio.</p>
+    <label style="color:#fff">Local para la alerta</label>
+    <select id="proxSucursal" onchange="cambiarSucursalProx()">
+      <option value="Escobedo (Acueducto)">Escobedo (Acueducto) — Av. Acueducto 134, Provileón, 67170 Cd. Gral. Escobedo, N.L.</option>
+      <option value="Aztlán (Monterrey)">Aztlán (Monterrey) — Av. Aztlán 7001, Burócratas de Moctezuma, 66218 Monterrey, N.L.</option>
+      <option value="Guadalupe">Guadalupe — Gral. Plutarco Elías Calles 1533, Valle de las Sabinas, 67169 Guadalupe, N.L.</option>
+      <option value="Santa Lucía (Monterrey)">Santa Lucía (Monterrey) — Calle Pedregal 3533, 64240 Monterrey, N.L. (coordenadas por confirmar)</option>
+      <option value="San Nicolás (dirección por confirmar)">San Nicolás (dirección por confirmar) — Antiguo Camino a Lagrange 306, Arboledas de Santo Domingo, 66448 San Nicolás (otra versión: José María Pino Suárez 177 — por confirmar)</option>
+      
+      
+    </select>
+    <div class="dist" id="distancia">— <small>m</small></div>
+    <p style="text-align:center"><span class="status-pill" id="estadoProx">Alertas apagadas</span></p>
+    <button class="btn btn-pink" id="btnProx" onclick="activarProximidad()">🔔 ACTIVAR ALERTAS DE CERCANÍA</button>
+    <button class="btn btn-outline" onclick="probarAlerta()">🔔 Probar alerta ahora</button>
+    <div class="alert-banner" id="bannerCerca">🎉 ¡Estás a menos de 200 m de Los Boneless de la Granja!<br><span style="font-weight:400;font-size:14px">Pasa por tu sello de hoy o canjea tu 50% OFF si ya completaste tus 4 visitas.</span></div>
+    <p class="small" style="color:#888">Tu ubicación solo se usa en tu propio celular para medir la distancia a el local. No se guarda ni se envía a nadie. La alerta solo funciona mientras esta página está abierta.</p>
+  </div>
+
+  <!-- RANKING -->
+  <section class="ranking" id="ranking">
+    <div style="text-align:center"><span class="badge">🏆 Ranking en vivo • Google Sheets</span></div>
+    <h2 style="margin-top:12px">Ranking de Clientes Frecuentes</h2>
+    <p class="sub">Todos pueden ver quién va en primer lugar y quién está más cerca de su <b style="color:#fff">5ª visita con 50% OFF</b>.<br>Se actualiza desde Google Sheets cada vez que el local valida una compra.</p>
+    <div id="podium" class="podium"></div>
+    <div id="rankingContent">
+      <div class="rank-empty" id="rankingEmpty">⏳ Cargando ranking...</div>
+      <table class="rank-table" id="rankingTable" style="display:none">
+        <thead><tr><th>#</th><th>Cliente</th><th>Sellos</th><th>Total comprado</th><th>Avance</th></tr></thead>
+        <tbody id="rankingBody"></tbody>
+      </table>
+    </div>
+    <div class="rank-actions">
+      <button class="btn-small" onclick="cargarRanking(true)">🔄 Actualizar ranking</button>
+      <a class="btn-small" href="#tarjeta">Ver mi tarjeta</a>
+    </div>
+    <p class="small" style="color:#999">Por privacidad, en el ranking público solo se muestra nombre e inicial del apellido. Tu número de WhatsApp nunca se muestra en la página, solo se guarda en la hoja privada de Los Boneless de la Granja.</p>
+  </section>
+
+  <div class="box dark">
+    <h2 style="color:var(--gold)">Términos sencillos</h2>
+    <p>• 1 sello por visita con compra mayor a $300 MXN • Válido en sucursales participantes • No acumulable con otras promociones • El descuento del 50% aplica en la 5ª visita, sobre el total de esa compra, presentando el registro de WhatsApp • La sucursal puede validar el monto con ticket o comprobante • Tarjeta personal e intransferible, ligada a tu número de WhatsApp • Sin costo: la tarjeta es gratis para el cliente y para el negocio, sin mensualidad.</p>
+  </div>
+
+  <!-- MODO CAJERO -->
+  <div class="cajero" id="cajero">
+    <h2>🧾 Modo cajero (solo personal)</h2>
+    <p>El cajero sella visitas, canjea premios y manda los mensajes de cumpleaños y de clientes ausentes. Todo se valida con el PIN en el servidor.</p>
+    <div id="cajeroLogin">
+      <label>PIN del cajero (4 dígitos)</label>
+      <input type="password" id="pinCajero" placeholder="••••" maxlength="4" inputmode="numeric">
+      <button class="btn btn-pink" onclick="entrarCajero()">🔓 ENTRAR COMO CAJERO</button>
+      <div class="alert" id="alertPin"></div>
+    </div>
+    <div id="cajeroPanel" style="display:none">
+      <p style="color:var(--green);font-weight:800">✅ Sesión de cajero activa en este celular.</p>
+      <label>WhatsApp del cliente (10 dígitos)</label>
+      <input type="tel" id="cajeroTel" placeholder="Ej. 8112345678" maxlength="10">
+      <button class="btn btn-outline" onclick="buscarClienteCajero()">🔎 BUSCAR CLIENTE</button>
+      <div id="clienteCajero"></div>
+      <label>Monto de la compra de hoy (MXN)</label>
+      <input type="number" id="cajeroMonto" placeholder="Ej. 350 — mayor a $300" min="0">
+      <label>Sucursal</label>
+      <select id="cajeroSucursal">
+      <option value="Escobedo (Acueducto)">Escobedo (Acueducto) — Av. Acueducto 134, Provileón, 67170 Cd. Gral. Escobedo, N.L.</option>
+      <option value="Aztlán (Monterrey)">Aztlán (Monterrey) — Av. Aztlán 7001, Burócratas de Moctezuma, 66218 Monterrey, N.L.</option>
+      <option value="Guadalupe">Guadalupe — Gral. Plutarco Elías Calles 1533, Valle de las Sabinas, 67169 Guadalupe, N.L.</option>
+      <option value="Santa Lucía (Monterrey)">Santa Lucía (Monterrey) — Calle Pedregal 3533, 64240 Monterrey, N.L. (coordenadas por confirmar)</option>
+      <option value="San Nicolás (dirección por confirmar)">San Nicolás (dirección por confirmar) — Antiguo Camino a Lagrange 306, Arboledas de Santo Domingo, 66448 San Nicolás (otra versión: José María Pino Suárez 177 — por confirmar)</option>
+        
+        
+      </select>
+      <button class="btn btn-pink" onclick="sellarVisita()">🎟️ SELLAR VISITA (+1 SELLO)</button>
+      <button class="btn btn-reward" id="btnCanjear" onclick="canjearPremioCajero(this)">🎁 CANJEAR PREMIO 50% OFF</button>
+      <div class="alert" id="alertCajero"></div>
+      <hr style="margin:20px 0;border:none;border-top:1px solid #ddd">
+      <h2 style="font-size:18px">⏳ Visitas pendientes por validar</h2>
+      <div id="listaPendientes"><p style="color:#777;font-size:13px">Cargando...</p></div>
+      <button class="btn btn-outline" onclick="cargarPendientes()">🔄 Actualizar pendientes</button>
+      <hr style="margin:20px 0;border:none;border-top:1px solid #ddd">
+      <h2 style="font-size:18px">🎂 Hoy cumplen años</h2>
+      <div id="listaCumple"><p style="color:#777;font-size:13px">Cargando...</p></div>
+      <h2 style="font-size:18px;margin-top:16px">😴 Clientes ausentes (30+ días sin visita)</h2>
+      <div id="listaAusentes"><p style="color:#777;font-size:13px">Cargando...</p></div>
+      <button class="btn btn-outline" onclick="cargarListasCajero()">🔄 Actualizar listas</button>
+      <hr style="margin:20px 0;border:none;border-top:1px solid #ddd">
+      <h2 style="font-size:18px">💬 Mensajes listos para enviar por WhatsApp</h2>
+      <p style="font-size:13px;color:#555">El negocio los manda a mano desde su WhatsApp. Elige la plantilla, escribe el nombre y se abre el chat con el mensaje listo. Nada se envía solo.</p>
+      <div class="plantilla" id="plantillaCumple">🎂 ¡Feliz cumpleaños, [NOMBRE]! En Los Boneless de la Granja te festejamos: pasa esta semana por el local [SUCURSAL] a celebrar con nosotros. ¡Te esperamos! — Los Boneless de la Granja</div>
+      <div class="plantilla" id="plantillaAusente">😴 Hola [NOMBRE], ¡te extrañamos en Los Boneless de la Granja! Hace [DÍAS] días que no nos visitas. Tu tarjeta sigue activa: llevas [SELLOS] de 4 sellos para tu 50% OFF. ¿Cuándo nos vemos? Te esperamos en [SUCURSAL].</div>
+      <div class="plantilla" id="plantillaPromo">🔥 Hola [NOMBRE], ¡novedades en Los Boneless de la Granja! [TEXTO DE LA PROMO — lo escribe el negocio]. Te esperamos en [SUCURSAL]. — Los Boneless de la Granja</div>
+      <label>Nombre del cliente</label>
+      <input type="text" id="msgNombre" placeholder="Ej. María">
+      <label>WhatsApp del cliente (10 dígitos)</label>
+      <input type="tel" id="msgTel" placeholder="Ej. 8112345678" maxlength="10">
+      <div class="grid">
+        <button class="btn btn-pink" onclick="enviarPlantilla('cumple')">🎂 Cumpleaños</button>
+        <button class="btn btn-pink" onclick="enviarPlantilla('ausente')">😴 Ausente</button>
+      </div>
+      <button class="btn btn-outline" onclick="enviarPlantilla('promo')">🔥 Promo (edita el texto en la plantilla de arriba)</button>
+      <button class="btn btn-outline" onclick="salirCajero()">🔒 Salir del modo cajero</button>
+    </div>
+  </div>
+
+
+  <p class="footer">Los Boneless de la Granja • Tarjeta de Lealtad • Compra +$300 = 1 sello • 5ª visita 50% OFF<br>v2 doble toque canje • Sin mensualidad • Wallet + WhatsApp + Ranking + QR + Alertas de cercanía (200 m)</p>
+</div>
+
+<script>
+// ============================================================
+// CONFIGURACIÓN LOS BONELESS DE LA GRANJA — EDITA SOLO ESTE BLOQUE (modo PRUEBA)
+// ============================================================
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxrpBbJPAAdY69CTJzX6xRvb9g-j6U7gR9tSRSkTBUnG6hT3FuOvikv8bXbYtI3GoU8/exec";              // URL /exec del Apps Script de Lealtad (ver instrucciones)
+const RADIO_METROS = 200;                  // Distancia de la alerta de cercanía
+// REGLA DE LEALTAD — debe coincidir con REGLA del script:
+const REGLA = { VISITAS_PARA_PREMIO: 4, MONTO_MINIMO: 300, DESCUENTO_PORCIENTO: 50 };
+// WhatsApp por sucursal (código país 52 + número, para wa.me):
+const WA_SUCURSAL = {
+  "Escobedo (Acueducto)": "5218125807165",
+  "Aztlán (Monterrey)": "5218125807165",
+  "Guadalupe": "5218125807165",
+  "Santa Lucía (Monterrey)": "5218125807165",
+  "San Nicolás (dirección por confirmar)": "5218125807165"
+}; // PRUEBA TorreSZStore en todas; cambiar al WhatsApp oficial por sucursal al cerrar
+// Ubicación por sucursal: Escobedo/Aztlán/Guadalupe/San Nicolás traen coordenadas públicas.
+// Las demás se fijan en persona con el botón "Fijar ubicación".
+const UBICACION_DEFAULT = {
+  "Escobedo (Acueducto)": { lat: 25.786591, lng: -100.332997 },
+  "Aztlán (Monterrey)": { lat: 25.736205, lng: -100.349682 },
+  "Guadalupe": { lat: 25.686586, lng: -100.195869 },
+  "San Nicolás (dirección por confirmar)": { lat: 25.751023, lng: -100.252755 }
+}; // Santa Lucía sin coordenadas confirmadas
+// Promos del mes (el negocio las escribe aquí; vacío = solo el 50% OFF):
+const PROMOS = [];
+// Enlaces de los pases de Wallet (se generan una sola vez, ver instrucciones):
+const PASS_APPLE_URL  = ""; // enlace al archivo .pkpass de Apple Wallet
+const PASS_GOOGLE_URL = ""; // enlace "Guardar en Google Wallet" (JWT de Google)
+// ============================================================
+
+function waDe(sucursal){ return WA_SUCURSAL[sucursal] || WA_SUCURSAL["Escobedo (Acueducto)"]; }
+function abrirWA(numero, msg){ window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(msg), "_blank"); }
+function tel10(v){ return String(v || "").replace(/\D/g, "").replace(/^521?/, "").slice(-10); }
+function showAlert(id, t){ var a = document.getElementById(id); if(a){ a.textContent = t; a.style.display = "block"; } }
+function hideAlert(id){ var a = document.getElementById(id); if(a){ a.style.display = "none"; } }
+function formatoDinero(n){ return "$" + Number(n || 0).toLocaleString("es-MX", { maximumFractionDigits: 0 }) + " MXN"; }
+
+// ---------- Sellos ----------
+let sellos = 0;
+function pintar(n){
+  sellos = (typeof n === "number") ? n : sellos;
+  document.querySelectorAll(".stamp").forEach(function(el, i){
+    el.classList.toggle("filled", i < sellos || (sellos >= REGLA.VISITAS_PARA_PREMIO && i === 4));
+  });
+  document.getElementById("bar").style.width = Math.min(sellos / REGLA.VISITAS_PARA_PREMIO * 100, 100) + "%";
+  document.getElementById("progressText").textContent = sellos >= REGLA.VISITAS_PARA_PREMIO
+    ? "🎉 ¡Ya completaste tus " + REGLA.VISITAS_PARA_PREMIO + " sellos! Tu próxima visita es al " + REGLA.DESCUENTO_PORCIENTO + "% OFF"
+    : "Llevas " + sellos + " de " + REGLA.VISITAS_PARA_PREMIO + " sellos • Te faltan " + (REGLA.VISITAS_PARA_PREMIO - sellos) + " visita(s) para tu premio";
+}
+async function postScript(body){
+  if(!GOOGLE_SCRIPT_URL) return null;
+  try{
+    var r = await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    return true;
+  }catch(e){ return false; }
+}
+async function getScript(params){
+  if(!GOOGLE_SCRIPT_URL) return null;
+  try{
+    var r = await fetch(GOOGLE_SCRIPT_URL + "?" + params);
+    return await r.json();
+  }catch(e){ return null; }
+}
+
+// ---------- Mi tarjeta + QR ----------
+async function consultarTarjeta(){
+  var tel = tel10(document.getElementById("consultaTel").value);
+  if(tel.length !== 10){ showAlert("alertConsulta", "Escribe tu WhatsApp con 10 dígitos."); return; }
+  hideAlert("alertConsulta");
+  var d = await getScript("action=cliente&telefono=" + tel);
+  if(!d){ showAlert("alertConsulta", "No se pudo consultar en este momento. La hoja de lealtad todavía no está conectada (ver instrucciones al final)."); return; }
+  if(!d.ok){ showAlert("alertConsulta", "Ese número todavía no está registrado. Regístrate arriba y vuelve a consultar."); pintar(0); return; }
+  pintar(d.sellos);
+  document.getElementById("progressText").textContent = d.estado === "Listo para canjear"
+    ? "🎉 ¡" + d.nombre + ", ya completaste tus " + REGLA.VISITAS_PARA_PREMIO + " sellos! Tu próxima visita es al " + REGLA.DESCUENTO_PORCIENTO + "% OFF"
+    : d.nombre + ": llevas " + d.sellos + " de " + REGLA.VISITAS_PARA_PREMIO + " sellos • Te faltan " + d.faltan + " visita(s) • Total comprado: " + formatoDinero(d.total);
+  generarQR(tel, d.nombre, d.sucursal);
+}
+function generarQR(tel, nombre, sucursal){
+  var msg = "Hola Los Boneless de la Granja 🎟️\n\nQuiero sellar mi TARJETA DE LEALTAD\n\n👤 Nombre: " + (nombre || "Cliente") + "\n📱 Mi WhatsApp: " + tel + "\n🏬 Local: " + (sucursal || "Escobedo (Acueducto)") + "\n\n¿Me confirmas mi sello, por favor?";
+  var link = "https://wa.me/" + waDe(sucursal) + "?text=" + encodeURIComponent(msg);
+  document.getElementById("qrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=" + encodeURIComponent(link);
+  document.getElementById("qrBox").style.display = "block";
+}
+
+// ---------- Registro ----------
+async function registrarme(){
+  var nombre = document.getElementById("nombre").value.trim();
+  var tel = tel10(document.getElementById("telefono").value);
+  var cum = document.getElementById("cumpleanos").value || "";
+  var suc = document.getElementById("sucursal").value;
+  if(!nombre){ showAlert("alertRegistro", "Escribe tu nombre completo."); return; }
+  if(tel.length !== 10){ showAlert("alertRegistro", "Escribe tu WhatsApp con 10 dígitos."); return; }
+  hideAlert("alertRegistro");
+  await postScript({ tipo: "registro", nombre: nombre, telefono: tel, cumpleanos: cum, sucursal: suc });
+  var msg = "Hola Los Boneless de la Granja 👋\n\nQuiero registrarme en la TARJETA DE LEALTAD\n\n👤 Nombre: " + nombre + "\n📱 Mi WhatsApp: " + tel + "\n🎂 Cumpleaños: " + (cum || "No indicado") + "\n🏬 Local: " + suc + "\n\n¿Me confirmas mi registro, por favor? Gracias.";
+  abrirWA(waDe(suc), msg);
+  generarQR(tel, nombre, suc);
+  setTimeout(cargarRanking, 2500);
+}
+
+// ---------- Registrar visita (cliente) ----------
+async function registrarVisita(){
+  var tel = tel10(document.getElementById("visitaTel").value);
+  var monto = parseFloat(document.getElementById("visitaMonto").value || "0");
+  var suc = document.getElementById("visitaSucursal").value;
+  if(tel.length !== 10){ showAlert("alertVisita", "Escribe tu WhatsApp con 10 dígitos."); return; }
+  if(monto < REGLA.MONTO_MINIMO){ showAlert("alertVisita", "Tu compra debe ser mayor a $" + REGLA.MONTO_MINIMO + " para ganar sello. Si hoy compraste más, corrige el monto."); return; }
+  hideAlert("alertVisita");
+  var r = await postScript({ tipo: "visita", telefono: tel, monto: monto, sucursal: suc });
+  var msg = "Hola Los Boneless de la Granja 🎟️\n\nQuiero registrar mi visita en la TARJETA DE LEALTAD\n\n📱 Mi WhatsApp: " + tel + "\n🛍️ Compra de hoy: $" + monto + " MXN (mayor a $" + REGLA.MONTO_MINIMO + ")\n🏬 Local: " + suc + "\n\n¿Me confirmas mi sello, por favor? Gracias.";
+  abrirWA(waDe(suc), msg);
+  setTimeout(cargarRanking, 2500);
+}
+
+// ---------- Canje (cliente) ----------
+function canjearPremio(){
+  var tel = tel10(document.getElementById("consultaTel").value) || tel10(document.getElementById("telefono").value);
+  var suc = document.getElementById("sucursal").value;
+  var msg = "Hola Los Boneless de la Granja 🎉\n\n¡Completé mis " + REGLA.VISITAS_PARA_PREMIO + " sellos!\n\n📱 Mi WhatsApp: " + (tel || "Te lo confirmo en caja") + "\n🎁 Esta es mi 5ª VISITA y quiero canjear mi " + REGLA.DESCUENTO_PORCIENTO + "% DE DESCUENTO.\n\n¿Me confirmas mi premio, por favor?";
+  abrirWA(waDe(suc), msg);
+}
+
+// ---------- Wallet ----------
+function agregarWallet(tipo){
+  var url = tipo === "apple" ? PASS_APPLE_URL : PASS_GOOGLE_URL;
+  if(!url){
+    aviso(tipo === "apple"
+      ? "El pase de Apple Wallet todavía no está publicado. El dueño debe generar el archivo .pkpass y pegar su enlace en PASS_APPLE_URL (ver instrucciones al final de la página). Mientras tanto, guarda esta página en tu pantalla de inicio."
+      : "El pase de Google Wallet todavía no está publicado. El dueño debe generar el enlace \"Guardar en Google Wallet\" y pegarlo en PASS_GOOGLE_URL (ver instrucciones al final de la página). Mientras tanto, guarda esta página en tu pantalla de inicio.");
+    return false;
+  }
+  window.location.href = url;
+  return false;
+}
+
+// ---------- Alerta de cercanía (200 m, por sucursal) ----------
+function ubicacionSucursal(suc){
+  var g = null;
+  try { g = JSON.parse(localStorage.getItem("bka_tienda_" + suc) || "null"); } catch(e){}
+  if(g && g.lat) return g;
+  return UBICACION_DEFAULT[suc] || null;
+}
+function cambiarSucursalProx(){
+  var suc = document.getElementById("proxSucursal").value;
+  var g = ubicacionSucursal(suc);
+  var el = document.getElementById("ubicacionGuardada");
+  if(el) el.textContent = g ? " ✅ Ubicación guardada para " + suc + ": " + g.lat.toFixed(5) + ", " + g.lng.toFixed(5) : " ⚠️ Esta sucursal aún no tiene ubicación fijada.";
+}
+function fijarUbicacionTienda(){
+  if(!navigator.geolocation){ aviso("Tu navegador no permite ubicación."); return; }
+  var suc = document.getElementById("proxSucursal").value;
+  navigator.geolocation.getCurrentPosition(function(p){
+    localStorage.setItem("bka_tienda_" + suc, JSON.stringify({ lat: p.coords.latitude, lng: p.coords.longitude }));
+    cambiarSucursalProx();
+    aviso("Ubicación de " + suc + " guardada: " + p.coords.latitude.toFixed(5) + ", " + p.coords.longitude.toFixed(5) + ". Ahora las alertas de 200 m se miden desde aquí.");
+  }, function(){ aviso("No se pudo leer tu ubicación. Activa el GPS y permite la ubicación para esta página."); }, { enableHighAccuracy: true });
+}
+function distanciaMetros(lat1, lng1, lat2, lng2){
+  var R = 6371000, rad = Math.PI / 180;
+  var dLat = (lat2 - lat1) * rad, dLng = (lng2 - lng1) * rad;
+  var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+var yaAviso = false, watchId = null;
+async function activarProximidad(){
+  if(!navigator.geolocation){ aviso("Tu navegador no permite ubicación."); return; }
+  var suc = document.getElementById("proxSucursal").value;
+  var g = ubicacionSucursal(suc);
+  if(!g){
+    aviso("La sucursal " + suc + " todavía no tiene su ubicación fijada. Pídele al dueño que presione \"Fijar ubicación de esta sucursal\" estando en el negocio, o prueba la alerta con el botón de abajo.");
+    return;
+  }
+  if("Notification" in window){
+    var permiso = await Notification.requestPermission();
+    if(permiso !== "granted") aviso("Sin permiso de notificaciones solo verás el aviso dentro de esta página. Actívalo para recibirlo como notificación.");
+  }
+  document.getElementById("estadoProx").textContent = "🟢 Alertas activas — midiendo distancia a " + suc + "...";
+  document.getElementById("btnProx").textContent = "🔔 ALERTAS ACTIVAS";
+  if(watchId !== null) navigator.geolocation.clearWatch(watchId);
+  watchId = navigator.geolocation.watchPosition(function(pos){
+    var d = distanciaMetros(pos.coords.latitude, pos.coords.longitude, g.lat, g.lng);
+    document.getElementById("distancia").innerHTML = Math.round(d) + " <small>m de " + suc + "</small>";
+    var pill = document.getElementById("estadoProx");
+    if(d <= RADIO_METROS){
+      pill.textContent = "📍 ¡Estás cerca! A menos de 200 m";
+      pill.classList.add("near");
+      document.getElementById("bannerCerca").style.display = "block";
+      if(!yaAviso){
+        yaAviso = true;
+        if("Notification" in window && Notification.permission === "granted"){
+          new Notification("Los Boneless de la Granja 🎉", { body: "Estás a menos de 200 m de el local. ¡Pasa por tu sello o tu 50% OFF!" });
+        }
+        if(navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      }
+    } else {
+      pill.textContent = "Estás a más de 200 m";
+      pill.classList.remove("near");
+      document.getElementById("bannerCerca").style.display = "none";
+      yaAviso = false;
+    }
+  }, function(){ document.getElementById("estadoProx").textContent = "No se pudo leer tu ubicación"; },
+  { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 });
+}
+function probarAlerta(){
+  document.getElementById("bannerCerca").style.display = "block";
+  if("Notification" in window && Notification.permission === "granted"){
+    new Notification("Los Boneless de la Granja 🎉", { body: "Estás a menos de 200 m de el local. ¡Pasa por tu sello o tu 50% OFF!" });
+  }
+  if(navigator.vibrate) navigator.vibrate([200, 100, 200]);
+  aviso("Así se verá y sonará la alerta cuando estés a menos de 200 m de el local.");
+}
+
+// ---------- Ranking Google Sheets ----------
+function nombrePublico(n){
+  var partes = (n || "Cliente").trim().split(/\s+/);
+  if(partes.length <= 1) return partes[0];
+  return partes[0] + " " + (partes[1].charAt(0) || "") + ".";
+}
+async function cargarRanking(manual){
+  var empty = document.getElementById("rankingEmpty");
+  var table = document.getElementById("rankingTable");
+  var body = document.getElementById("rankingBody");
+  var podium = document.getElementById("podium");
+  if(!GOOGLE_SCRIPT_URL){
+    empty.innerHTML = "📊 Todavía no hay registros en el ranking.<br><span style=\"font-size:12px\">Sé el primer cliente en registrar tu visita de +$300 y aparecerás en el 1er lugar. El dueño conecta Google Sheets pegando su URL de Apps Script en el código (ver instrucciones al final de esta página).</span>";
+    empty.style.display = "block"; table.style.display = "none"; podium.innerHTML = ""; return;
+  }
+  if(manual) empty.textContent = "⏳ Actualizando ranking...";
+  try{
+    var res = await fetch(GOOGLE_SCRIPT_URL + "?action=ranking");
+    var list = await res.json();
+    if(!Array.isArray(list) || list.length === 0){
+      empty.innerHTML = "📊 Todavía no hay registros.<br><span style=\"font-size:12px\">El primer cliente que registre una visita +$300 aparecerá aquí en 1er lugar.</span>";
+      empty.style.display = "block"; table.style.display = "none"; podium.innerHTML = ""; return;
+    }
+    list.sort(function(a, b){ return (b.sellos - a.sellos) || (b.montoTotal - a.montoTotal); });
+    var medals = ["🥇", "🥈", "🥉"];
+    var order = [1, 0, 2].filter(function(i){ return list[i]; });
+    podium.innerHTML = order.map(function(i){
+      var c = list[i]; var first = i === 0;
+      return "<div class=\"pod " + (first ? "first" : "") + "\"><div class=\"medal\">" + medals[i] + "</div><div class=\"pname\">" + nombrePublico(c.nombre) + "</div><div class=\"pdata\">" + c.sellos + " de " + REGLA.VISITAS_PARA_PREMIO + " sellos<br>" + formatoDinero(c.montoTotal) + "</div></div>";
+    }).join("");
+    body.innerHTML = list.map(function(c, i){
+      var pct = Math.min(c.sellos / REGLA.VISITAS_PARA_PREMIO * 100, 100);
+      var listo = c.sellos >= REGLA.VISITAS_PARA_PREMIO;
+      return "<tr class=\"" + (i === 0 ? "top1" : "") + "\"><td><b>" + (i + 1) + "</b> " + (medals[i] || "") + "</td><td><b>" + nombrePublico(c.nombre) + "</b><br>" + (listo ? "<span class=\"badge-mini badge-ready\">🎁 LISTO PARA 50% OFF</span>" : "<span class=\"badge-mini badge-progress\">En camino al premio</span>") + "</td><td>" + c.sellos + " / " + REGLA.VISITAS_PARA_PREMIO + "</td><td>" + formatoDinero(c.montoTotal) + "</td><td><div class=\"mini-bar\"><i style=\"width:" + pct + "%\"></i></div><span style=\"font-size:12px;color:#aaa\">" + pct + "% al premio</span></td></tr>";
+    }).join("");
+    empty.style.display = "none"; table.style.display = "table";
+  }catch(e){
+    empty.textContent = "No se pudo cargar el ranking en este momento. Intenta con el botón Actualizar.";
+    empty.style.display = "block";
+  }
+}
+
+function aviso(msg){ var t=document.getElementById("avisoToast"); if(!t){t=document.createElement("div");t.id="avisoToast";t.style.cssText="position:fixed;left:16px;right:16px;bottom:20px;z-index:9999;background:#111;color:#fff;padding:14px;border-radius:12px;font-weight:700;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.35)";document.body.appendChild(t);} t.textContent=msg; t.style.display="block"; t.scrollIntoView({behavior:"smooth",block:"nearest"}); clearTimeout(t._h); t._h=setTimeout(function(){t.style.display="none";},5000); }
+// ---------- Modo cajero ----------
+function pinCajero(){ return document.getElementById("pinCajero").value.trim(); }
+function pinGuardado(){ return sessionStorage.getItem("bka_pin") || ""; }
+async function entrarCajero(){
+  var pin = pinCajero();
+  if(pin.length !== 4){ showAlert("alertPin", "El PIN tiene 4 dígitos."); return; }
+  var d = await getScript("action=validar_pin&pin=" + encodeURIComponent(pin));
+  if(!d){ showAlert("alertPin", "No se pudo validar: la hoja de lealtad no está conectada."); return; }
+  if(!d.ok){ showAlert("alertPin", "PIN incorrecto."); return; }
+  sessionStorage.setItem("bka_pin", pin);
+  document.getElementById("cajeroLogin").style.display = "none";
+  document.getElementById("cajeroPanel").style.display = "block";
+  cargarPendientes(); cargarListasCajero();
+}
+function salirCajero(){
+  sessionStorage.removeItem("bka_pin");
+  document.getElementById("cajeroPanel").style.display = "none";
+  document.getElementById("cajeroLogin").style.display = "block";
+  document.getElementById("pinCajero").value = "";
+}
+async function postCajero(body){
+  body.pin = pinGuardado();
+  try{
+    var r = await fetch(GOOGLE_SCRIPT_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    return await r.json();
+  }catch(e){ return null; }
+}
+async function buscarClienteCajero(){
+  var tel = tel10(document.getElementById("cajeroTel").value);
+  if(tel.length !== 10){ showAlert("alertCajero", "Escribe el WhatsApp del cliente con 10 dígitos."); return; }
+  var d = await getScript("action=cliente&telefono=" + tel);
+  var box = document.getElementById("clienteCajero");
+  if(!d){ box.innerHTML = ""; showAlert("alertCajero", "No se pudo consultar."); return; }
+  if(!d.ok){ box.innerHTML = ""; showAlert("alertCajero", "Cliente no registrado. Regístralo primero en la sección de registro."); return; }
+  hideAlert("alertCajero");
+  box.innerHTML = "<div class=\"lista-cliente\"><b>" + d.nombre + "</b> — " + d.sucursal + "<br>🎟️ Sellos: <b>" + d.sellos + " / " + REGLA.VISITAS_PARA_PREMIO + "</b> · Visitas: " + d.visitas + " · Total: " + formatoDinero(d.total) + "<br>Estado: <b>" + d.estado + "</b>" + (d.estado === "Listo para canjear" ? " 🎁" : "") + "</div>";
+  pintar(d.sellos);
+}
+async function sellarVisita(){
+  var tel = tel10(document.getElementById("cajeroTel").value);
+  var monto = parseFloat(document.getElementById("cajeroMonto").value || "0");
+  var suc = document.getElementById("cajeroSucursal").value;
+  if(tel.length !== 10){ showAlert("alertCajero", "Escribe el WhatsApp del cliente con 10 dígitos."); return; }
+  if(monto < REGLA.MONTO_MINIMO){ showAlert("alertCajero", "El monto debe ser mayor a $" + REGLA.MONTO_MINIMO + " para dar sello."); return; }
+  var d = await postCajero({ tipo: "sello", telefono: tel, monto: monto, sucursal: suc });
+  if(!d){ showAlert("alertCajero", "No se pudo sellar: revisa la conexión."); return; }
+  if(!d.ok){
+    showAlert("alertCajero", d.error === "clave_incorrecta" ? "PIN incorrecto, vuelve a entrar." : d.error === "cliente_no_encontrado" ? "Cliente no registrado." : d.error === "monto_insuficiente" ? "Monto menor a $" + REGLA.MONTO_MINIMO + "." : "Error: " + d.error);
+    return;
+  }
+  hideAlert("alertCajero");
+  aviso("✅ Sello marcado. El cliente lleva " + d.sellos + " de " + REGLA.VISITAS_PARA_PREMIO + " sellos. Estado: " + d.estado + ".");
+  pintar(d.sellos);
+  buscarClienteCajero(); cargarPendientes(); cargarRanking();
+}
+var canjeArmado=false, canjeTimer=null;
+async function canjearPremioCajero(btn){
+  var tel = tel10(document.getElementById("cajeroTel").value);
+  if(tel.length !== 10){ showAlert("alertCajero", "Escribe el WhatsApp del cliente con 10 dígitos."); return; }
+  if(!canjeArmado){ canjeArmado=true; if(btn){btn.dataset.txt=btn.textContent; btn.textContent="⚠️ Toca otra vez para canjear (sellos a 0)";} showAlert("alertCajero","Toca otra vez CANJEAR para confirmar el 50% OFF. Los sellos se reinician a 0."); clearTimeout(canjeTimer); canjeTimer=setTimeout(function(){canjeArmado=false; if(btn&&btn.dataset.txt)btn.textContent=btn.dataset.txt;},6000); return; }
+  canjeArmado=false; clearTimeout(canjeTimer); if(btn&&btn.dataset.txt)btn.textContent=btn.dataset.txt;
+  var d = await postCajero({ tipo: "canje", telefono: tel });
+  if(!d){ showAlert("alertCajero", "No se pudo canjear: revisa la conexión."); return; }
+  if(!d.ok){
+    showAlert("alertCajero", d.error === "sin_premio" ? "Este cliente aún no tiene premio (lleva " + d.sellos + " sellos)." : d.error === "cliente_no_encontrado" ? "Cliente no registrado." : "Error: " + d.error);
+    return;
+  }
+  hideAlert("alertCajero");
+  aviso("🎁 Premio canjeado: 50% OFF aplicado. Los sellos del cliente se reinician a 0.");
+  pintar(0);
+  buscarClienteCajero(); cargarRanking();
+}
+async function cargarPendientes(){
+  var box = document.getElementById("listaPendientes");
+  if(!pinGuardado()) return;
+  var d = await getScript("action=pendientes&pin=" + encodeURIComponent(pinGuardado()));
+  if(!d || !d.ok){ box.innerHTML = "<p style=\"color:#a00;font-size:13px\">No se pudo cargar. Vuelve a entrar con el PIN.</p>"; return; }
+  if(!d.pendientes.length){ box.innerHTML = "<p style=\"color:#777;font-size:13px\">Sin visitas pendientes. 🎉</p>"; return; }
+  box.innerHTML = d.pendientes.map(function(p){
+    return "<div class=\"lista-cliente\"><b>" + p.nombre + "</b> — " + p.fecha + " · " + p.sucursal + "<br>💰 $" + p.monto + " MXN · 📱 " + p.telefono + "<div class=\"acciones\"><button class=\"btn-mini green\" onclick=\"confirmarPendiente('" + p.id + "')\">✅ Confirmar sello</button></div></div>";
+  }).join("");
+}
+async function confirmarPendiente(id){
+  var d = await postCajero({ tipo: "confirmar_sello", id: id });
+  if(!d){ aviso("No se pudo confirmar: revisa la conexión."); return; }
+  if(!d.ok){ aviso(d.error === "monto_insuficiente" ? "El monto es menor a $" + REGLA.MONTO_MINIMO + ", no da sello." : "Error: " + d.error); return; }
+  aviso("✅ Sello confirmado para " + d.nombre + ". Lleva " + d.sellos + " de " + REGLA.VISITAS_PARA_PREMIO + ". Estado: " + d.estado + ".");
+  cargarPendientes(); cargarRanking();
+}
+async function cargarListasCajero(){
+  if(!pinGuardado()) return;
+  var pin = encodeURIComponent(pinGuardado());
+  var c = await getScript("action=cumpleanos&pin=" + pin);
+  var boxC = document.getElementById("listaCumple");
+  if(c && c.ok){
+    boxC.innerHTML = c.cumpleanos.length ? c.cumpleanos.map(function(x){
+      return "<div class=\"lista-cliente\"><b>" + x.nombre + "</b> — " + x.sucursal + " · 🎟️ " + x.sellos + " sellos<div class=\"acciones\"><button class=\"btn-mini\" onclick=\"mensajeRapido('cumple','" + x.nombre.split(" ")[0] + "','" + x.telefono + "','" + x.sucursal + "')\">💬 Felicitar por WhatsApp</button></div></div>";
+    }).join("") : "<p style=\"color:#777;font-size:13px\">Nadie cumple años hoy.</p>";
+  }
+  var a = await getScript("action=ausentes&pin=" + pin);
+  var boxA = document.getElementById("listaAusentes");
+  if(a && a.ok){
+    boxA.innerHTML = a.ausentes.length ? a.ausentes.map(function(x){
+      var dias = x.dias === "nunca" ? "nunca ha venido" : x.dias + " días sin venir";
+      return "<div class=\"lista-cliente\"><b>" + x.nombre + "</b> — " + x.sucursal + " · " + dias + " · 🎟️ " + x.sellos + " sellos<div class=\"acciones\"><button class=\"btn-mini\" onclick=\"mensajeRapido('ausente','" + x.nombre.split(" ")[0] + "','" + x.telefono + "','" + x.sucursal + "','" + x.dias + "','" + x.sellos + "')\">💬 Invitar por WhatsApp</button></div></div>";
+    }).join("") : "<p style=\"color:#777;font-size:13px\">Nadie lleva 30+ días sin venir. 🎉</p>";
+  }
+}
+function mensajeRapido(tipo, nombre, tel, suc, dias, sellos){
+  var texto = "";
+  if(tipo === "cumple") texto = "🎂 ¡Feliz cumpleaños, " + nombre + "! En Los Boneless de la Granja te festejamos: pasa esta semana por el local " + suc + " a celebrar con nosotros. ¡Te esperamos! — Los Boneless de la Granja";
+  else texto = "😴 Hola " + nombre + ", ¡te extrañamos en Los Boneless de la Granja! Hace " + (dias === "nunca" ? "mucho" : dias) + " días que no nos visitas. Tu tarjeta sigue activa: llevas " + sellos + " de " + REGLA.VISITAS_PARA_PREMIO + " sellos para tu " + REGLA.DESCUENTO_PORCIENTO + "% OFF. ¿Cuándo nos vemos? Te esperamos en " + suc + ".";
+  abrirWA("52" + tel, texto);
+}
+function enviarPlantilla(tipo){
+  var nombre = document.getElementById("msgNombre").value.trim() || "[NOMBRE]";
+  var tel = tel10(document.getElementById("msgTel").value);
+  var suc = document.getElementById("cajeroSucursal").value;
+  if(tel.length !== 10){ aviso("Escribe el WhatsApp del cliente con 10 dígitos."); return; }
+  var texto = "";
+  if(tipo === "cumple") texto = "🎂 ¡Feliz cumpleaños, " + nombre + "! En Los Boneless de la Granja te festejamos: pasa esta semana por el local " + suc + " a celebrar con nosotros. ¡Te esperamos! — Los Boneless de la Granja";
+  else if(tipo === "ausente") texto = "😴 Hola " + nombre + ", ¡te extrañamos en Los Boneless de la Granja! Tu tarjeta sigue activa: llevas [SELLOS] de " + REGLA.VISITAS_PARA_PREMIO + " sellos para tu " + REGLA.DESCUENTO_PORCIENTO + "% OFF. ¿Cuándo nos vemos? Te esperamos en " + suc + ".";
+  else texto = "🔥 Hola " + nombre + ", ¡novedades en Los Boneless de la Granja! [TEXTO DE LA PROMO — lo escribe el negocio]. Te esperamos en " + suc + ". — Los Boneless de la Granja";
+  abrirWA("52" + tel, texto);
+}
+
+// ---------- Promos ----------
+function pintarPromos(){
+  var box = document.getElementById("promosLista");
+  if(!PROMOS.length) return;
+  box.innerHTML = PROMOS.map(function(p){
+    return "<div class=\"lista-cliente\" style=\"background:#FFF8D6;border-color:#d4a017\"><b>" + p.titulo + "</b><br>" + p.texto + "</div>";
+  }).join("");
+}
+
+// ---------- Inicio ----------
+cambiarSucursalProx();
+pintarPromos();
+cargarRanking();
+pintar(0);
+if(pinGuardado()){
+  document.getElementById("cajeroLogin").style.display = "none";
+  document.getElementById("cajeroPanel").style.display = "block";
+  cargarPendientes(); cargarListasCajero();
+}
+</script>
+</body>
+</html>
