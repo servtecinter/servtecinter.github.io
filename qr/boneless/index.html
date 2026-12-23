@@ -62,7 +62,7 @@ body.hoja-abierta #avisosMesaBar,body.hoja-abierta .sticky-bar{display:none!impo
 </style>
 
 <style>
-/* v5.6 EXTRA Menu que se mueve (2026-12-22): platillo en video corto en la tarjeta.
+/* v5.7 EXTRA Menu que se mueve + zoom 360 (2026-12-22): platillo en video corto en la tarjeta.
    Version propia TorreSZStore. Videos Ejemplo; el negocio pone los suyos o se le producen. */
 .menu-video-banner{background:#111;color:#fff;border:2px solid var(--yellow);border-radius:16px;padding:14px 16px;margin:0 0 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .menu-video-banner b{font-family:'Baloo 2',sans-serif;font-size:1.15rem}
@@ -72,6 +72,19 @@ body.hoja-abierta #avisosMesaBar,body.hoja-abierta .sticky-bar{display:none!impo
 .dish-video video{width:100%;height:100%;object-fit:cover;display:block}
 .dish-video .dish-badge{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.78);color:#fff;border:1.5px solid var(--yellow);border-radius:999px;padding:6px 11px;font-weight:900;font-size:.82rem;cursor:pointer;font-family:'Nunito',sans-serif}
 .dish-video .dish-extra{position:absolute;right:10px;top:10px;background:var(--yellow);color:#3a2b00;border-radius:999px;padding:4px 9px;font-weight:900;font-size:.72rem}
+
+/* v5.7: tocar platillo = zoom centrado girando 360; tocar cualquier lugar regresa. */
+.dish-video{cursor:zoom-in}
+.dish360{position:fixed;inset:0;z-index:9999;background:rgba(5,5,5,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:18px;cursor:zoom-out;perspective:1200px}
+.dish360.open{display:flex}
+.dish360-stage{width:min(94vw,760px);max-height:76vh;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d}
+.dish360-media{width:100%;max-height:76vh;object-fit:contain;border:3px solid var(--yellow);border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.65);background:#111;animation:dish360ZoomSpin 4.8s cubic-bezier(.2,.7,.2,1) forwards;transform-origin:center center;backface-visibility:visible}
+@keyframes dish360ZoomSpin{0%{transform:scale(.45) rotateY(0deg)}18%{transform:scale(1) rotateY(65deg)}50%{transform:scale(1.04) rotateY(180deg)}82%{transform:scale(1) rotateY(295deg)}100%{transform:scale(1) rotateY(360deg)}}
+.dish360-name{color:#fff;font-family:'Baloo 2',sans-serif;font-size:clamp(1.35rem,5vw,2.3rem);font-weight:900;text-align:center;margin:16px 0 2px}
+.dish360-price{color:var(--yellow);font-size:1.25rem;font-weight:900}
+.dish360-hint{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;font-weight:800;margin-top:12px;text-align:center}
+.dish360-close{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:2px solid var(--yellow);background:#111;color:#fff;font-size:1.5rem;font-weight:900;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.dish360-media{animation:none}}
 </style>
 </head>
 
@@ -702,7 +715,7 @@ function cartCount() { var c = 0; for (var k in cart) c += cart[k]; return c; }
 function cartSubtotal() { var s = 0; for (var k in cart) { var p = productById(k); if (p) s += p.price * cart[k]; } return s; }
 var tabsEl = byId("catTabs");
 function renderTabs() { tabsEl.innerHTML = ""; CATS.forEach(function (c) { var b = document.createElement("button"); b.type = "button"; b.className = "tab" + (activeCat === c.id ? " active" : ""); b.textContent = c.label; b.setAttribute("role", "tab"); b.addEventListener("click", function () { activeCat = c.id; renderTabs(); renderProducts(); }); tabsEl.appendChild(b); }); }
-function renderProducts() { var q = (byId("searchInput").value || "").toLowerCase().trim(), grid = byId("productGrid"); grid.innerHTML = ""; var shown = 0; PRODUCTS.forEach(function (p) { if (activeCat !== "todo" && p.cat !== activeCat) return; if (q && p.name.toLowerCase().indexOf(q) === -1 && (p.desc || "").toLowerCase().indexOf(q) === -1) return; shown++; var card = document.createElement("article"); card.className = "card" + (esAgotado(p) ? " agotado" : ""); var html = ""; if (p.video) html += '<div class="dish-video"><video class="dish-vid" muted loop playsinline preload="metadata" poster="' + escTxt(p.poster || "") + '" src="' + escTxt(p.video) + '" aria-label="Video de ' + escTxt(p.name) + '"></video><span class="dish-extra">EXTRA · VIDEO</span><button type="button" class="dish-badge" data-dish-toggle aria-label="Pausar o reproducir video de ' + escTxt(p.name) + '">▶ Platillo en video</button></div>'; else if (p.img) html += '<img class="ph" src="' + escTxt(p.img) + '" alt="' + escTxt(p.alt || p.name) + '" />'; html += '<div class="body">' + (esAgotado(p) ? '<span class="badge-agotado">Agotado</span>' : '') + '<h3>' + escTxt(p.name) + '</h3><p class="desc">' + escTxt(p.desc || "") + "</p>"; html += '<div class="price-row"><span class="price">' + money(p.price) + "</span>"; var qty = cart[p.id] || 0; if (esAgotado(p)) html += '<button type="button" class="add-btn" disabled>Agotado</button>'; else if (qty > 0) html += '<span class="qty-ctrl show"><button type="button" data-dec="' + escTxt(p.id) + '" aria-label="Quitar uno">−</button><b>' + qty + '</b><button type="button" data-inc="' + escTxt(p.id) + '" aria-label="Agregar uno">+</button></span>'; else html += '<button type="button" class="add-btn" data-inc="' + escTxt(p.id) + '">Agregar</button>'; html += "</div></div>"; card.innerHTML = html; grid.appendChild(card); }); byId("emptyNote").hidden = shown > 0; updateTotals(); if (typeof observarVideosMenu === "function") setTimeout(observarVideosMenu, 0); }
+function renderProducts() { var q = (byId("searchInput").value || "").toLowerCase().trim(), grid = byId("productGrid"); grid.innerHTML = ""; var shown = 0; PRODUCTS.forEach(function (p) { if (activeCat !== "todo" && p.cat !== activeCat) return; if (q && p.name.toLowerCase().indexOf(q) === -1 && (p.desc || "").toLowerCase().indexOf(q) === -1) return; shown++; var card = document.createElement("article"); card.className = "card" + (esAgotado(p) ? " agotado" : ""); var html = ""; if (p.video) html += '<div class="dish-video"><video class="dish-vid" muted loop playsinline preload="metadata" poster="' + escTxt(p.poster || "") + '" src="' + escTxt(p.video) + '" aria-label="Video de ' + escTxt(p.name) + '"></video><span class="dish-extra">EXTRA · VIDEO</span><button type="button" class="dish-badge" data-dish-toggle aria-label="Ver en grande girando 360 grados ' + escTxt(p.name) + '">🔍 Toca · Ver en 360°</button></div>'; else if (p.img) html += '<img class="ph" src="' + escTxt(p.img) + '" alt="' + escTxt(p.alt || p.name) + '" />'; html += '<div class="body">' + (esAgotado(p) ? '<span class="badge-agotado">Agotado</span>' : '') + '<h3>' + escTxt(p.name) + '</h3><p class="desc">' + escTxt(p.desc || "") + "</p>"; html += '<div class="price-row"><span class="price">' + money(p.price) + "</span>"; var qty = cart[p.id] || 0; if (esAgotado(p)) html += '<button type="button" class="add-btn" disabled>Agotado</button>'; else if (qty > 0) html += '<span class="qty-ctrl show"><button type="button" data-dec="' + escTxt(p.id) + '" aria-label="Quitar uno">−</button><b>' + qty + '</b><button type="button" data-inc="' + escTxt(p.id) + '" aria-label="Agregar uno">+</button></span>'; else html += '<button type="button" class="add-btn" data-inc="' + escTxt(p.id) + '">Agregar</button>'; html += "</div></div>"; card.innerHTML = html; grid.appendChild(card); }); byId("emptyNote").hidden = shown > 0; updateTotals(); if (typeof observarVideosMenu === "function") setTimeout(observarVideosMenu, 0); }
 function changeQty(id, delta) { if (delta > 0) { var _p = productById(id); if (_p && esAgotado(_p)) return; } var q = (cart[id] || 0) + delta; if (q <= 0) { delete cart[id]; delete extrasPorProducto[id]; delete extrasAbiertos[id]; } else cart[id] = q; renderProducts(); renderCartLines(); }
 document.addEventListener("click", function (e) { var inc = e.target.closest("[data-inc]"); if (inc) { changeQty(inc.getAttribute("data-inc"), 1); return; } var dec = e.target.closest("[data-dec]"); if (dec) { changeQty(dec.getAttribute("data-dec"), -1); return; } var combo = e.target.closest("[data-combo]"); if (combo) { var c = null; COMBOS.forEach(function (x) { if (x.id === combo.getAttribute("data-combo")) c = x; }); if (c) { c.items.forEach(function (it) { var _pp = productById(it.id); if (_pp && esAgotado(_pp)) return; cart[it.id] = (cart[it.id] || 0) + it.cant; }); renderProducts(); renderCartLines(); } return; } var add = e.target.closest("[data-add]"); if (add) { changeQty(add.getAttribute("data-add"), 1); byId("pedir").scrollIntoView({ behavior: "smooth" }); return; } });
 byId("searchInput").addEventListener("input", renderProducts);
@@ -946,7 +959,7 @@ segWire("deliverySeg", function (b) { if (b.disabled) return; delivery = b.getAt
 renderTabs(); renderProducts(); renderCombos(); mostrarReorder(); updateTotals(); cargarAgotados();
 
 </script>
-<p style="text-align:center;font-size:12px;color:#888">Los Boneless de la Granja · página PRO v5.6 menú en video EXTRA · candado código mesa · reseña Google · ventas programadas + factura · enlace galería · confirmar visible · leyenda extras · extras por producto · avisos mesero/cuenta · hacer pedido · Pantalla Viva</p><script>(function(){/* v5: chips globales retirados; extras por producto en cada renglón del carrito. */try{if(typeof GOOGLE_SCRIPT_URL!=='undefined'&&GOOGLE_SCRIPT_URL.indexOf('https://script.google.com/macros/s/AKfycbyC0Nh-7wIa-LubSyjLsSdVisbqgKLWF2EclwJXEthqZc2GA8gTiKkvlSMAVUm2pT8Z/exec')!==0){fetch(GOOGLE_SCRIPT_URL+'?action=menu').then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&Array.isArray(d.productos)&&d.productos.length&&typeof PRODUCTS!=='undefined'){PRODUCTS.length=0;d.productos.forEach(function(p){PRODUCTS.push(p)});if(typeof renderProducts==='function')renderProducts();}}).catch(function(){});}}catch(e){}})();</script><script>(function(){var X=[{"id": "aderezo-ranch-extra", "name": "Aderezo ranch extra (por confirmar)", "price": 15, "cat": "extras", "desc": "Porción extra de ranch. El ranch ya viene en medio kilo y Kilo On Fire; venta suelta por confirmar."}, {"id": "aderezo-blue-cheese", "name": "Aderezo blue cheese (por confirmar)", "price": 15, "cat": "extras", "desc": "Clásico del giro boneless/alitas. Por confirmar si lo venden."}, {"id": "aderezo-chipotle", "name": "Aderezo chipotle (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aderezo-honey-mustard", "name": "Aderezo honey mustard (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aros-cebolla", "name": "Aros de cebolla (por confirmar)", "price": 79, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "dedos-queso", "name": "Dedos de queso (por confirmar)", "price": 95, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "apio-zanahoria", "name": "Apio y zanahoria (por confirmar)", "price": 35, "cat": "papas", "desc": "Vegetales para acompañar boneless. Por confirmar si lo venden."}, {"id": "ensalada", "name": "Ensalada (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si la venden."}, {"id": "poppers-jalapeno", "name": "Poppers de jalapeño (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "nachos", "name": "Nachos (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "pepsi-400", "name": "Pepsi 400 ml (por confirmar)", "price": 25, "cat": "extras", "desc": "La Pepsi 400 ml viene en el Kilo On Fire; venta suelta y precio por confirmar."}, {"id": "agua-sabor", "name": "Agua de sabor (por confirmar)", "price": 30, "cat": "extras", "desc": "Por confirmar si la venden."}];if(typeof PRODUCTS!=="undefined"){X.forEach(function(p){if(!PRODUCTS.some(function(q){return q.id===p.id}))PRODUCTS.push(p)});if(typeof renderProducts==="function")renderProducts();}})();</script>
+<p style="text-align:center;font-size:12px;color:#888">Los Boneless de la Granja · página PRO v5.7 menú en video + zoom 360 EXTRA · candado código mesa · reseña Google · ventas programadas + factura · enlace galería · confirmar visible · leyenda extras · extras por producto · avisos mesero/cuenta · hacer pedido · Pantalla Viva</p><script>(function(){/* v5: chips globales retirados; extras por producto en cada renglón del carrito. */try{if(typeof GOOGLE_SCRIPT_URL!=='undefined'&&GOOGLE_SCRIPT_URL.indexOf('https://script.google.com/macros/s/AKfycbyC0Nh-7wIa-LubSyjLsSdVisbqgKLWF2EclwJXEthqZc2GA8gTiKkvlSMAVUm2pT8Z/exec')!==0){fetch(GOOGLE_SCRIPT_URL+'?action=menu').then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&Array.isArray(d.productos)&&d.productos.length&&typeof PRODUCTS!=='undefined'){PRODUCTS.length=0;d.productos.forEach(function(p){PRODUCTS.push(p)});if(typeof renderProducts==='function')renderProducts();}}).catch(function(){});}}catch(e){}})();</script><script>(function(){var X=[{"id": "aderezo-ranch-extra", "name": "Aderezo ranch extra (por confirmar)", "price": 15, "cat": "extras", "desc": "Porción extra de ranch. El ranch ya viene en medio kilo y Kilo On Fire; venta suelta por confirmar."}, {"id": "aderezo-blue-cheese", "name": "Aderezo blue cheese (por confirmar)", "price": 15, "cat": "extras", "desc": "Clásico del giro boneless/alitas. Por confirmar si lo venden."}, {"id": "aderezo-chipotle", "name": "Aderezo chipotle (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aderezo-honey-mustard", "name": "Aderezo honey mustard (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aros-cebolla", "name": "Aros de cebolla (por confirmar)", "price": 79, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "dedos-queso", "name": "Dedos de queso (por confirmar)", "price": 95, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "apio-zanahoria", "name": "Apio y zanahoria (por confirmar)", "price": 35, "cat": "papas", "desc": "Vegetales para acompañar boneless. Por confirmar si lo venden."}, {"id": "ensalada", "name": "Ensalada (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si la venden."}, {"id": "poppers-jalapeno", "name": "Poppers de jalapeño (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "nachos", "name": "Nachos (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "pepsi-400", "name": "Pepsi 400 ml (por confirmar)", "price": 25, "cat": "extras", "desc": "La Pepsi 400 ml viene en el Kilo On Fire; venta suelta y precio por confirmar."}, {"id": "agua-sabor", "name": "Agua de sabor (por confirmar)", "price": 30, "cat": "extras", "desc": "Por confirmar si la venden."}];if(typeof PRODUCTS!=="undefined"){X.forEach(function(p){if(!PRODUCTS.some(function(q){return q.id===p.id}))PRODUCTS.push(p)});if(typeof renderProducts==="function")renderProducts();}})();</script>
 <script>
 /* Avisos de mesa + Hacer pedido (2026-12-15): botones fijos solo en modo En mesa.
    Doble toque para confirmar (Sites bloquea confirm/alert), enfriamiento
@@ -1215,7 +1228,7 @@ renderTabs(); renderProducts(); renderCombos(); mostrarReorder(); updateTotals()
 </script>
 
 <script>
-/* v5.6 EXTRA Menu que se mueve: asigna video Ejemplo por platillo/categoria.
+/* v5.7 EXTRA Menu que se mueve + zoom 360: asigna video Ejemplo por platillo/categoria.
    Para produccion: reemplazar data URI por URL del video real del negocio
    (p.video / p.poster en CONFIG o en la hoja Menu) sin tocar el resto. */
 (function(){
@@ -1279,6 +1292,55 @@ var reloj=setInterval(function(){
   if (despues>antes && typeof renderProducts==="function") renderProducts();
   if (intentos>=10) clearInterval(reloj);
 }, 1500);
+})();
+</script>
+
+<script>
+/* v5.7 EXTRA zoom 360: captura el toque antes del pausa/reproduce v5.6. */
+(function(){
+  var overlay=document.createElement('div');
+  overlay.className='dish360'; overlay.id='dish360Overlay';
+  overlay.setAttribute('role','dialog'); overlay.setAttribute('aria-modal','true');
+  overlay.setAttribute('aria-label','Platillo en grande girando 360 grados. Toca cualquier lugar para regresar.');
+  overlay.innerHTML='<button type="button" class="dish360-close" aria-label="Regresar al menú">×</button><div class="dish360-stage"></div><div class="dish360-name"></div><div class="dish360-price"></div><div class="dish360-hint">👆 Toca cualquier lugar de la pantalla para regresar</div>';
+  document.body.appendChild(overlay);
+  var stage=overlay.querySelector('.dish360-stage'), nameEl=overlay.querySelector('.dish360-name'), priceEl=overlay.querySelector('.dish360-price');
+  var lastFocus=null, prevOverflow='';
+  function cerrar(){
+    if(!overlay.classList.contains('open')) return;
+    overlay.classList.remove('open'); stage.innerHTML='';
+    document.body.style.overflow=prevOverflow;
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function abrir(media, card){
+    lastFocus=document.activeElement; prevOverflow=document.body.style.overflow;
+    stage.innerHTML='';
+    var grande;
+    if(media.tagName==='VIDEO'){
+      grande=document.createElement('video');
+      grande.src=media.currentSrc||media.src; grande.poster=media.poster||'';
+      grande.muted=true; grande.loop=true; grande.autoplay=true; grande.playsInline=true;
+      grande.setAttribute('playsinline',''); grande.setAttribute('aria-label',media.getAttribute('aria-label')||'Platillo en video');
+    }else{
+      grande=document.createElement('img'); grande.src=media.currentSrc||media.src; grande.alt=media.alt||'Platillo';
+    }
+    grande.className='dish360-media'; stage.appendChild(grande);
+    nameEl.textContent=card&&card.querySelector('h3')?card.querySelector('h3').textContent:'Platillo';
+    priceEl.textContent=card&&card.querySelector('.price')?card.querySelector('.price').textContent:'';
+    overlay.classList.add('open'); document.body.style.overflow='hidden';
+    if(grande.play){var pr=grande.play(); if(pr&&pr.catch)pr.catch(function(){});}
+    overlay.querySelector('.dish360-close').focus();
+  }
+  document.addEventListener('click',function(e){
+    if(overlay.classList.contains('open')){ e.preventDefault(); e.stopPropagation(); cerrar(); return; }
+    var box=e.target.closest?e.target.closest('.dish-video'):null;
+    var media=box?box.querySelector('video.dish-vid'):null;
+    if(!media && e.target.classList && e.target.classList.contains('ph')) media=e.target;
+    if(!media) return;
+    e.preventDefault(); e.stopPropagation();
+    abrir(media, media.closest?media.closest('.card'):null);
+  },true);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') cerrar(); });
 })();
 </script>
 </body></html>
