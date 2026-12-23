@@ -111,9 +111,9 @@ body.hoja-abierta #avisosMesaBar,body.hoja-abierta .sticky-bar{display:none!impo
 .dish-feed-title{font-family:'Baloo 2',sans-serif;font-weight:900;font-size:1.05rem;text-shadow:0 2px 8px rgba(0,0,0,.7)}
 .dish-feed-title small{display:block;font-family:'Nunito',sans-serif;font-size:.72rem;color:var(--yellow);letter-spacing:.06em}
 .dish-feed-count{margin-left:auto;background:rgba(0,0,0,.55);border-radius:999px;padding:6px 11px;font-weight:900;font-size:.85rem}
-.dish-feed-rail{position:absolute;right:10px;bottom:150px;display:flex;flex-direction:column;gap:16px;z-index:5;align-items:center}
+.dish-feed-rail{position:absolute;right:10px;bottom:118px;display:flex;flex-direction:column;gap:11px;z-index:5;align-items:center}
 .dish-feed-rail button{background:none;border:0;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.68rem;text-shadow:0 2px 6px rgba(0,0,0,.8);padding:0}
-.dish-feed-rail .ico{width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.45);border:1.5px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-size:1.45rem;line-height:1}
+.dish-feed-rail .ico{width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.45);border:1.5px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-size:1.45rem;line-height:1}
 .dish-feed-rail button.on .ico{background:rgba(220,38,38,.85);border-color:#fff}
 .dish-feed-rail button.saved .ico{background:var(--yellow);color:#3a2b00;border-color:#fff}
 .dish-feed-info{position:absolute;left:0;right:76px;bottom:0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));color:#fff;z-index:4}
@@ -152,6 +152,7 @@ body.hoja-abierta #avisosMesaBar,body.hoja-abierta .sticky-bar{display:none!impo
 </style>
 <style>
 /* v6.0 EXTRA Ver en tu mesa AR (prueba un platillo, 2026-12-22) */
+.dish-feed-rail button.dish-feed-ar-rail .ico{background:#ffc61a;color:#171717;border:2px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .dish-feed-ar{background:#ffc61a;color:#171717;border:2px solid #fff;border-radius:999px;padding:11px 15px;font-weight:900;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .ar-overlay{position:fixed;inset:0;z-index:10020;background:linear-gradient(180deg,#171717,#2a1c05);color:#fff;display:none;flex-direction:column;font-family:'Nunito',sans-serif}
 .ar-overlay.open{display:flex}.ar-head{display:flex;align-items:center;gap:12px;padding:14px 16px}.ar-head h3{font-family:'Baloo 2',sans-serif;margin:0;font-size:1.35rem}.ar-head small{display:block;color:#ffe28a;font-weight:800}.ar-close{margin-left:auto;width:46px;height:46px;border-radius:50%;border:2px solid #ffc61a;background:#111;color:#fff;font-size:1.4rem;font-weight:900;cursor:pointer}
@@ -187,7 +188,7 @@ body.hoja-abierta #avisosMesaBar,body.hoja-abierta .sticky-bar{display:none!impo
 <div class="estado-box" id="estadoBox"><p>¿Dónde va mi pedido?<small>Escribe el folio de tu ticket (empieza con #) o tu teléfono de 10 dígitos.</small></p><div class="estado-row"><input id="estadoInput" type="text" inputmode="text" placeholder="#DDMMAA-HHMM o tu teléfono" aria-label="Folio o teléfono del pedido" /><button class="btn btn-pink" type="button" id="estadoBtn">Buscar mi pedido</button></div><div class="estado-result" id="estadoResult" hidden></div></div>
 <div class="sec-head" style="margin-bottom:10px"><h2 style="font-size:1.4rem">Combos <span class="accent">para compartir</span></h2><p>Agrega el combo en un toque: se suman todos los productos y el descuento se aplica solo.</p></div>
 <div class="grid combo-grid" id="comboGrid"></div>
-<div class="menu-video-banner"><span class="extra-tag">EXTRA</span><b>🎬 Menú que se mueve</b><p>Toca un platillo y míralo a pantalla completa, con la cámara dando la vuelta alrededor. Desliza hacia arriba o abajo para ver el siguiente, como un reel. Videos Ejemplo — el negocio pone los suyos o se le producen. <b>Prueba AR:</b> en Boneless personales toca «Ver en tu mesa» y míralo sobre tu mesa vacía.</p></div>
+<div class="menu-video-banner"><span class="extra-tag">EXTRA</span><b>🎬 Menú que se mueve</b><p>Toca un platillo y míralo a pantalla completa, con la cámara dando la vuelta alrededor. Desliza hacia arriba o abajo para ver el siguiente, como un reel. Videos Ejemplo — el negocio pone los suyos o se le producen. <b>Ver en tu mesa AR:</b> en el reel toca 📷 «En tu mesa», junto a Me gusta, y mira ese mismo platillo sobre tu mesa vacía.</p></div>
 <div class="toolbar"><div class="tabs" id="catTabs" role="tablist" aria-label="Categorías"></div><div class="search"><input type="search" id="searchInput" placeholder="Buscar en el menú…" aria-label="Buscar productos" /></div></div>
 <div class="grid" id="productGrid"></div>
 <div class="sug-strip" id="sugStrip" hidden><span class="sug-title">Te puede gustar:</span><span id="sugChips"></span></div>
@@ -1033,7 +1034,7 @@ segWire("deliverySeg", function (b) { if (b.disabled) return; delivery = b.getAt
 renderTabs(); renderProducts(); renderCombos(); mostrarReorder(); updateTotals(); cargarAgotados();
 
 </script>
-<p style="text-align:center;font-size:12px;color:#888">Los Boneless de la Granja · página PRO v6.0 EXTRA Ver en tu mesa AR un platillo + menú en video reel mesa salsas sin negro · candado código mesa · reseña Google · ventas programadas + factura · enlace galería · confirmar visible · leyenda extras · extras por producto · avisos mesero/cuenta · hacer pedido · Pantalla Viva</p><script>(function(){/* v5: chips globales retirados; extras por producto en cada renglón del carrito. */try{if(typeof GOOGLE_SCRIPT_URL!=='undefined'&&GOOGLE_SCRIPT_URL.indexOf('https://script.google.com/macros/s/AKfycbyC0Nh-7wIa-LubSyjLsSdVisbqgKLWF2EclwJXEthqZc2GA8gTiKkvlSMAVUm2pT8Z/exec')!==0){fetch(GOOGLE_SCRIPT_URL+'?action=menu').then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&Array.isArray(d.productos)&&d.productos.length&&typeof PRODUCTS!=='undefined'){PRODUCTS.length=0;d.productos.forEach(function(p){PRODUCTS.push(p)});if(typeof renderProducts==='function')renderProducts();}}).catch(function(){});}}catch(e){}})();</script><script>(function(){var X=[{"id": "aderezo-ranch-extra", "name": "Aderezo ranch extra (por confirmar)", "price": 15, "cat": "extras", "desc": "Porción extra de ranch. El ranch ya viene en medio kilo y Kilo On Fire; venta suelta por confirmar."}, {"id": "aderezo-blue-cheese", "name": "Aderezo blue cheese (por confirmar)", "price": 15, "cat": "extras", "desc": "Clásico del giro boneless/alitas. Por confirmar si lo venden."}, {"id": "aderezo-chipotle", "name": "Aderezo chipotle (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aderezo-honey-mustard", "name": "Aderezo honey mustard (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aros-cebolla", "name": "Aros de cebolla (por confirmar)", "price": 79, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "dedos-queso", "name": "Dedos de queso (por confirmar)", "price": 95, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "apio-zanahoria", "name": "Apio y zanahoria (por confirmar)", "price": 35, "cat": "papas", "desc": "Vegetales para acompañar boneless. Por confirmar si lo venden."}, {"id": "ensalada", "name": "Ensalada (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si la venden."}, {"id": "poppers-jalapeno", "name": "Poppers de jalapeño (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "nachos", "name": "Nachos (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "pepsi-400", "name": "Pepsi 400 ml (por confirmar)", "price": 25, "cat": "extras", "desc": "La Pepsi 400 ml viene en el Kilo On Fire; venta suelta y precio por confirmar."}, {"id": "agua-sabor", "name": "Agua de sabor (por confirmar)", "price": 30, "cat": "extras", "desc": "Por confirmar si la venden."}];if(typeof PRODUCTS!=="undefined"){X.forEach(function(p){if(!PRODUCTS.some(function(q){return q.id===p.id}))PRODUCTS.push(p)});if(typeof renderProducts==="function")renderProducts();}})();</script>
+<p style="text-align:center;font-size:12px;color:#888">Los Boneless de la Granja · página PRO v6.1 EXTRA Ver en tu mesa AR desde el reel (botón junto a Me gusta, mismo platillo) + menú en video reel mesa salsas sin negro · candado código mesa · reseña Google · ventas programadas + factura · enlace galería · confirmar visible · leyenda extras · extras por producto · avisos mesero/cuenta · hacer pedido · Pantalla Viva</p><script>(function(){/* v5: chips globales retirados; extras por producto en cada renglón del carrito. */try{if(typeof GOOGLE_SCRIPT_URL!=='undefined'&&GOOGLE_SCRIPT_URL.indexOf('https://script.google.com/macros/s/AKfycbyC0Nh-7wIa-LubSyjLsSdVisbqgKLWF2EclwJXEthqZc2GA8gTiKkvlSMAVUm2pT8Z/exec')!==0){fetch(GOOGLE_SCRIPT_URL+'?action=menu').then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&Array.isArray(d.productos)&&d.productos.length&&typeof PRODUCTS!=='undefined'){PRODUCTS.length=0;d.productos.forEach(function(p){PRODUCTS.push(p)});if(typeof renderProducts==='function')renderProducts();}}).catch(function(){});}}catch(e){}})();</script><script>(function(){var X=[{"id": "aderezo-ranch-extra", "name": "Aderezo ranch extra (por confirmar)", "price": 15, "cat": "extras", "desc": "Porción extra de ranch. El ranch ya viene en medio kilo y Kilo On Fire; venta suelta por confirmar."}, {"id": "aderezo-blue-cheese", "name": "Aderezo blue cheese (por confirmar)", "price": 15, "cat": "extras", "desc": "Clásico del giro boneless/alitas. Por confirmar si lo venden."}, {"id": "aderezo-chipotle", "name": "Aderezo chipotle (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aderezo-honey-mustard", "name": "Aderezo honey mustard (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aros-cebolla", "name": "Aros de cebolla (por confirmar)", "price": 79, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "dedos-queso", "name": "Dedos de queso (por confirmar)", "price": 95, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "apio-zanahoria", "name": "Apio y zanahoria (por confirmar)", "price": 35, "cat": "papas", "desc": "Vegetales para acompañar boneless. Por confirmar si lo venden."}, {"id": "ensalada", "name": "Ensalada (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si la venden."}, {"id": "poppers-jalapeno", "name": "Poppers de jalapeño (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "nachos", "name": "Nachos (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "pepsi-400", "name": "Pepsi 400 ml (por confirmar)", "price": 25, "cat": "extras", "desc": "La Pepsi 400 ml viene en el Kilo On Fire; venta suelta y precio por confirmar."}, {"id": "agua-sabor", "name": "Agua de sabor (por confirmar)", "price": 30, "cat": "extras", "desc": "Por confirmar si la venden."}];if(typeof PRODUCTS!=="undefined"){X.forEach(function(p){if(!PRODUCTS.some(function(q){return q.id===p.id}))PRODUCTS.push(p)});if(typeof renderProducts==="function")renderProducts();}})();</script>
 <script>
 /* Avisos de mesa + Hacer pedido (2026-12-15): botones fijos solo en modo En mesa.
    Doble toque para confirmar (Sites bloquea confirm/alert), enfriamiento
@@ -1385,6 +1386,7 @@ var reloj=setInterval(function(){
     '<div class="dish-feed-play"><span>▶</span></div><div class="dish-feed-heart">❤️</div>'+
     '<div class="dish-feed-hint">👆 Desliza ↑↓ para ver otro platillo</div>'+
     '<div class="dish-feed-rail">'+
+      '<button type="button" data-feed="ar" class="dish-feed-ar-rail" aria-label="Ver este platillo en tu mesa con realidad aumentada"><span class="ico">📷</span>En tu mesa</button>'+
       '<button type="button" data-feed="like"><span class="ico">🤍</span>Me gusta</button>'+
       '<button type="button" data-feed="desc"><span class="ico">💬</span>Descripción</button>'+
       '<button type="button" data-feed="save"><span class="ico">🔖</span>Guardar</button>'+
@@ -1395,7 +1397,7 @@ var reloj=setInterval(function(){
       '<div class="dish-feed-name"></div><div><span class="dish-feed-price"></span></div>'+
       '<p class="dish-feed-desc"></p>'+
       '<button type="button" class="dish-feed-descbtn">Ver descripción completa</button>'+
-      '<div class="dish-feed-addrow"><button type="button" class="dish-feed-add">＋ Agregar al pedido</button><button type="button" class="dish-feed-ar" style="display:none">📷 Ver en tu mesa AR</button>'+
+      '<div class="dish-feed-addrow"><button type="button" class="dish-feed-add">＋ Agregar al pedido</button>'+
       '<span class="dish-feed-qty"><button type="button" data-feed="dec" aria-label="Quitar uno">−</button><b>0</b><button type="button" data-feed="inc" aria-label="Agregar uno">+</button></span></div>'+
     '</div>'+
     '<div class="dish-feed-sheet" aria-label="Descripción del platillo"><div class="grab"></div>'+
@@ -1454,7 +1456,7 @@ var reloj=setInterval(function(){
     media.setAttribute('data-cat',p.cat||'');
     stage.appendChild(media);
     if(media.play){ var pr=media.play(); if(pr&&pr.catch)pr.catch(function(){}); }
-    nameEl.textContent=p.name; overlay.dataset.productId=p.id; var _arb=overlay.querySelector('.dish-feed-ar'); if(_arb)_arb.style.display=(p.id==='boneless-personales-250g')?'':'none';
+    nameEl.textContent=p.name; overlay.dataset.productId=p.id; 
     priceEl.textContent=(typeof money==='function'?money(p.price):'$'+p.price);
     descEl.textContent=p.desc||'';
     countEl.textContent=(idx+1)+' / '+lista.length;
@@ -1601,8 +1603,8 @@ var reloj=setInterval(function(){
   },true);
 })();
 </script>
-<div class="ar-overlay" id="arOverlay" role="dialog" aria-modal="true" aria-label="Ver Boneless personales en tu mesa con realidad aumentada">
-<div class="ar-head"><div><h3>📷 Ver en tu mesa</h3><small>EXTRA · PRUEBA AR · BONELESS PERSONALES 250 G · $95</small></div><button type="button" class="ar-close" id="arClose" aria-label="Cerrar AR">×</button></div>
+<div class="ar-overlay" id="arOverlay" role="dialog" aria-modal="true" aria-label="Ver el platillo en tu mesa con realidad aumentada">
+<div class="ar-head"><div><h3>📷 Ver en tu mesa</h3><small id="arDishMeta">EXTRA · VER EN TU MESA AR</small></div><button type="button" class="ar-close" id="arClose" aria-label="Cerrar AR">×</button></div>
 <div class="ar-stage"><model-viewer id="arModel" src="modelos/boneless-personales-250g.gltf" alt="Modelo 3D Ejemplo de Boneless personales 250 g en plato de 26 centímetros" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" camera-controls auto-rotate shadow-intensity="1" exposure="1.05" camera-orbit="25deg 62deg 105%" min-camera-orbit="auto auto 55%" max-camera-orbit="auto auto 180%">
 <button type="button" slot="ar-button" class="ar-launch">📷 Abrir cámara · Ponerlo en mi mesa</button>
 </model-viewer></div>
@@ -1610,15 +1612,24 @@ var reloj=setInterval(function(){
 <script>
 (function(){
  var ov=document.getElementById('arOverlay'),mv=document.getElementById('arModel'),st=document.getElementById('arStatus'),lastFocus=null;
- function abrirAR(){lastFocus=document.activeElement;ov.classList.add('open');document.body.style.overflow='hidden';document.getElementById('arClose').focus();
-   st.textContent='Cargando platillo 3D…';}
+ var MODELOS_AR={'boneless':'modelos/boneless-personales-250g.gltf','burger':'modelos/burger.gltf','papas':'modelos/papas.gltf','kilo':'modelos/kilo.gltf'};
+  function claveAR(p){if(!p)return 'boneless';if(p.id==='boneless-kilo-2pepsi'||p.id==='kilo-on-fire')return 'kilo';if(p.cat==='burgers')return 'burger';if(p.cat==='papas')return 'papas';return 'boneless';}
+  function abrirAR(productId){lastFocus=document.activeElement;
+    var p=null;try{if(typeof PRODUCTS!=='undefined'&&productId){for(var i=0;i<PRODUCTS.length;i++){if(PRODUCTS[i].id===productId){p=PRODUCTS[i];break;}}}}catch(e){}
+    if(p){var src=MODELOS_AR[claveAR(p)];if(mv.getAttribute('src')!==src)mv.setAttribute('src',src);
+      var esc=(p.id==='boneless-kilo-2pepsi'||p.id==='kilo-on-fire')?1.3:(p.id==='boneless-medio-kilo'?1.15:(p.cat==='burgers'?0.9:0.95));
+      try{mv.scale=esc+' '+esc+' '+esc;}catch(e){}
+      mv.setAttribute('alt','Modelo 3D Ejemplo de '+p.name+' para ver en tu mesa');
+      var meta=document.getElementById('arDishMeta');if(meta)meta.textContent='EXTRA · VER EN TU MESA AR · '+p.name.toUpperCase()+' · '+(typeof money==='function'?money(p.price):'$'+p.price);}
+    ov.classList.add('open');document.body.style.overflow='hidden';document.getElementById('arClose').focus();
+    st.textContent='Cargando '+(p?p.name:'platillo')+' en 3D…';}
  function cerrarAR(){ov.classList.remove('open');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
  window.abrirBonelessAR=abrirAR;
  document.getElementById('arClose').addEventListener('click',cerrarAR);
  document.addEventListener('keydown',function(e){if(ov.classList.contains('open')&&e.key==='Escape')cerrarAR();});
  document.addEventListener('click',function(e){
-   if(e.target.closest&&e.target.closest('.dish-feed-ar')){e.preventDefault();e.stopPropagation();abrirAR();return;}
-   if(e.target.closest&&e.target.closest('[data-ar-card]')){e.preventDefault();e.stopPropagation();abrirAR();}
+   if(e.target.closest&&e.target.closest('[data-feed="ar"]')){e.preventDefault();e.stopPropagation();var _ov=document.getElementById('dishFeedOverlay');abrirAR(_ov?_ov.dataset.productId:null);return;}
+   if(e.target.closest&&e.target.closest('[data-ar-card]')){e.preventDefault();e.stopPropagation();abrirAR('boneless-personales-250g');}
  },true);
  mv.addEventListener('load',function(){st.textContent=mv.canActivateAR?'Listo: toca «Abrir cámara» y apunta a tu mesa vacía.':'Este celular/navegador no activó AR: gira el platillo 3D con el dedo. En Android con ARCore y Chrome se abre la cámara.';});
  mv.addEventListener('ar-status',function(e){var s=e.detail&&e.detail.status;
@@ -1630,7 +1641,7 @@ var reloj=setInterval(function(){
    if(card&&!card.querySelector('[data-ar-card]')){var b=document.createElement('button');b.type='button';b.className='ar-card-btn';b.setAttribute('data-ar-card','1');b.textContent='📷 EXTRA · Ver en tu mesa AR';card.appendChild(b);}
  }
  ponerBotonTarjeta();setInterval(ponerBotonTarjeta,1500);
- try{var q=new URLSearchParams(location.search);if(q.get('ar')==='1'||q.get('ar')==='boneless-personales-250g')setTimeout(abrirAR,700);}catch(e){}
+ try{var q=new URLSearchParams(location.search);if(q.get('ar'))setTimeout(function(){abrirAR(q.get('ar')==='1'?'boneless-personales-250g':q.get('ar'));},700);}catch(e){}
 })();
 </script>
 </body></html>
