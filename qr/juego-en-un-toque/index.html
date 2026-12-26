@@ -14,7 +14,15 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #666;backgroun
 label{font-size:15px;color:#eee}.small{font-size:13px;color:#ccc;line-height:1.45}.hud{display:flex;justify-content:space-between;gap:6px;font-weight:900;margin:10px 2px;color:#ffe27a;font-size:15px}
 .hidden{display:none!important}.coupon{border:2px dashed #d4af37;border-radius:16px;padding:16px;text-align:center;background:#1d1a10}.folio{font-size:28px;letter-spacing:2px;color:#ffe27a;font-weight:900}
 a{color:#ffe27a}.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0}.check input{width:22px;height:22px;flex:0 0 auto}
-.controls{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:10px;margin-top:10px}.controls button{margin:0;padding:16px 6px;font-size:24px;background:#202028;color:#ffe27a;border:2px solid #d4af37;user-select:none;touch-action:none}
+.controls{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:10px;margin-top:10px}.controls button{margin:0;padding:18px 6px;min-height:78px;font-size:28px;background:#202028;color:#ffe27a;border:2px solid #d4af37;user-select:none;touch-action:none}
+#stage{position:relative}.stageTop{display:flex;gap:10px;align-items:center}.stageTop .hud{flex:1}#fsBtn{width:auto;margin:10px 0;padding:12px 16px;font-size:22px;background:#202028;color:#ffe27a;border:2px solid #d4af37}
+#rotateHint{display:none;text-align:center;font-weight:800;color:#ffe27a;margin:4px 0}
+#stage:fullscreen,#stage.expanded{background:#0b0b0d;padding:8px;display:flex;flex-direction:column;width:100%;height:100dvh;overflow:hidden}
+#stage.expanded{position:fixed;inset:0;z-index:9999}
+#stage:fullscreen canvas,#stage.expanded canvas{width:100%;max-width:calc((100dvh - 215px)*8/7);height:auto;aspect-ratio:8/7;margin:auto}
+@media (orientation:landscape){#stage:fullscreen,#stage.expanded{padding:4px 8px}#stage:fullscreen .hud,#stage.expanded .hud{margin:2px}#stage:fullscreen #fsBtn,#stage.expanded #fsBtn{margin:2px 0;padding:6px 12px}#stage:fullscreen #msg,#stage.expanded #msg{min-height:18px;font-size:14px}#stage:fullscreen .controls,#stage.expanded .controls{margin-top:4px}#stage:fullscreen .controls button,#stage.expanded .controls button{min-height:62px;padding:8px 6px;font-size:24px}#stage:fullscreen canvas,#stage.expanded canvas{height:calc(100dvh - 148px);width:auto;max-width:100%}}
+#stage:fullscreen .controls button,#stage.expanded .controls button{min-height:86px;font-size:32px}
+@media (orientation:portrait) and (max-width:700px){#stage:fullscreen #rotateHint,#stage.expanded #rotateHint{display:block}}
 .controls button:active{background:#d4af37;color:#111}.controls small{display:block;font-size:12px;margin-top:2px}
 #msg{min-height:24px;text-align:center;font-weight:800;color:#ffe27a}
 </style></head><body><main class="wrap"><section class="card">
@@ -22,14 +30,14 @@ a{color:#ffe27a}.check{display:flex;gap:10px;align-items:flex-start;margin:12px 
 <h1>Juego en un Toque</h1>
 <p class="center"><span class="badge" id="prizeBadge">10% de descuento Ejemplo · EXTRA</span></p>
 <p class="sub" id="intro">Corre, brinca huecos y tubos, rompe bloques y junta <b id="metaTxt">10</b> estrellas. Toca el <b>logo TorreSZStore</b> para crecer con traje héroe negro y dorado.</p>
-<div class="hud"><span>⭐ <span id="stars">0</span>/<span id="metaHud">10</span></span><span>❤️ <span id="lives">3</span></span><span>⏱️ <span id="time">45</span>s</span><span id="powerHud">Normal</span></div>
+<div id="stage"><div class="stageTop"><div class="hud"><span>⭐ <span id="stars">0</span>/<span id="metaHud">10</span></span><span>❤️ <span id="lives">3</span></span><span>⏱️ <span id="time">45</span>s</span><span id="powerHud">Normal</span></div><button id="fsBtn" aria-label="Pantalla completa" title="Pantalla completa">⛶</button></div><div id="rotateHint">Gira tu celular a horizontal para jugar más grande ↻</div>
 <canvas id="game" width="480" height="420" aria-label="Juego de plataformas TorreSZStore"></canvas>
 <div id="msg">Toca JUGAR y usa ◀ ▶ y BRINCAR.</div>
 <div class="controls" id="controls">
 <button id="btnLeft" aria-label="Izquierda">◀<small>IZQUIERDA</small></button>
 <button id="btnRight" aria-label="Derecha">▶<small>DERECHA</small></button>
 <button id="btnJump" aria-label="Brincar">⬆<small>BRINCAR</small></button>
-</div>
+</div></div>
 <button class="gold" id="playBtn">🎮 JUGAR</button>
 <button class="ghost" id="soundBtn">🔇 Sonido: apagado</button>
 
@@ -115,8 +123,10 @@ function hurt(reason){
  player.x=Math.max(40,player.x-170);player.y=GROUND-90;player.vx=0;player.vy=0;player.inv=100;
  msg(reason==="hole"?"¡Hueco! Pierdes una vida, bríncalo con impulso.":"¡Auch! Pierdes una vida.");
 }
-function win(){state="won";msg("🏆 ¡Meta cumplida! Genera tu cupón.");document.getElementById("winBox").classList.remove("hidden");beep(660,.12);setTimeout(()=>beep(880,.16),120);syncHud()}
-function lose(t){state="lost";msg("Fin del juego.");document.getElementById("loseTxt").textContent=t+" Juntaste "+stars+" de "+CFG.meta+" estrellas.";document.getElementById("loseBox").classList.remove("hidden");syncHud()}
+function exitFs(){const st=document.getElementById("stage");st.classList.remove("expanded");if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+async function goFs(){const st=document.getElementById("stage");try{if(st.requestFullscreen)await st.requestFullscreen();else st.classList.add("expanded")}catch(e){st.classList.add("expanded")}try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock("landscape")}catch(e){}}
+function win(){exitFs();state="won";msg("🏆 ¡Meta cumplida! Genera tu cupón.");document.getElementById("winBox").classList.remove("hidden");beep(660,.12);setTimeout(()=>beep(880,.16),120);syncHud()}
+function lose(t){exitFs();state="lost";msg("Fin del juego.");document.getElementById("loseTxt").textContent=t+" Juntaste "+stars+" de "+CFG.meta+" estrellas.";document.getElementById("loseBox").classList.remove("hidden");syncHud()}
 function jump(){if(state!=="playing")return;if(player.onGround){player.vy=-13.2;player.onGround=false;beep(520,.09,"square",.025)}}
 function update(dt){
  frame++;
@@ -184,18 +194,19 @@ function drawBackground(){
  ctx.fillStyle="#fff59d";ctx.beginPath();ctx.arc(428,52,27,0,7);ctx.fill();
  ctx.fillStyle="#ffffffdd";
  for(let i=0;i<7;i++){let x=((i*190-cam*.25)%620+620)%620-70,y=42+(i%3)*34;ctx.beginPath();ctx.ellipse(x,y,42,17,0,0,7);ctx.ellipse(x+30,y+3,34,14,0,0,7);ctx.fill()}
+ ctx.save();ctx.globalAlpha=.10;for(let i=0;i<3;i++){let x=((i*430-cam*.18)%760+760)%760-90;drawShield(x,120+(i%2)*46,92)}ctx.restore();
  ctx.fillStyle="#69b86b";
  for(let i=0;i<6;i++){let x=((i*260-cam*.45)%700+700)%700-110;ctx.beginPath();ctx.ellipse(x,GROUND+8,130,72,0,Math.PI,0);ctx.fill()}
 }
 function drawWorld(){
  drawBackground();ctx.save();ctx.translate(-cam,0);
- // huecos señalados
- holes.forEach(h=>{ctx.fillStyle="#2b1c10";ctx.fillRect(h.x,GROUND,h.w,64);ctx.fillStyle="#ffe27a";ctx.font="900 13px Arial";ctx.textAlign="center";ctx.fillText("▼ HUECO ▼",h.x+h.w/2,GROUND+24)});
+ // huecos: solo el hoyo, sin letreros
+ holes.forEach(h=>{ctx.fillStyle="#160f08";ctx.fillRect(h.x,GROUND,h.w,64);ctx.fillStyle="#3a2413";ctx.fillRect(h.x,GROUND,5,64);ctx.fillRect(h.x+h.w-5,GROUND,5,64)});
  for(const s of solids){
   if(s.type==="ground"){ctx.fillStyle="#8a5a2b";ctx.fillRect(s.x,s.y,s.w,s.h);ctx.fillStyle="#58b368";ctx.fillRect(s.x,s.y,s.w,16);
    ctx.fillStyle="#6f451f";for(let x=s.x+12;x<s.x+s.w;x+=46)ctx.fillRect(x,s.y+30,22,7)}
   else if(s.type==="pipe"){ctx.fillStyle="#1e9e4a";ctx.fillRect(s.x+6,s.y+16,s.w-12,s.h-16);ctx.fillStyle="#27c75f";rr(s.x,s.y,s.w,24,6);ctx.fill();ctx.strokeStyle="#0d5c28";ctx.lineWidth=3;ctx.strokeRect(s.x+6,s.y+16,s.w-12,s.h-16);ctx.fillStyle="#8ff0ae";ctx.fillRect(s.x+14,s.y+5,10,s.h-12)}
-  else{ctx.fillStyle="#d4af37";rr(s.x,s.y,s.w,s.h,7);ctx.fill();ctx.fillStyle="#111";ctx.font="900 11px Arial";ctx.textAlign="center";ctx.fillText("TORRESZSTORE",s.x+s.w/2,s.y+13)}
+  else{ctx.fillStyle="#d4af37";rr(s.x,s.y,s.w,s.h,7);ctx.fill();ctx.fillStyle="#fff3b0";ctx.fillRect(s.x+4,s.y+3,s.w-8,4);ctx.fillStyle="#7a5510";for(let x=s.x+14;x<s.x+s.w-6;x+=26){ctx.beginPath();ctx.arc(x,s.y+12,3,0,7);ctx.fill()}}
  }
  for(const b of bricks)if(b.alive){ctx.fillStyle="#b5651d";ctx.fillRect(b.x,b.y,b.w,b.h);ctx.strokeStyle="#6e3510";ctx.lineWidth=3;ctx.strokeRect(b.x,b.y,b.w,b.h);ctx.beginPath();ctx.moveTo(b.x,b.y+19);ctx.lineTo(b.x+b.w,b.y+19);ctx.moveTo(b.x+19,b.y);ctx.lineTo(b.x+19,b.y+19);ctx.moveTo(b.x+10,b.y+19);ctx.lineTo(b.x+10,b.y+38);ctx.moveTo(b.x+28,b.y+19);ctx.lineTo(b.x+28,b.y+38);ctx.stroke()}
  for(const b of qblocks){ctx.fillStyle=b.used?"#8d6e63":"#f5c542";rr(b.x,b.y,b.w,b.h,7);ctx.fill();ctx.strokeStyle="#7a5510";ctx.lineWidth=3;ctx.stroke();ctx.fillStyle="#111";ctx.font="900 25px Arial";ctx.textAlign="center";ctx.fillText(b.used?"·":"?",b.x+19,b.y+29)}
@@ -263,8 +274,10 @@ bind("btnLeft","left");bind("btnRight","right");bind("btnJump","jump");
 cv.addEventListener("pointerdown",e=>{if(state==="playing")jump()});
 addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="a")keys.left=true;if(e.key==="ArrowRight"||e.key==="d")keys.right=true;if(e.key===" "||e.key==="ArrowUp"||e.key==="w"){keys.jump=true;jump();e.preventDefault()}});
 addEventListener("keyup",e=>{if(e.key==="ArrowLeft"||e.key==="a")keys.left=false;if(e.key==="ArrowRight"||e.key==="d")keys.right=false;if(e.key===" "||e.key==="ArrowUp"||e.key==="w")keys.jump=false});
-document.getElementById("playBtn").onclick=()=>{reset(true);document.getElementById("playBtn").textContent="↻ Reiniciar juego"};
-document.getElementById("retryBtn").onclick=()=>reset(true);
+const isMobile=()=>matchMedia("(pointer:coarse)").matches||innerWidth<900;
+document.getElementById("fsBtn").onclick=()=>{const st=document.getElementById("stage");if(document.fullscreenElement||st.classList.contains("expanded"))exitFs();else goFs()};
+document.getElementById("playBtn").onclick=()=>{reset(true);document.getElementById("playBtn").textContent="↻ Reiniciar juego";if(isMobile())goFs()};
+document.getElementById("retryBtn").onclick=()=>{reset(true);if(isMobile())goFs()};
 document.getElementById("soundBtn").onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?"🔊 Sonido: encendido":"🔇 Sonido: apagado";if(soundOn)beep(660,.1)};
 // cupón
 function folioGen(){const d=new Date(),base=d.getFullYear().toString().slice(2)+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");return "SZS-"+base+"-"+Math.random().toString(36).slice(2,7).toUpperCase()}
