@@ -29,7 +29,7 @@ a{color:#d4af37}footer{text-align:center;color:#bfb69d;padding:24px 8px}
 <header><div class="shield">SZS</div><div>
 <span class="badge">EJEMPLO · EXTRA · PRECIO POR DEFINIR</span>
 <h1>Menú Semana <span>en un Toque</span></h1>
-<div class="sub">TorreSZStore · Para cafetería escolar o restaurante: menú de la semana + lista de compras en minutos.</div>
+<div class="sub">TorreSZStore · Cafetería, restaurante, familia o gimnasio: menú de la semana, lista de compras y rutina lunes a viernes en minutos.</div>
 </div></header>
 <section class="card no-print"><h2>1. Cuéntanos cómo comen</h2>
 <div class="grid">
@@ -40,6 +40,9 @@ a{color:#d4af37}footer{text-align:center;color:#bfb69d;padding:24px 8px}
 <div><label>Tienda para lista (Ejemplo)</label><select id="tienda"><option>Soriana Ejemplo</option><option>Mercado local Ejemplo</option><option>Mayoreo Ejemplo</option></select></div>
 <div><label>Equipo en cocina</label><select id="equipo"><option value="basico">Básico: estufa y sartén</option><option value="horno">Con horno</option><option value="completa">Cocina completa</option></select></div>
 <div id="gymBox" hidden>
+<div><label>Sexo</label><select id="sexo"><option>Hombre</option><option>Mujer</option></select></div>
+<div><label>¿Dónde entrenas?</label><select id="lugar"><option value="gimnasio">Gimnasio</option><option value="casa">Casa</option></select></div>
+<div><label>Nivel</label><select id="nivel"><option>Principiante</option><option selected>Intermedio</option><option>Avanzado</option></select></div>
 <div><label>Objetivo gimnasio (Ejemplo)</label><select id="objetivo"><option>Volumen</option><option>Definición</option><option>Mantenimiento</option></select></div>
 <div><label>Peso kg (opcional)</label><input id="peso" type="number" min="30" max="250" placeholder="Ej. 75"></div>
 <div><label>Actividad</label><select id="actividad"><option value="1.4">Ligera</option><option value="1.6" selected>Moderada</option><option value="1.8">Intensa</option></select></div>
@@ -53,7 +56,8 @@ a{color:#d4af37}footer{text-align:center;color:#bfb69d;padding:24px 8px}
 <h2>2. Tu menú de la semana <span class="badge">EJEMPLO</span></h2>
 <p id="resumen" class="note"></p>
 <div class="grid" id="dias"></div>
-<h2>3. Lista de compras estimada</h2>
+<div id="rutinaBox" hidden><h2>3. Rutina lunes a viernes <span class="badge">EJEMPLO</span></h2><p class="note" id="rutinaNota"></p><div class="grid" id="rutina"></div></div>
+<h2>4. Lista de compras estimada</h2>
 <p class="small" id="listaNota"></p>
 <table><thead><tr><th>Producto</th><th>Cantidad estimada</th><th>Uso</th></tr></thead><tbody id="lista"></tbody></table>
 <p id="costo" class="note"></p>
@@ -97,6 +101,29 @@ function fmtCant(total,unidad){
  if(total>=1000)return (total/1000).toFixed(2).replace(/\.?0+$/,"")+" "+(unidad==="ml"?"L":"kg");
  return Math.round(total)+" "+unidad;
 }
+
+const RUTINAS={
+ gimnasio:{
+  Hombre:[["Pecho + tríceps",["Press banca","Press inclinado mancuernas","Aperturas polea","Fondos asistidos","Extensión tríceps polea"]],["Espalda + bíceps",["Jalón al pecho","Remo polea","Remo mancuerna","Curl barra","Curl martillo"]],["Pierna",["Sentadilla","Prensa","Peso muerto rumano","Curl femoral","Pantorrilla de pie"]],["Hombro + abdomen",["Press militar","Elevaciones laterales","Pájaros polea","Plancha","Crunch polea"]],["Cuerpo completo + brazo",["Peso muerto ligero","Dominadas asistidas","Press pecho máquina","Curl polea","Extensión tríceps"]]],
+  Mujer:[["Glúteo + pierna",["Hip thrust","Sentadilla goblet","Peso muerto rumano","Abducción polea","Pantorrilla"]],["Espalda + bíceps",["Jalón al pecho","Remo polea","Remo mancuerna","Curl mancuernas","Face pull"]],["Pierna completa",["Prensa","Zancadas","Curl femoral","Extensión cuádriceps","Puente glúteo"]],["Pecho + hombro + tríceps",["Press mancuernas","Aperturas máquina","Press hombro","Elevaciones laterales","Extensión tríceps"]],["Glúteo + abdomen",["Hip thrust","Patada polea","Abducción máquina","Plancha","Dead bug"]]]},
+ casa:{
+  Hombre:[["Pecho + tríceps en casa",["Lagartijas","Lagartijas inclinadas","Fondos silla","Lagartijas diamante","Plancha"]],["Espalda + bíceps en casa",["Remo mochila","Remo toalla puerta","Curl mochila/libros","Superman","Curl isométrico"]],["Pierna en casa",["Sentadilla","Zancadas","Puente glúteo","Sentadilla búlgara","Pantorrilla escalón"]],["Hombro + abdomen en casa",["Lagartijas pike","Elevaciones botellas","Plancha lateral","Crunch","Mountain climbers suave"]],["Cuerpo completo en casa",["Sentadilla","Lagartijas","Remo mochila","Puente glúteo","Plancha"]]],
+  Mujer:[["Glúteo + pierna en casa",["Puente glúteo","Sentadilla","Patada glúteo","Abducción acostada","Pantorrilla"]],["Espalda + brazo en casa",["Remo mochila","Superman","Curl botellas","Fondos silla","Plancha"]],["Pierna en casa",["Zancadas","Sentadilla sumo","Peso muerto mochila","Sentadilla búlgara","Puente una pierna"]],["Torso + abdomen en casa",["Lagartijas pared/rodillas","Elevaciones botellas","Plancha lateral","Dead bug","Crunch"]],["Glúteo + cuerpo completo en casa",["Hip thrust sofá","Sentadilla","Remo mochila","Patada glúteo","Plancha"]]]}
+};
+function generarRutina(){
+ const sexo=$("sexo").value,lugar=$("lugar").value,nivel=$("nivel").value,obj=$("objetivo").value;
+ const series=nivel==="Principiante"?3:nivel==="Avanzado"?5:4;
+ const reps=obj==="Volumen"?"8-12 reps":obj==="Definición"?"12-15 reps":"10-12 reps";
+ const descanso=obj==="Volumen"?"90 seg":"60 seg";
+ const dias=["Lunes","Martes","Miércoles","Jueves","Viernes"];
+ let txt=`\n\nRUTINA LUNES A VIERNES (Ejemplo)\n${sexo} · ${lugar==="casa"?"Casa":"Gimnasio"} · ${nivel} · ${obj}\nCalentamiento: 5-8 min movilidad + 2 series ligeras del primer ejercicio.`;
+ $("rutina").innerHTML=RUTINAS[lugar][sexo].map(([foco,ej],i)=>{
+   txt+=`\n${dias[i]} - ${foco}: `+ej.map(e=>`${e} ${series}x${reps}`).join("; ")+`. Descanso ${descanso}.`;
+   return `<div class="day"><h3>${dias[i]} · ${foco}</h3><span class="small">Calentamiento 5-8 min</span>`+ej.map(e=>`<div class="meal"><b>${e}</b><span class="small">${series} series × ${reps} · descanso ${descanso}</span></div>`).join("")+`</div>`}).join("");
+ $("rutinaNota").textContent=`${sexo} · ${lugar==="casa"?"Rutina en casa":"Rutina en gimnasio"} · ${nivel} · ${obj} Ejemplo. Calentamiento 5-8 min, técnica primero, sube peso solo si completas reps con buena forma. Sábado/domingo descanso o caminata suave. No es consejo médico ni de entrenador; si duele, paras y consultas profesional.`;
+ txt+=`\nSábado/domingo: descanso o caminata suave. No es consejo médico ni de entrenador.`;
+ return txt;
+}
 $("generar").onclick=()=>{
  const personas=Math.max(1,+$("personas").value||1), presupuesto=+$("presupuesto").value||0,
  comidas=+$("comidas").value, alergias=elegidos("alergias"), gustos=elegidos("gustos"), equipo=$("equipo").value;
@@ -117,15 +144,15 @@ $("generar").onclick=()=>{
  $("lista").innerHTML=Object.keys(compras).sort().map(k=>{const [n,u]=k.split("|");
    return `<tr><td>${n}</td><td>${fmtCant(compras[k],u)}</td><td class="small">${[...uso[k]].slice(0,3).join(", ")}</td></tr>`}).join("");
  const dentro=presupuesto&&costoTotal<=presupuesto;
- let gymTxt="";
+ let gymTxt="", rutinaTxt="";
  if($("tipo").value==="Gimnasio"){const peso=+$("peso").value||75,act=+$("actividad").value,obj=$("objetivo").value;
   let kcalDia=Math.round(peso*24*act/50)*50; if(obj==="Volumen")kcalDia+=300; if(obj==="Definición")kcalDia-=400;
   const protDia=Math.round(peso*(obj==="Definición"?2.0:1.8));
-  gymTxt=` · Gimnasio ${obj} Ejemplo: meta aprox. ${kcalDia} kcal/día y ${protDia} g proteína/día (estimado Ejemplo, no consejo médico; consulta profesional de nutrición/salud)`;}
- $("resumen").textContent=`${$("tipo").value} · ${personas} porciones · ${comidas} comida(s)/día · 7 días`+(alergias.length?` · Sin: ${alergias.join(", ")}`:"")+(gustos.length?` · Gustos: ${gustos.join(", ")}`:"")+gymTxt;
+  rutinaTxt=generarRutina(); $("rutinaBox").hidden=false; gymTxt=` · Gimnasio ${obj} Ejemplo: meta aprox. ${kcalDia} kcal/día y ${protDia} g proteína/día (estimado Ejemplo, no consejo médico; consulta profesional de nutrición/salud)`;}
+ if($("tipo").value!=="Gimnasio"){$("rutinaBox").hidden=true;} $("resumen").textContent=`${$("tipo").value} · ${personas} porciones · ${comidas} comida(s)/día · 7 días`+(alergias.length?` · Sin: ${alergias.join(", ")}`:"")+(gustos.length?` · Gustos: ${gustos.join(", ")}`:"")+gymTxt;
  $("listaNota").textContent=`Lista para ${$("tienda").value}. Cantidades estimadas Ejemplo, redondea a empaques de tienda.`;
  $("costo").textContent=`Costo estimado Ejemplo: $${costoTotal.toLocaleString("es-MX")} MXN/semana`+(presupuesto?` · Presupuesto $${presupuesto.toLocaleString("es-MX")} · ${dentro?"dentro del presupuesto Ejemplo ✅":"arriba del presupuesto Ejemplo ⚠️ baja porciones o sube presupuesto"}`:"")+`. No es precio en tiempo real ni ahorro garantizado.`;
- textoLista=`MENÚ SEMANA EN UN TOQUE (Ejemplo)\n${$("resumen").textContent}\nTienda: ${$("tienda").value}\n\nLISTA DE COMPRAS ESTIMADA\n`+Object.keys(compras).sort().map(k=>{const[n,u]=k.split("|");return `- ${n}: ${fmtCant(compras[k],u)}`}).join("\n")+`\n\n${$("costo").textContent}\nhttps://lnk.bio/torreSZStore`;
+ textoLista=`MENÚ SEMANA EN UN TOQUE (Ejemplo)\n${$("resumen").textContent}`+rutinaTxt+`\nTienda: ${$("tienda").value}\n\nLISTA DE COMPRAS ESTIMADA\n`+Object.keys(compras).sort().map(k=>{const[n,u]=k.split("|");return `- ${n}: ${fmtCant(compras[k],u)}`}).join("\n")+`\n\n${$("costo").textContent}\nhttps://lnk.bio/torreSZStore`;
  $("resultado").hidden=false; $("resultado").scrollIntoView({behavior:"smooth"});
 };
 $("copiar").onclick=async()=>{await navigator.clipboard.writeText(textoLista);$("copiar").textContent="✅ Lista copiada";};
