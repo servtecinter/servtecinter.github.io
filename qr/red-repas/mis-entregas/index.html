@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Mis entregas — Red de Repartidores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#0a0a0a;
+        --bg-soft:#131313;
+        --card:#171717;
+        --card-2:#1f1f1f;
+        --line:#2c2c2c;
+        --red:#a6192e;
+        --red-soft:#e85d6b;
+        --red-dim:rgba(166,25,46,.16);
+        --ink:#f2e8d5;
+        --muted:#cbbfa8;
+        --faint:#9a8f7a;
+        --green:#3ECF6E;
+        --green-dim:rgba(62,207,110,.13);
+        --gold:#E8C33D;
+        --gold-dim:rgba(232,195,61,.13);
+        --radius:16px;
+      }
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size:16px; line-height:1.5;
+      }
+      button, a.btn, input{ min-height:44px; }
+      .wrap{ max-width:680px; margin:0 auto; padding:20px 16px 48px; }
+      header.top{ padding:10px 0 4px; }
+      .brand-row{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+      .brand-mark{
+        width:42px; height:42px; flex:0 0 42px; border-radius:12px;
+        background:var(--red-dim); border:1px solid var(--red);
+        display:flex; align-items:center; justify-content:center;
+      }
+      .brand-mark svg{ width:24px; height:24px; }
+      .brand-name{ font-family:"Archivo",sans-serif; font-weight:800; font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; color:var(--red-soft); line-height:1.25; }
+      .brand-name small{ display:block; letter-spacing:.06em; color:var(--faint); font-weight:600; text-transform:none; font-size:.78rem; }
+      h1{ font-family:"Archivo",sans-serif; font-weight:900; font-size:2rem; line-height:1.08; margin:6px 0 8px; letter-spacing:-.01em; }
+      h1 .red{ color:var(--red); }
+      .lede{ color:var(--muted); margin:0 0 18px; font-size:1rem; max-width:34rem; }
+      .note-box{
+        border:1px dashed var(--red); background:var(--red-dim); border-radius:12px;
+        padding:12px 14px; margin-bottom:22px; font-size:.92rem;
+      }
+      .note-box b{ color:var(--red-soft); }
+      .note-box p{ margin:0; }
+      .demo-banner{
+        border:1px dashed var(--gold); background:var(--gold-dim); border-radius:12px;
+        padding:12px 14px; margin-bottom:22px; font-size:.92rem;
+      }
+      .demo-banner b{ color:var(--gold); }
+      .demo-banner p{ margin:0; }
+      .alert-banner{
+        position:sticky; top:0; z-index:10;
+        background:var(--green); color:#062b12; border-radius:12px;
+        padding:12px 14px; margin-bottom:16px;
+        font-family:"Archivo",sans-serif; font-weight:800; font-size:1rem;
+        display:flex; gap:10px; align-items:center; justify-content:space-between;
+      }
+      .alert-banner button{
+        flex:0 0 auto; background:none; border:1px solid #062b12; color:#062b12;
+        border-radius:8px; font:inherit; font-size:.85rem; font-weight:800; padding:6px 10px; cursor:pointer; min-height:34px;
+      }
+      section{ margin-bottom:26px; }
+      h2{
+        font-family:"Archivo",sans-serif; font-weight:800; font-size:1.18rem;
+        margin:0 0 4px; display:flex; align-items:center; gap:9px;
+      }
+      h2 .bar{ width:22px; height:3px; background:var(--red); border-radius:2px; flex:0 0 22px; }
+      .section-sub{ color:var(--muted); font-size:.93rem; margin:0 0 14px; }
+      .card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin-bottom:12px; }
+      .card h3{ margin:0 0 3px; font-family:"Archivo",sans-serif; font-weight:800; font-size:1rem; }
+      .card p{ margin:0 0 10px; font-size:.9rem; color:var(--muted); }
+      .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+      .chip{
+        font:inherit; font-family:"Archivo",sans-serif; font-weight:800; font-size:.95rem;
+        cursor:pointer; background:var(--card-2); color:var(--ink);
+        border:1px solid var(--line); border-radius:999px; padding:10px 18px;
+      }
+      .chip.active{ border-color:var(--red); background:var(--red-dim); color:var(--red-soft); }
+      .chip small{ display:block; font-size:.75rem; font-weight:600; color:var(--faint); }
+      .chip.active small{ color:var(--red-soft); }
+      .manual-row{ display:flex; gap:8px; margin-top:12px; }
+      .manual-row input{
+        flex:1; min-width:0; background:var(--bg-soft); border:1px solid var(--line); border-radius:10px;
+        color:var(--ink); padding:10px 12px; font-size:.95rem; font-family:ui-monospace, Menlo, monospace; text-transform:uppercase;
+      }
+      .btn{
+        font:inherit; font-family:"Archivo",sans-serif; font-weight:800; font-size:.95rem;
+        cursor:pointer; background:var(--red); color:#f2e8d5; border:none; border-radius:12px; padding:12px 18px;
+      }
+      .btn:active{ transform:scale(.99); }
+      .btn.ghost{ background:transparent; color:var(--red-soft); border:1.5px solid var(--red); }
+      .btn.green{ background:var(--green); color:#062b12; }
+      .btn.gray{ background:#26262B; color:var(--faint); }
+      .btn[disabled]{ opacity:.5; cursor:not-allowed; }
+      .btn-block{ display:block; width:100%; text-align:center; text-decoration:none; }
+      .mine-line{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; font-size:.95rem; margin-bottom:12px; }
+      .mine-line b{ color:var(--red-soft); }
+      .mine-line button{ font:inherit; font-size:.85rem; font-weight:700; cursor:pointer; background:none; border:none; color:var(--red-soft); text-decoration:underline; padding:4px; }
+      /* Ganancias */
+      .gan-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:10px; }
+      .gan-box{ background:var(--bg-soft); border:1px solid var(--line); border-radius:12px; padding:12px 10px; text-align:center; }
+      .gan-box span{ display:block; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); }
+      .gan-box b{ font-family:"Archivo",sans-serif; font-size:1.35rem; font-weight:900; color:var(--ink); }
+      .gan-box small{ display:block; font-size:.78rem; color:var(--muted); margin-top:2px; }
+      .gan-box.cobrar b{ color:var(--gold); }
+      .recibo{
+        background:var(--bg-soft); border:1px solid var(--line); border-radius:12px;
+        padding:11px 13px; font-size:.92rem; color:var(--muted);
+      }
+      .recibo b{ color:var(--ink); }
+      /* Repartidor */
+      .rider-top{ display:flex; gap:13px; align-items:flex-start; }
+      .avatar{
+        width:54px; height:54px; flex:0 0 54px; border-radius:50%;
+        border:2px solid var(--red); background:var(--red-dim);
+        display:flex; align-items:center; justify-content:center;
+        font-family:"Archivo",sans-serif; font-weight:900; font-size:1.05rem; color:var(--red-soft);
+      }
+      .rider-id{ flex:1; min-width:0; }
+      .rider-name{ font-family:"Archivo",sans-serif; font-weight:800; font-size:1.06rem; line-height:1.25; margin:0; }
+      .rider-zone{ color:var(--muted); font-size:.9rem; margin:2px 0 0; }
+      .badges{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+      .badge{
+        display:inline-block; font-family:"Archivo",sans-serif; font-weight:800; font-size:.78rem;
+        letter-spacing:.05em; padding:5px 10px; border-radius:999px; border:1px solid var(--line); color:var(--muted);
+      }
+      .badge.pro{ color:var(--green); border-color:var(--green); }
+      .badge.elite{ color:var(--gold); border-color:var(--gold); }
+      .badge.delmes{ color:var(--gold); border-color:var(--gold); background:var(--gold-dim); }
+      .badge.tu{ color:var(--red-soft); border-color:var(--red); background:var(--red-dim); }
+      .rider-meta{ display:flex; flex-wrap:wrap; gap:8px 16px; margin:13px 0 0; padding-top:12px; border-top:1px solid #222228; font-size:.9rem; color:var(--muted); }
+      .rider-meta b{ color:var(--ink); }
+      .stars{ color:var(--red-soft); letter-spacing:1px; font-size:.92rem; }
+      .progress{ font-size:.88rem; color:var(--muted); margin:10px 0 0; }
+      .progress b{ color:var(--ink); }
+      .disp-btn{ width:100%; margin-top:14px; }
+      .hint{ font-size:.84rem; color:var(--faint); margin:9px 0 0; text-align:center; }
+      /* Pedidos */
+      .order-card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:12px; }
+      /* Fase 4: ruta doble agrupada */
+      .ruta-doble-head{
+        margin:0 0 10px; padding:11px 13px; border-radius:10px;
+        background:rgba(62,207,110,.12); border:1px solid rgba(62,207,110,.45);
+        font-size:.92rem; color:var(--ink);
+      }
+      .ruta-doble-head b{ color:var(--green, #3ecf6e); }
+      .order-card.ruta-doble{ border-color:rgba(62,207,110,.55); }
+      .order-head{ background:var(--card-2); border-bottom:1px solid var(--line); padding:13px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+      .order-head .biz{ font-weight:800; font-size:.98rem; }
+      .order-when{ font-size:.8rem; color:var(--faint); font-weight:700; }
+      .order-rows{ padding:6px 16px 10px; }
+      .row{ display:flex; gap:12px; padding:9px 0; border-bottom:1px solid #222228; }
+      .row:last-child{ border-bottom:none; }
+      .row dt{ flex:0 0 92px; color:var(--faint); font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding-top:2px; }
+      .row dd{ margin:0; font-weight:600; font-size:.96rem; }
+      .row dd a{ color:var(--red-soft); font-weight:700; text-decoration:none; }
+      .row dd .sin-dir{ color:var(--red-soft); font-weight:700; }
+      .totals{ display:flex; gap:10px; padding:0 16px 12px; }
+      .total-box{ flex:1; background:var(--bg-soft); border:1px solid var(--line); border-radius:12px; padding:10px 12px; text-align:center; }
+      .total-box span{ display:block; font-size:.74rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); }
+      .total-box b{ font-family:"Archivo",sans-serif; font-size:1.25rem; font-weight:900; color:var(--ink); }
+      .total-box.fee b{ color:var(--red-soft); }
+      .order-actions{ padding:0 16px 16px; display:grid; gap:8px; }
+      .route-box{ background:var(--bg-soft); border:1px solid var(--line); border-radius:12px; padding:12px; }
+      .route-box label{ display:block; font-weight:800; font-size:.85rem; margin-bottom:8px; font-family:"Archivo",sans-serif; }
+      .route-box input{
+        width:100%; background:var(--card); border:1px solid var(--line); border-radius:10px;
+        color:var(--ink); padding:10px 12px; font-size:.88rem; margin-bottom:8px;
+      }
+      .route-box .saved{ font-size:.85rem; color:var(--green); margin:0 0 8px; }
+      .route-row{ display:flex; gap:8px; }
+      .route-row .btn{ flex:1; }
+      .route-row .btn.ghost{ flex:0 0 auto; }
+      .done-msg{ background:var(--green-dim); border:1px solid var(--green); color:var(--green); border-radius:10px; padding:11px 13px; font-size:.92rem; margin:0 16px 16px; }
+      .err-msg{ background:var(--red-dim); border:1px solid var(--red); color:var(--red-soft); border-radius:10px; padding:11px 13px; font-size:.92rem; margin:0 16px 16px; }
+      /* Ranking */
+      .rank-row{
+        display:flex; gap:12px; align-items:center; background:var(--card);
+        border:1px solid var(--line); border-radius:14px; padding:13px 14px; margin-bottom:10px;
+      }
+      .rank-row.yo{ border-color:var(--red); box-shadow:0 0 0 1px var(--red); }
+      .rank-pos{
+        flex:0 0 34px; height:34px; border-radius:50%; background:var(--card-2); border:1px solid var(--line);
+        display:flex; align-items:center; justify-content:center; font-family:"Archivo",sans-serif; font-weight:900; font-size:1rem;
+      }
+      .rank-pos.p1{ background:var(--gold-dim); border-color:var(--gold); color:var(--gold); }
+      .rank-pos.p2{ background:#2a2a2e; border-color:#8a8a8e; color:#d7d7db; }
+      .rank-pos.p3{ background:rgba(205,127,50,.15); border-color:#cd7f32; color:#e0a060; }
+      .rank-id{ flex:1; min-width:0; }
+      .rank-name{ font-family:"Archivo",sans-serif; font-weight:800; font-size:1rem; line-height:1.25; margin:0; }
+      .rank-sub{ color:var(--muted); font-size:.85rem; margin:2px 0 0; }
+      .rank-num{ text-align:right; flex:0 0 auto; }
+      .rank-num b{ font-family:"Archivo",sans-serif; font-size:1.25rem; font-weight:900; display:block; line-height:1.1; }
+      .rank-num span{ font-size:.78rem; color:var(--faint); }
+      .legend{ font-size:.86rem; color:var(--muted); margin:4px 0 0; }
+      .legend b{ color:var(--ink); }
+      /* Nuevos */
+      .toggle-row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+      .toggle-btn{
+        font:inherit; font-size:.88rem; font-weight:800; cursor:pointer;
+        background:var(--card-2); color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:9px 15px;
+      }
+      .toggle-btn.active{ border-color:var(--red); background:var(--red-dim); color:var(--red-soft); }
+      .toggle-btn[disabled]{ opacity:.45; cursor:not-allowed; }
+      .empty{ color:var(--muted); font-size:.93rem; margin:0; }
+      .empty b{ color:var(--ink); }
+      footer{ border-top:1px solid var(--line); padding-top:16px; color:var(--faint); font-size:.84rem; text-align:center; }
+      footer b{ color:var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <div id="banner-nuevo" class="alert-banner" hidden>
+        <span id="banner-nuevo-text">¡Pedido nuevo en la Red!</span>
+        <button id="banner-nuevo-close" type="button">Verlo</button>
+      </div>
+
+      <header class="top">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#e85d6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h-2v-6l2-5h9l-2 5h-7z"/><path d="M14 7h4l3 3v7h-2"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+          </div>
+          <div class="brand-name">Red de Repartidores<small>TorreSZStore · Tu Negocio en un Toque</small></div>
+        </div>
+        <h1>Mis <span class="red">entregas</span></h1>
+        <p class="lede">Tus pedidos, tu ruta, tus ganancias y tu lugar en la Red. Escribe tu folio y tu contraseña y todo lo tuyo aparece aquí.</p>
+        <div class="note-box">
+          <p><b>Tu folio y tu contraseña.</b> La lista de repartidores es pública, pero tus pedidos, tus ganancias y tu disponibilidad solo las ves tú con tu contraseña. No compartas tu contraseña con nadie; si la olvidas, pídesela de nuevo a TorreSZStore. No compartas este enlace en redes ni en menús: solo para repartidores de la Red.</p>
+        </div>
+        <div id="demo-banner" class="demo-banner" hidden>
+          <p><b>MODO DEMO.</b> Estás viendo datos de ejemplo: los pedidos, las ganancias y el récord no son reales. Cuando la página tenga el enlace del sistema, se leen de tu hoja.</p>
+        </div>
+      </header>
+
+      <!-- ¿Quién eres? -->
+      <section id="sec-quien">
+        <h2><span class="bar"></span>¿Quién eres?</h2>
+        <p class="section-sub">Toca tu nombre y escribe tu contraseña. Quedan guardados en este teléfono, como el negocio en la página de la Red.</p>
+        <div class="card">
+          <div id="folio-picker">
+            <div id="folio-chips" class="chip-row"><p class="empty">Cargando repartidores…</p></div>
+            <div class="manual-row">
+              <input id="folio-manual" type="text" placeholder="O escribe tu folio: RR-005" maxlength="7" autocomplete="off" />
+              <button id="folio-manual-btn" class="btn" type="button">Entrar</button>
+            </div>
+            <div class="manual-row">
+              <input id="clave-acceso" type="password" placeholder="Escribe tu contraseña:" maxlength="10" autocomplete="off" inputmode="numeric" />
+            </div>
+            <p class="err-msg" id="login-error" hidden style="margin:12px 0 0;"></p>
+          </div>
+          <div id="folio-mine" class="mine-line" hidden>
+            <span>Soy <b id="folio-mine-name">—</b></span>
+            <button id="folio-change" type="button">Cambiar de repartidor</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mi tarjeta + disponibilidad -->
+      <section id="sec-yo" hidden>
+        <h2><span class="bar"></span>Mi lugar en el club</h2>
+        <p class="section-sub">Tu nivel, tu disponibilidad y tu progreso.</p>
+        <div class="card" id="rider-card"></div>
+        <button id="disp-btn" class="btn disp-btn" type="button">Estoy disponible</button>
+        <p class="hint" id="disp-note">Toca para cambiar. Solo cambia tu disponibilidad, nada más: ni tus pedidos ni tus ganancias.</p>
+      </section>
+
+      <!-- Ganancias -->
+      <section id="sec-ganancias" hidden>
+        <h2><span class="bar"></span>Mis ganancias</h2>
+        <p class="section-sub">Tarifa del club: $38 por entrega. Lo que ya entregaste y todavía no se te paga, TorreSZStore te lo paga y lo marca como pagado en la hoja Repartos.</p>
+        <div class="gan-grid">
+          <div class="gan-box"><span>Hoy</span><b id="gan-hoy">$0.00</b><small id="gan-hoy-n">0 entregas</small></div>
+          <div class="gan-box"><span>Esta semana</span><b id="gan-semana">$0.00</b><small id="gan-semana-n">0 entregas</small></div>
+          <div class="gan-box cobrar"><span>Por cobrar</span><b id="gan-cobrar">$0.00</b><small id="gan-cobrar-n">0 entregas</small></div>
+        </div>
+        <p class="recibo" id="gan-recibo">Esta semana: 0 entregas.</p>
+        <p class="hint">El pago se marca en la hoja Repartos (columna Pago). Si entregaste y no aparece aquí, avísale a TorreSZStore.</p>
+      </section>
+
+      <!-- Mis pedidos por entregar -->
+      <section id="sec-pedidos" hidden>
+        <h2><span class="bar"></span>Mis pedidos por entregar</h2>
+        <p class="section-sub">Los pedidos que tú tomaste en la Red. La ruta sale desde donde estás ahora.</p>
+        <div id="ruta-multi-wrap" hidden>
+          <button id="ruta-multi-btn" class="btn btn-block" type="button">Ruta de mis entregas</button>
+          <p class="hint" id="ruta-multi-note">Una sola ruta con todos tus pendientes, en el orden en que los tomaste.</p>
+        </div>
+        <div id="mis-pedidos"></div>
+      </section>
+
+      <!-- Récord -->
+      <section id="sec-ranking">
+        <h2><span class="bar"></span>Récord de la Red</h2>
+        <p class="section-sub">Quién lleva más entregas. El #1 es el Repartidor del mes.</p>
+        <div id="ranking-list"><p class="empty">Cargando récord…</p></div>
+        <p class="legend"><b>Niveles del club:</b> Novato 0–9 entregas · Pro 10–29 · Élite 30+. El Élite es el repartidor preferido para los negocios nuevos.</p>
+      </section>
+
+      <!-- Ya entregados -->
+      <section id="sec-entregados" hidden>
+        <h2><span class="bar"></span>Ya entregados</h2>
+        <p class="section-sub">Tu historial en la Red, el más reciente primero.</p>
+        <div id="entregados-list"></div>
+      </section>
+
+      <!-- Pedidos nuevos -->
+      <section id="sec-nuevos" hidden>
+        <h2><span class="bar"></span>Pedidos nuevos en la Red</h2>
+        <p class="section-sub">Se revisa solo cada 60 segundos. Si entra un pedido nuevo, suena una alerta y vibra el teléfono.</p>
+        <div class="toggle-row">
+          <button id="nuevos-cerca-btn" class="toggle-btn" type="button">Cerca de mí</button>
+          <span class="empty" id="nuevos-cerca-note"></span>
+        </div>
+        <div id="nuevos-list"><p class="empty">Cargando pedidos nuevos…</p></div>
+        <p class="hint">El sonido solo suena después de tu primer toque en la página (así lo pide el navegador). La alerta en pantalla siempre aparece. Para tomar un pedido, ábrelo en la página de la Red.</p>
+        <p style="margin-top:12px;"><a class="btn ghost btn-block" id="ir-red-btn" href="https://sites.google.com/view/redreartidorestorreszstore/home" target="_blank" rel="noopener">Ir a la Red para tomar un pedido</a></p>
+      </section>
+
+      <footer>
+        <b>Red de Repartidores</b> · Un servicio de TorreSZStore para los negocios de «Tu Negocio en un Toque».<br />
+        Esta página no muestra los teléfonos de los repartidores. Los datos del cliente solo los ve el repartidor que tomó el pedido.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        // *** /exec de la hoja de Repartidores (el mismo de la Red v4). ***
+        var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyP_oznjSQVMQ7l8dYo4WNJ_pDHVIYEK17r6xlTVj7BjnSp8U_1yPGmkwqIs9xJT9gd/exec";
+        // /exec de las hojas de los negocios (igual que en la Red v4).
+        var PEDIDOS_URLS = [
+          { nombre: "Barackawama", url: "https://script.google.com/macros/s/AKfycby6l5JJTdK4x6R7lExDmSAtFuv-gwvDLjUa6_TKu4MRh6bqI0RNXU1Cc5MdMEHCEmQ2/exec" },
+          { nombre: "Shaddai", url: "https://script.google.com/macros/s/AKfycbz9_pS01Ja2xj3k63ENg4lw2QccDqCoCqaWh24mkeBo-jbzrY5ouKC9vyJ4qfkxm1XhRA/exec" }
+        ];
+        var RED_URL = "https://sites.google.com/view/redreartidorestorreszstore/home";
+        var LIVE = !!GOOGLE_SCRIPT_URL;
+        var LS_FOLIO = "redMiFolio";
+        var LS_CLAVE = "redMiClave"; // contraseña de acceso del repartidor (4 dígitos)
+        var LS_RUTA = "redRuta_"; // + fila del reparto: la ubicación pegada por el repartidor
+        var TARIFA_CLUB = 38;
+
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+        function fmt$(n) { return "$" + (Number(n) || 0).toFixed(2); }
+        function norm(s) {
+          return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+        function inicialesDe(nombre) {
+          var partes = String(nombre || "").replace(/[""«»]/g, "").trim().split(/\s+/);
+          var ini = partes[0] ? partes[0].charAt(0) : "?";
+          if (partes[1]) ini += partes[1].charAt(0);
+          return ini.toUpperCase();
+        }
+
+        /* ---------- Datos de ejemplo (solo modo demo) ---------- */
+        var DEMO_RIDERS = [
+          { nombre: "Alicia Zamarrón Picazo", zona: "Valle Verde", vehiculo: "Duster gris", estado: "Activo", disponible: true, entregas: 12, calificacion: 4.8, folio: "RR-001", nivel: { nombre: "Pro", siguiente: 18 } },
+          { nombre: "Cristopher Torres", zona: "Por confirmar", vehiculo: "Por confirmar", estado: "Inactivo", disponible: false, entregas: 5, calificacion: 0, folio: "RR-002", nivel: { nombre: "Novato", siguiente: 5 } },
+          { nombre: "Israel Escobedo Zamarrón", zona: "Por confirmar", vehiculo: "Por confirmar", estado: "Inactivo", disponible: false, entregas: 31, calificacion: 5, folio: "RR-003", nivel: { nombre: "Élite", siguiente: null } },
+          { nombre: "Sergio Torres Villalobos", zona: "Por confirmar", vehiculo: "Por confirmar", estado: "Inactivo", disponible: false, entregas: 2, calificacion: 0, folio: "RR-004", nivel: { nombre: "Novato", siguiente: 8 } }
+        ];
+        var DEMO_MIS = {
+          repartidor: { nombre: "Alicia Zamarrón Picazo", folio: "RR-001", zona: "Valle Verde", vehiculo: "Duster gris", estado: "Activo", disponible: true, entregas: 12, calificacion: 4.8, nivel: { nombre: "Pro", siguiente: 18 }, es_del_mes: false },
+          pendientes: [
+            { fila: 2, fecha: "30/11/2026 10:00", negocio: "Barackawama", cliente: "Cliente de ejemplo", tarifa: 38, total: 170, estado: "Pendiente", pago: "Pendiente", folio_pedido: "261130-1000", direccion: "Av. Cóndor 1950, col. Paso del Águila", telefono: "528100000001", ruta: "RUTA-EJEMPLO" },
+            { fila: 3, fecha: "30/11/2026 09:15", negocio: "Barackawama", cliente: "Cliente de la misma ruta", tarifa: 38, total: 120, estado: "Pendiente", pago: "Pendiente", folio_pedido: "261130-0915", direccion: "Av. Cóndor 2100, col. Paso del Águila", telefono: "528100000002", ruta: "RUTA-EJEMPLO" }
+          ],
+          entregados: [
+            { fila: 4, fecha: "30/11/2026 08:00", negocio: "Barackawama", cliente: "Cliente entregado", tarifa: 38, total: 250, estado: "Entregado", pago: "Pendiente", folio_pedido: "261130-0800", direccion: "Av. Sendero 100", telefono: "528100000003" }
+          ],
+          ganancias: { hoy: { entregas: 1, total: 38 }, semana: { entregas: 3, total: 114 }, por_cobrar: { entregas: 2, total: 76 } },
+          tarifa_club: 38
+        };
+        var DEMO_NUEVOS = [
+          { negocio: "Barackawama", negocioCorto: "Barackawama", recoger: "C. Julio A. Roca 9302, El Porvenir", cliente: "Sergio Torres", entregar: "Av. Cóndor 1950, col. Paso del Águila", productos: "2× Litro sin toppings, 1× Tostada de ceviche", total: "$170.00", pago: "Efectivo", tarifa: "$38.00", fecha: "30/11/2026", hora: "19:30" },
+          { negocio: "SHADDAI Club de Nutrición", negocioCorto: "Shaddai", recoger: "Calle Seguridad Social 4920, Valle de Infonavit", cliente: "Juan Antonio Torres Zamarron", entregar: "Av hda mitras 234 entre seguridad social", productos: "1x Malteada Nutricional (Chico)", total: "$80.00", pago: "Por confirmar", tarifa: "$38.00", fecha: "30/11/2026", hora: "15:12" }
+        ];
+
+        /* ---------- Mi folio (se recuerda en este teléfono/navegador) ---------- */
+        function leerMiFolio() {
+          try { return localStorage.getItem(LS_FOLIO) || null; } catch (e) { return null; }
+        }
+        function guardarMiFolio(f) {
+          try { localStorage.setItem(LS_FOLIO, f); } catch (e) { /* sin almacenamiento: se elige cada vez */ }
+        }
+        function olvidarMiFolio() {
+          try { localStorage.removeItem(LS_FOLIO); } catch (e) { /* nada que borrar */ }
+        }
+        function leerMiClave() {
+          try { return localStorage.getItem(LS_CLAVE) || null; } catch (e) { return null; }
+        }
+        function guardarMiClave(c) {
+          try { localStorage.setItem(LS_CLAVE, c); } catch (e) { /* sin almacenamiento: se pide cada vez */ }
+        }
+        function olvidarMiClave() {
+          try { localStorage.removeItem(LS_CLAVE); } catch (e) { /* nada que borrar */ }
+        }
+        var miFolio = leerMiFolio();
+        var miClave = leerMiClave();
+        var miRedToken = ""; // v4.7.3 token firmado (solo memoria)
+        function obtenerRedToken() {
+          if (!LIVE || !miFolio || !miClave) return Promise.resolve("");
+          if (miRedToken) return Promise.resolve(miRedToken);
+          return fetch(GOOGLE_SCRIPT_URL + "?action=validar_acceso&folio=" + encodeURIComponent(miFolio) + "&clave=" + encodeURIComponent(miClave))
+            .then(function (r) { return r.json(); })
+            .then(function (d) { miRedToken = (d && d.red_token) || ""; return miRedToken; })
+            .catch(function () { return ""; });
+        }
+        // Sesión vieja (de antes de la contraseña): sin clave no hay entrada.
+        if (miFolio && !miClave) { miFolio = null; olvidarMiFolio(); }
+        var folioPendiente = null; // folio elegido, aún sin validar
+        var misDatos = null;   // respuesta de ?action=mis_repartos
+        var rankingDatos = null;
+        var filtroCerca = false; // filtro "cerca de mí" en pedidos nuevos
+
+        /* ---------- Sonido y vibración (alerta de pedido nuevo) ---------- */
+        var audioCtx = null;
+        document.addEventListener("pointerdown", function () {
+          try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+          } catch (e) { /* sin audio: queda la alerta en pantalla */ }
+        }, { once: false });
+        function beep() {
+          try {
+            var ctx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+            audioCtx = ctx;
+            [0, 0.18, 0.36].forEach(function (d) {
+              var o = ctx.createOscillator(), g = ctx.createGain();
+              o.type = "sine"; o.frequency.value = 880;
+              g.gain.setValueAtTime(0.0001, ctx.currentTime + d);
+              g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + d + 0.02);
+              g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + d + 0.15);
+              o.connect(g); g.connect(ctx.destination);
+              o.start(ctx.currentTime + d); o.stop(ctx.currentTime + d + 0.16);
+            });
+          } catch (e) { /* sin audio: queda la alerta en pantalla */ }
+          try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) { /* sin vibración */ }
+        }
+
+        /* ---------- Rutas (Google Maps) ---------- */
+        function rutaGuardada(fila) {
+          try { return localStorage.getItem(LS_RUTA + fila) || ""; } catch (e) { return ""; }
+        }
+        function guardarRuta(fila, valor) {
+          try {
+            if (valor) localStorage.setItem(LS_RUTA + fila, valor);
+            else localStorage.removeItem(LS_RUTA + fila);
+          } catch (e) { /* sin almacenamiento */ }
+        }
+        // Destino de un pedido: {kind:"url"|"texto", valor} o null si no hay dirección.
+        // Un reparto viejo sin dirección llega como "sin dirección registrada": no es
+        // una dirección real, así que no genera botón de Ruta (nunca inventar destino).
+        function destinoDe(p) {
+          var guardada = (rutaGuardada(p.fila) || "").trim();
+          if (guardada) {
+            if (/^https?:\/\//i.test(guardada)) return { kind: "url", valor: guardada };
+            return { kind: "texto", valor: guardada };
+          }
+          var d = (p.direccion || "").trim();
+          if (!d || d === "sin dirección registrada") return null;
+          return { kind: "texto", valor: d };
+        }
+        function mapsDirUrl(texto) {
+          return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(texto) + "&travelmode=driving";
+        }
+        function rutaHref(p) {
+          var d = destinoDe(p);
+          if (!d) return null;
+          if (d.kind === "url") return d.valor;
+          return mapsDirUrl(d.valor);
+        }
+
+        /* ---------- Selector de folio ---------- */
+        function renderPicker(riders) {
+          var chips = document.getElementById("folio-chips");
+          chips.innerHTML = "";
+          if (!riders || !riders.length) {
+            chips.innerHTML = '<p class="empty"><b>Aún no hay repartidores registrados.</b> Da de alta repartidores en la hoja con Estado Activo y aparecerán aquí.</p>';
+            return;
+          }
+          riders.forEach(function (r) {
+            var chip = document.createElement("button");
+            chip.type = "button";
+            chip.dataset.folio = r.folio || "";
+            chip.className = "chip" + (r.folio === miFolio ? " active" : "");
+            chip.innerHTML = "";
+            var nombre = document.createElement("span");
+            nombre.textContent = r.nombre;
+            chip.appendChild(nombre);
+            var sub = document.createElement("small");
+            sub.textContent = (r.folio || "") + " · Nivel " + ((r.nivel && r.nivel.nombre) || "Novato") + " · " + (r.entregas || 0) + " entregas";
+            chip.appendChild(sub);
+            chip.addEventListener("click", function () { elegirFolio(r.folio); });
+            chips.appendChild(chip);
+          });
+        }
+        function renderMine() {
+          var picker = document.getElementById("folio-picker");
+          var mine = document.getElementById("folio-mine");
+          if (miFolio) {
+            picker.hidden = true;
+            mine.hidden = false;
+            var nombre = (misDatos && misDatos.repartidor) ? misDatos.repartidor.nombre : miFolio;
+            document.getElementById("folio-mine-name").textContent = nombre + " (" + miFolio + ")";
+          } else {
+            picker.hidden = false;
+            mine.hidden = true;
+          }
+        }
+        function mostrarLoginError(msg) {
+          var el = document.getElementById("login-error");
+          if (!msg) { el.hidden = true; el.textContent = ""; return; }
+          el.textContent = msg;
+          el.hidden = false;
+        }
+        // Tocar un nombre solo deja el folio listo: falta la contraseña.
+        function elegirFolio(folio) {
+          folio = String(folio || "").trim().toUpperCase();
+          if (!/^RR-\d{3}$/.test(folio)) {
+            mostrarLoginError("Ese folio no tiene el formato RR-001. Revísalo o toca tu nombre arriba.");
+            return;
+          }
+          folioPendiente = folio;
+          document.getElementById("folio-manual").value = folio;
+          var chips = document.querySelectorAll("#folio-chips .chip");
+          chips.forEach(function (c) { c.classList.toggle("active", c.dataset.folio === folio); });
+          mostrarLoginError("");
+          document.getElementById("clave-acceso").focus();
+        }
+        // Entrar: valida folio + contraseña en el sistema antes de cargar nada personal.
+        function entrarConClave() {
+          var folio = (document.getElementById("folio-manual").value || folioPendiente || "").trim().toUpperCase();
+          var clave = (document.getElementById("clave-acceso").value || "").trim();
+          if (!/^RR-\d{3}$/.test(folio)) {
+            mostrarLoginError("Escribe tu folio (por ejemplo RR-001).");
+            return;
+          }
+          if (!clave) {
+            mostrarLoginError("Escribe tu contraseña.");
+            return;
+          }
+          if (!LIVE) {
+            miFolio = folio; miClave = clave;
+            guardarMiFolio(folio); guardarMiClave(clave);
+            misDatos = null;
+            renderMine();
+            cargarTodo();
+            return;
+          }
+          var btn = document.getElementById("folio-manual-btn");
+          btn.disabled = true;
+          btn.textContent = "Entrando…";
+          fetch(GOOGLE_SCRIPT_URL + "?action=validar_acceso&folio=" + encodeURIComponent(folio) + "&clave=" + encodeURIComponent(clave))
+            .then(function (resp) { return resp.json(); })
+            .then(function (data) {
+              btn.disabled = false;
+              btn.textContent = "Entrar";
+              if (data && data.ok) {
+                miFolio = folio; miClave = clave; miRedToken = data.red_token || "";
+                guardarMiFolio(folio); guardarMiClave(clave);
+                document.getElementById("clave-acceso").value = "";
+                mostrarLoginError("");
+                misDatos = null;
+                renderMine();
+                cargarTodo();
+              } else {
+                var err = (data && data.error) || "";
+                document.getElementById("clave-acceso").value = "";
+                if (err === "sin_clave") mostrarLoginError("Todavía no tienes contraseña. Pídele tu código de acceso a TorreSZStore.");
+                else mostrarLoginError("Folio o contraseña incorrectos, inténtalo de nuevo");
+              }
+            })
+            .catch(function () {
+              btn.disabled = false;
+              btn.textContent = "Entrar";
+              mostrarLoginError("No se pudo verificar. Revisa tu conexión e inténtalo de nuevo.");
+            });
+        }
+        document.getElementById("folio-manual-btn").addEventListener("click", function () {
+          entrarConClave();
+        });
+        document.getElementById("folio-manual").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") entrarConClave();
+        });
+        document.getElementById("clave-acceso").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") entrarConClave();
+        });
+        document.getElementById("folio-change").addEventListener("click", function () {
+          miFolio = null;
+          miClave = null;
+          miRedToken = "";
+          folioPendiente = null;
+          olvidarMiFolio();
+          olvidarMiClave();
+          document.getElementById("clave-acceso").value = "";
+          document.getElementById("folio-manual").value = "";
+          mostrarLoginError("");
+          misDatos = null;
+          ["sec-yo", "sec-ganancias", "sec-pedidos", "sec-entregados", "sec-nuevos"].forEach(function (id) {
+            document.getElementById(id).hidden = true;
+          });
+          renderMine();
+          cargarRiders();
+        });
+
+        /* ---------- Cargar mis datos + ranking ---------- */
+        function cargarTodo() {
+          if (!miFolio) return;
+          if (!LIVE) {
+            misDatos = JSON.parse(JSON.stringify(DEMO_MIS));
+            misDatos.repartidor.folio = miFolio;
+            var demo = DEMO_RIDERS.filter(function (r) { return r.folio === miFolio; })[0];
+            if (demo) {
+              misDatos.repartidor.nombre = demo.nombre;
+              misDatos.repartidor.nivel = demo.nivel;
+              misDatos.repartidor.entregas = demo.entregas;
+            }
+            renderTodo();
+            return;
+          }
+          if (!miClave) {
+            mostrarLoginError("Escribe tu contraseña.");
+            return;
+          }
+          fetch(GOOGLE_SCRIPT_URL + "?action=mis_repartos&folio=" + encodeURIComponent(miFolio) + "&clave=" + encodeURIComponent(miClave))
+            .then(function (resp) { return resp.json(); })
+            .then(function (data) {
+              if (data && data.ok) { misDatos = data; renderTodo(); }
+              else {
+                var err = (data && data.error) || "";
+                if (err === "clave_incorrecta" || err === "sin_clave" || err === "folio_no_existe" || err === "falta_folio") {
+                  // Sesión inválida o sin clave: fuera, a entrar de nuevo.
+                  miFolio = null; miClave = null; miRedToken = "";
+                  olvidarMiFolio(); olvidarMiClave();
+                  misDatos = null;
+                  ["sec-yo", "sec-ganancias", "sec-pedidos", "sec-entregados", "sec-nuevos"].forEach(function (id) {
+                    document.getElementById(id).hidden = true;
+                  });
+                  renderMine();
+                  mostrarLoginError(err === "sin_clave"
+                    ? "Todavía no tienes contraseña. Pídele tu código de acceso a TorreSZStore."
+                    : "Folio o contraseña incorrectos, inténtalo de nuevo");
+                  return;
+                }
+                document.getElementById("mis-pedidos").innerHTML = '<p class="empty"><b>Folio no encontrado.</b> Revisa tu folio o toca tu nombre arriba. Si te acabas de registrar, TorreSZStore todavía no te activa.</p>';
+                ["sec-yo", "sec-ganancias", "sec-pedidos", "sec-entregados", "sec-nuevos"].forEach(function (id) {
+                  document.getElementById(id).hidden = true;
+                });
+              }
+            })
+            .catch(function () {
+              document.getElementById("mis-pedidos").innerHTML = '<p class="empty"><b>No se pudieron cargar tus entregas.</b> Revisa tu conexión e inténtalo de nuevo.</p>';
+            });
+          cargarRanking();
+        }
+        function cargarRanking() {
+          if (!LIVE) { renderRanking(DEMO_RIDERS.map(function (r, i) {
+            return { posicion: i + 1, folio: r.folio, nombre: r.nombre, zona: r.zona, vehiculo: r.vehiculo, entregas: r.entregas, calificacion: r.calificacion, disponible: r.disponible, nivel: r.nivel, es_del_mes: r.folio === "RR-003" };
+          })); return; }
+          fetch(GOOGLE_SCRIPT_URL + "?action=ranking")
+            .then(function (resp) { return resp.json(); })
+            .then(function (data) {
+              if (data && data.ok) renderRanking(data.ranking || []);
+            })
+            .catch(function () {
+              document.getElementById("ranking-list").innerHTML = '<p class="empty"><b>No se pudo cargar el récord.</b> Inténtalo de nuevo en un momento.</p>';
+            });
+        }
+        function cargarRiders() {
+          if (!LIVE) { renderPicker(DEMO_RIDERS); return; }
+          fetch(GOOGLE_SCRIPT_URL + "?action=repartidores")
+            .then(function (resp) { return resp.json(); })
+            .then(function (data) { renderPicker((data && data.repartidores) || []); })
+            .catch(function () {
+              document.getElementById("folio-chips").innerHTML = '<p class="empty"><b>No se pudo cargar la lista.</b> Escribe tu folio abajo (por ejemplo RR-001).</p>';
+            });
+        }
+
+        function nivelBadge(nivel) {
+          var nombre = (nivel && nivel.nombre) || "Novato";
+          var clase = nombre === "Élite" ? "elite" : (nombre === "Pro" ? "pro" : "");
+          return '<span class="badge ' + clase + '">Nivel ' + esc(nombre) + '</span>';
+        }
+
+        function renderTodo() {
+          if (!misDatos) return;
+          var r = misDatos.repartidor;
+          renderMine();
+          ["sec-yo", "sec-ganancias", "sec-pedidos", "sec-entregados", "sec-nuevos"].forEach(function (id) {
+            document.getElementById(id).hidden = false;
+          });
+          // Mi tarjeta
+          var siguiente = (r.nivel && r.nivel.siguiente != null)
+            ? "<p class=\"progress\">Te faltan <b>" + r.nivel.siguiente + " entregas</b> para " + (r.nivel.nombre === "Novato" ? "Pro" : "Élite") + ".</p>"
+            : "<p class=\"progress\"><b>Nivel máximo.</b> Eres Élite: el preferido para los negocios nuevos.</p>";
+          document.getElementById("rider-card").innerHTML =
+            '<div class="rider-top">' +
+              '<div class="avatar" aria-hidden="true">' + esc(inicialesDe(r.nombre)) + '</div>' +
+              '<div class="rider-id">' +
+                '<p class="rider-name">' + esc(r.nombre) + '</p>' +
+                '<p class="rider-zone">' + esc(r.zona || "—") + ' · ' + esc(r.vehiculo || "—") + ' · Folio ' + esc(r.folio) + '</p>' +
+                '<div class="badges">' + nivelBadge(r.nivel) +
+                  (r.es_del_mes ? '<span class="badge delmes">★ Repartidor del mes</span>' : "") +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="rider-meta">' +
+              '<span><span class="stars" aria-hidden="true">★★★★★</span> <b>' + (r.calificacion ? Number(r.calificacion).toFixed(1) : "—") + '</b></span>' +
+              '<span><b>' + (r.entregas || 0) + '</b> entregas en total</span>' +
+            '</div>' + siguiente;
+          renderDisp(r);
+          renderGanancias(misDatos.ganancias || { hoy: { entregas: 0, total: 0 }, semana: { entregas: 0, total: 0 }, por_cobrar: { entregas: 0, total: 0 } });
+          renderPedidos(misDatos.pendientes || []);
+          renderEntregados(misDatos.entregados || []);
+        }
+
+        function renderDisp(r) {
+          var btn = document.getElementById("disp-btn");
+          if (r.disponible) {
+            btn.textContent = "Estoy disponible — toca para ponerte no disponible";
+            btn.className = "btn green disp-btn";
+          } else {
+            btn.textContent = "No disponible — toca para ponerte disponible";
+            btn.className = "btn gray disp-btn";
+          }
+          btn.disabled = false;
+        }
+        document.getElementById("disp-btn").addEventListener("click", function () {
+          if (!misDatos || !miFolio) return;
+          var btn = document.getElementById("disp-btn");
+          var nuevo = misDatos.repartidor.disponible ? "inactivo" : "activo";
+          btn.disabled = true;
+          btn.textContent = "Cambiando…";
+          if (!LIVE) {
+            misDatos.repartidor.disponible = nuevo === "activo";
+            misDatos.repartidor.estado = nuevo === "activo" ? "Activo" : "Inactivo";
+            renderDisp(misDatos.repartidor);
+            return;
+          }
+          fetch(GOOGLE_SCRIPT_URL + "?action=disponibilidad&folio=" + encodeURIComponent(miFolio) + "&estado=" + nuevo + "&clave=" + encodeURIComponent(miClave))
+            .then(function (resp) { return resp.json(); })
+            .then(function (data) {
+              if (data && data.ok) {
+                misDatos.repartidor.disponible = !!data.disponible;
+                misDatos.repartidor.estado = data.estado;
+                renderDisp(misDatos.repartidor);
+                cargarRanking();
+              } else {
+                btn.disabled = false;
+                renderDisp(misDatos.repartidor);
+                var err = (data && data.error) || "";
+                document.getElementById("disp-note").textContent = (err === "clave_incorrecta" || err === "sin_clave" || err === "folio_no_existe")
+                  ? "Tu sesión caducó. Vuelve a entrar con tu folio y contraseña."
+                  : "No se pudo cambiar. Si te acabas de registrar, TorreSZStore todavía no te activa.";
+              }
+            })
+            .catch(function () {
+              btn.disabled = false;
+              renderDisp(misDatos.repartidor);
+            });
+        });
+
+        function renderGanancias(g) {
+          document.getElementById("gan-hoy").textContent = fmt$(g.hoy.total);
+          document.getElementById("gan-hoy-n").textContent = g.hoy.entregas + (g.hoy.entregas === 1 ? " entrega" : " entregas");
+          document.getElementById("gan-semana").textContent = fmt$(g.semana.total);
+          document.getElementById("gan-semana-n").textContent = g.semana.entregas + (g.semana.entregas === 1 ? " entrega" : " entregas");
+          document.getElementById("gan-cobrar").textContent = fmt$(g.por_cobrar.total);
+          document.getElementById("gan-cobrar-n").textContent = g.por_cobrar.entregas + (g.por_cobrar.entregas === 1 ? " entrega" : " entregas");
+          var recibo = document.getElementById("gan-recibo");
+          if (g.semana.entregas === 0) {
+            recibo.innerHTML = "Esta semana: <b>0 entregas</b>. Tu primera entrega de la semana te pone en el récord.";
+          } else if (Math.round(g.semana.total * 100) === g.semana.entregas * TARIFA_CLUB * 100) {
+            recibo.innerHTML = "Esta semana: <b>" + g.semana.entregas + " entregas × $38 = " + fmt$(g.semana.total) + "</b>.";
+          } else {
+            recibo.innerHTML = "Esta semana: <b>" + g.semana.entregas + " entregas · " + fmt$(g.semana.total) + "</b>.";
+          }
+        }
+
+        /* ---------- Mis pedidos por entregar ---------- */
+        function renderPedidos(pendientes) {
+          var box = document.getElementById("mis-pedidos");
+          var multiWrap = document.getElementById("ruta-multi-wrap");
+          box.innerHTML = "";
+          if (!pendientes.length) {
+            multiWrap.hidden = true;
+            box.innerHTML = '<p class="empty"><b>Sin pedidos por entregar.</b> Cuando tomes un pedido en la página de la Red, aparecerá aquí con su ruta.</p>';
+            return;
+          }
+          var conRuta = pendientes.filter(function (p) { return destinoDe(p); }).length;
+          multiWrap.hidden = conRuta < 1;
+          document.getElementById("ruta-multi-note").textContent =
+            conRuta === pendientes.length
+              ? "Una sola ruta con todos tus pendientes, en el orden en que los tomaste."
+              : (pendientes.length - conRuta) + (pendientes.length - conRuta === 1 ? " pedido sin dirección no entra" : " pedidos sin dirección no entran") + " en la ruta.";
+          // Fase 4: los pedidos de una ruta doble (mismo id en "ruta") van
+          // juntos con su encabezado; cada uno conserva su propio botón
+          // "Marcar entregado" y su tarifa de $38.
+          var conteoRuta = {};
+          pendientes.forEach(function (p) {
+            if (p.ruta) conteoRuta[p.ruta] = (conteoRuta[p.ruta] || 0) + 1;
+          });
+          var rutaYaEncabezada = {};
+          pendientes.forEach(function (p) {
+            var enRutaDoble = !!(p.ruta && conteoRuta[p.ruta] >= 2);
+            if (enRutaDoble && !rutaYaEncabezada[p.ruta]) {
+              rutaYaEncabezada[p.ruta] = true;
+              var head = document.createElement("p");
+              head.className = "ruta-doble-head";
+              head.innerHTML = "<b>🧭 Ruta doble · " + conteoRuta[p.ruta] + " pedidos</b> — van en la misma ruta. Marca cada uno como entregado al entregarlo; tu tarifa es $38 por pedido.";
+              box.appendChild(head);
+            }
+            var card = document.createElement("article");
+            card.className = "order-card" + (enRutaDoble ? " ruta-doble" : "");
+            var href = rutaHref(p);
+            var guardada = (rutaGuardada(p.fila) || "").trim();
+            var dirHtml = (p.direccion || "").trim()
+              ? esc(p.direccion)
+              : '<span class="sin-dir">Sin dirección registrada</span>';
+            var telHtml = (p.telefono || "").trim()
+              ? '<a href="tel:+' + esc(p.telefono.replace(/\D/g, "")) + '">' + esc(p.telefono) + '</a>'
+              : '<span class="sin-dir">Sin teléfono registrado</span>';
+            var totalHtml = (p.total && Number(p.total) > 0)
+              ? fmt$(p.total)
+              : "—";
+            card.innerHTML =
+              '<div class="order-head">' +
+                '<span class="biz">' + esc(p.negocio || "—") + '</span>' +
+                '<span class="order-when">' + esc(p.fecha || "") + '</span>' +
+              '</div>' +
+              '<dl class="order-rows">' +
+                '<div class="row"><dt>Entregar a</dt><dd>' + esc(p.cliente || "—") + '<br />' + dirHtml + '</dd></div>' +
+                '<div class="row"><dt>Teléfono</dt><dd>' + telHtml + '</dd></div>' +
+                (p.folio_pedido ? '<div class="row"><dt>Folio pedido</dt><dd>' + esc(p.folio_pedido) + '</dd></div>' : "") +
+              '</dl>' +
+              '<div class="totals">' +
+                '<div class="total-box"><span>Total a cobrar</span><b>' + totalHtml + '</b></div>' +
+                '<div class="total-box fee"><span>Tu tarifa</span><b>' + fmt$(p.tarifa) + '</b></div>' +
+              '</div>' +
+              '<div class="order-actions">' +
+                '<div class="route-box">' +
+                  '<label>Ubicación que te mandó el cliente por WhatsApp</label>' +
+                  (guardada ? '<p class="saved">Guardada: ' + esc(guardada) + '</p>' : "") +
+                  '<input type="text" placeholder="Pega aquí el enlace de Maps o la ubicación" value="' + esc(guardada).replace(/"/g, "&quot;") + '" />' +
+                  '<div class="route-row">' +
+                    '<button class="btn" type="button" data-acc="guardar">Guardar ubicación</button>' +
+                    (guardada ? '<button class="btn ghost" type="button" data-acc="quitar">Quitar</button>' : "") +
+                  '</div>' +
+                '</div>' +
+                (href
+                  ? '<a class="btn btn-block" target="_blank" rel="noopener" href="' + esc(href).replace(/"/g, "&quot;") + '">Ruta</a>'
+                  : '<button class="btn btn-block" type="button" disabled>Sin ruta: falta la dirección</button>') +
+                '<button class="btn green" type="button" data-acc="entregado">Marcar entregado</button>' +
+              '</div>';
+            var input = card.querySelector(".route-box input");
+            var btnGuardar = card.querySelector('[data-acc="guardar"]');
+            if (btnGuardar) btnGuardar.addEventListener("click", function () {
+              guardarRuta(p.fila, (input.value || "").trim());
+              renderPedidos(misDatos.pendientes || []);
+            });
+            var btnQuitar = card.querySelector('[data-acc="quitar"]');
+            if (btnQuitar) btnQuitar.addEventListener("click", function () {
+              guardarRuta(p.fila, "");
+              renderPedidos(misDatos.pendientes || []);
+            });
+            var btnEntregado = card.querySelector('[data-acc="entregado"]');
+            btnEntregado.addEventListener("click", function () { marcarEntregado(p, card); });
+            box.appendChild(card);
+          });
+        }
+
+        function marcarEntregado(p, card) {
+          var btn = card.querySelector('[data-acc="entregado"]');
+          btn.disabled = true;
+          btn.textContent = "Marcando…";
+          function listo() {
+            if (!LIVE) {
+              misDatos.pendientes = (misDatos.pendientes || []).filter(function (x) { return x.fila !== p.fila; });
+              var ent = { fila: p.fila, fecha: p.fecha, negocio: p.negocio, cliente: p.cliente, tarifa: p.tarifa, total: p.total, estado: "Entregado", pago: "Pendiente", folio_pedido: p.folio_pedido, direccion: p.direccion, telefono: p.telefono };
+              misDatos.entregados = [ent].concat(misDatos.entregados || []);
+              misDatos.repartidor.entregas = (misDatos.repartidor.entregas || 0) + 1;
+              if (misDatos.repartidor.entregas === 10) misDatos.repartidor.nivel = { nombre: "Pro", siguiente: 20 };
+              if (misDatos.repartidor.entregas === 30) misDatos.repartidor.nivel = { nombre: "Élite", siguiente: null };
+              DEMO_RIDERS.forEach(function (r) {
+                if (r.folio === miFolio) {
+                  r.entregas = misDatos.repartidor.entregas;
+                  r.nivel = misDatos.repartidor.nivel;
+                }
+              });
+              misDatos.ganancias.hoy.entregas += 1; misDatos.ganancias.hoy.total += (p.tarifa || 0);
+              misDatos.ganancias.semana.entregas += 1; misDatos.ganancias.semana.total += (p.tarifa || 0);
+              misDatos.ganancias.por_cobrar.entregas += 1; misDatos.ganancias.por_cobrar.total += (p.tarifa || 0);
+              renderTodo();
+              cargarRanking();
+              return;
+            }
+            fetch(GOOGLE_SCRIPT_URL + "?action=marcar_entregado&folio=" + encodeURIComponent(miFolio) + "&fila=" + p.fila + "&clave=" + encodeURIComponent(miClave))
+              .then(function (resp) { return resp.json(); })
+              .then(function (data) {
+                if (data && data.ok) { cargarTodo(); cargarRanking(); }
+                else {
+                  var err = (data && data.error) || "";
+                  var msg = (err === "ya_entregado")
+                    ? "Ese pedido ya estaba marcado como entregado."
+                    : ((err === "clave_incorrecta" || err === "sin_clave" || err === "folio_no_existe")
+                      ? "Tu sesión caducó. Vuelve a entrar con tu folio y contraseña."
+                      : "No se pudo marcar. Inténtalo de nuevo.");
+                  card.insertAdjacentHTML("beforeend", '<p class="err-msg">' + msg + '</p>');
+                  btn.disabled = false;
+                  btn.textContent = "Marcar entregado";
+                }
+              })
+              .catch(function () {
+                btn.disabled = false;
+                btn.textContent = "Marcar entregado";
+              });
+          }
+          listo();
+        }
+
+        document.getElementById("ruta-multi-btn").addEventListener("click", function () {
+          if (!misDatos) return;
+          var dests = [];
+          (misDatos.pendientes || []).forEach(function (p) {
+            var d = destinoDe(p);
+            if (d && d.kind === "texto") dests.push(d.valor);
+          });
+          if (!dests.length) return;
+          var url;
+          if (dests.length === 1) url = mapsDirUrl(dests[0]);
+          else {
+            var last = dests[dests.length - 1];
+            var wps = dests.slice(0, -1).join("|");
+            url = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(last) +
+                  "&waypoints=" + encodeURIComponent(wps) + "&travelmode=driving";
+          }
+          window.open(url, "_blank");
+        });
+
+        /* ---------- Ranking ---------- */
+        function renderRanking(lista) {
+          var box = document.getElementById("ranking-list");
+          box.innerHTML = "";
+          if (!lista || !lista.length) {
+            box.innerHTML = '<p class="empty"><b>Aún no hay récord.</b> Cuando un repartidor entregue su primer pedido, aparecerá aquí.</p>';
+            return;
+          }
+          lista.forEach(function (r) {
+            var row = document.createElement("div");
+            row.className = "rank-row" + (r.folio === miFolio ? " yo" : "");
+            var posClase = r.posicion === 1 ? "p1" : (r.posicion === 2 ? "p2" : (r.posicion === 3 ? "p3" : ""));
+            row.innerHTML =
+              '<div class="rank-pos ' + posClase + '">' + r.posicion + '</div>' +
+              '<div class="rank-id">' +
+                '<p class="rank-name">' + esc(r.nombre) + (r.folio === miFolio ? " · Tú" : "") + '</p>' +
+                '<p class="rank-sub">' + esc(r.folio || "") + ' · ' + esc(r.zona || "—") + '</p>' +
+                '<div class="badges">' + nivelBadge(r.nivel) +
+                  (r.es_del_mes ? '<span class="badge delmes">★ Repartidor del mes</span>' : "") +
+                  (r.disponible ? '<span class="badge">Disponible</span>' : "") +
+                '</div>' +
+              '</div>' +
+              '<div class="rank-num"><b>' + (r.entregas || 0) + '</b><span>entregas</span></div>';
+            box.appendChild(row);
+          });
+        }
+
+        /* ---------- Ya entregados ---------- */
+        function renderEntregados(lista) {
+          var box = document.getElementById("entregados-list");
+          box.innerHTML = "";
+          if (!lista.length) {
+            box.innerHTML = '<p class="empty"><b>Todavía no entregas nada.</b> Tu primer entregado aparece aquí y te suma en el récord.</p>';
+            return;
+          }
+          lista.forEach(function (p) {
+            var card = document.createElement("article");
+            card.className = "order-card";
+            card.innerHTML =
+              '<div class="order-head">' +
+                '<span class="biz">' + esc(p.negocio || "—") + '</span>' +
+                '<span class="order-when">' + esc(p.fecha || "") + '</span>' +
+              '</div>' +
+              '<dl class="order-rows">' +
+                '<div class="row"><dt>Cliente</dt><dd>' + esc(p.cliente || "—") + '</dd></div>' +
+                '<div class="row"><dt>Pago</dt><dd>' + esc(p.pago || "Pendiente") + '</dd></div>' +
+              '</dl>' +
+              '<div class="totals">' +
+                '<div class="total-box"><span>Total cobrado</span><b>' + ((p.total && Number(p.total) > 0) ? fmt$(p.total) : "—") + '</b></div>' +
+                '<div class="total-box fee"><span>Tu tarifa</span><b>' + fmt$(p.tarifa) + '</b></div>' +
+              '</div>';
+            box.appendChild(card);
+          });
+        }
+
+        /* ---------- Pedidos nuevos (alerta cada 60 s) ---------- */
+        var nuevosVistos = {}; // clave negocio|cliente|fecha|hora -> true
+        var nuevosTodos = [];
+        function claveNuevo(p) {
+          return [p.negocioCorto || p.negocio || "", p.cliente || "", p.fecha || "", p.hora || ""].join("|");
+        }
+        function fechaHoraPedido(p) {
+          var m = String(p.fecha || "").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+          if (!m) return 0;
+          var hm = String(p.hora || "").match(/^(\d{1,2}):(\d{2})/);
+          return new Date(+m[3], +m[2] - 1, +m[1], hm ? +hm[1] : 0, hm ? +hm[2] : 0).getTime();
+        }
+        function cercaDeMi(p) {
+          if (!misDatos || !misDatos.repartidor) return false;
+          var zona = norm(misDatos.repartidor.zona || "");
+          if (!zona || zona === "por confirmar") return false;
+          var ent = norm(p.entregar || "");
+          if (ent.indexOf(zona) !== -1) return true;
+          var primera = zona.split(/\s+/).filter(function (w) { return w.length >= 4; })[0] || "";
+          return !!primera && ent.indexOf(primera) !== -1;
+        }
+        function renderNuevos() {
+          var box = document.getElementById("nuevos-list");
+          var btn = document.getElementById("nuevos-cerca-btn");
+          var note = document.getElementById("nuevos-cerca-note");
+          var zonaOk = misDatos && misDatos.repartidor && norm(misDatos.repartidor.zona || "") !== "" && norm(misDatos.repartidor.zona || "") !== "por confirmar";
+          btn.disabled = !zonaOk;
+          note.textContent = zonaOk ? "" : "Elige tu folio arriba para activar este filtro (usa tu zona).";
+          var lista = nuevosTodos.filter(function (p) { return !filtroCerca || cercaDeMi(p); });
+          box.innerHTML = "";
+          if (!lista.length) {
+            box.innerHTML = '<p class="empty">' + (nuevosTodos.length === 0
+              ? "<b>Sin pedidos nuevos por ahora.</b> Cuando caiga un pedido en la Red, suena la alerta."
+              : "<b>Ninguno cerca de ti.</b> Quita el filtro para ver todos los pedidos nuevos.") + "</p>";
+            return;
+          }
+          lista.forEach(function (p) {
+            var card = document.createElement("article");
+            card.className = "order-card";
+            card.innerHTML =
+              '<div class="order-head">' +
+                '<span class="biz">' + esc(p.negocio || "") + '</span>' +
+                '<span class="order-when">' + esc((p.fecha || "") + (p.hora ? " · " + p.hora : "")) + '</span>' +
+              '</div>' +
+              '<dl class="order-rows">' +
+                '<div class="row"><dt>Entregar a</dt><dd>' + esc(p.cliente || "—") + '<br />' + esc(p.entregar || "—") + '</dd></div>' +
+                '<div class="row"><dt>Pedido</dt><dd>' + esc(p.productos || "—") + '</dd></div>' +
+              '</dl>' +
+              '<div class="totals">' +
+                '<div class="total-box"><span>Total a cobrar</span><b>' + esc(p.total || "—") + '</b></div>' +
+                '<div class="total-box fee"><span>Tu tarifa</span><b>' + esc(p.tarifa || "—") + '</b></div>' +
+              '</div>' +
+              '<div class="order-actions"><a class="btn btn-block" href="' + RED_URL + '" target="_blank" rel="noopener">Tomarlo en la Red</a></div>';
+            box.appendChild(card);
+          });
+        }
+        document.getElementById("nuevos-cerca-btn").addEventListener("click", function () {
+          filtroCerca = !filtroCerca;
+          document.getElementById("nuevos-cerca-btn").classList.toggle("active", filtroCerca);
+          renderNuevos();
+        });
+        document.getElementById("banner-nuevo-close").addEventListener("click", function () {
+          document.getElementById("banner-nuevo").hidden = true;
+          document.getElementById("sec-nuevos").scrollIntoView({ behavior: "smooth" });
+        });
+        function cargarNuevos(primeraVez) {
+          if (!LIVE) {
+            nuevosTodos = DEMO_NUEVOS.slice();
+            nuevosTodos.forEach(function (p) { nuevosVistos[claveNuevo(p)] = true; });
+            renderNuevos();
+            return;
+          }
+          var negocios = PEDIDOS_URLS.filter(function (b) {
+            return b.url && b.url.indexOf("https://script.google.com/macros/s/") === 0;
+          });
+          obtenerRedToken().then(function () {
+          return Promise.all(negocios.map(function (b) {
+            return fetch(b.url + "?action=pedidos_pendientes&red_token=" + encodeURIComponent(miRedToken || ""))
+              .then(function (resp) { return resp.json(); })
+              .then(function (data) {
+                if (data && Array.isArray(data.pedidos)) return { negocio: b, pedidos: data.pedidos };
+                throw new Error("sin pedidos_pendientes");
+              })
+              .catch(function () {
+                return fetch(b.url + "?action=ultimo_pedido&red_token=" + encodeURIComponent(miRedToken || ""))
+                  .then(function (resp) { return resp.json(); })
+                  .then(function (data) {
+                    return { negocio: b, pedidos: (data && data.pedido) ? [data.pedido] : [] };
+                  })
+                  .catch(function () { return { negocio: b, pedidos: [] }; });
+              });
+          })).then(function (resultados) {
+            var todos = [];
+            resultados.forEach(function (r) {
+              r.pedidos.forEach(function (p) {
+                p.negocioCorto = r.negocio.nombre;
+                todos.push(p);
+              });
+            });
+            todos.sort(function (a, b) { return fechaHoraPedido(b) - fechaHoraPedido(a); });
+            var nuevos = 0;
+            todos.forEach(function (p) {
+              var k = claveNuevo(p);
+              if (!nuevosVistos[k]) { nuevosVistos[k] = true; if (!primeraVez) nuevos++; }
+            });
+            nuevosTodos = todos;
+            renderNuevos();
+            if (nuevos > 0 && miFolio && miClave) {
+              document.getElementById("banner-nuevo-text").textContent = "¡Pedido nuevo en la Red! (" + nuevos + (nuevos === 1 ? " pedido" : " pedidos") + ")";
+              document.getElementById("banner-nuevo").hidden = false;
+              beep();
+            }
+          });
+          });
+        }
+
+        /* ---------- Arranque ---------- */
+        renderMine();
+        if (LIVE) {
+          document.getElementById("demo-banner").hidden = true;
+          cargarRiders();
+          cargarRanking();
+          if (miFolio && miClave) cargarTodo();
+          cargarNuevos(true);
+          setInterval(function () { cargarNuevos(false); }, 60000);
+        } else {
+          document.getElementById("demo-banner").hidden = false;
+          renderPicker(DEMO_RIDERS);
+          cargarRanking();
+          if (miFolio && miClave) cargarTodo();
+          cargarNuevos(true);
+        }
+      })();
+    </script>
+  </body>
+</html>

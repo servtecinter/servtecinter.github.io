@@ -1,0 +1,3068 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Punto de venta Los Boneless de la Granja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#fff6dd; --surface:#ffffff; --surface2:#fff0c2; --ink:#171717; --muted:#5c5340;
+        --line:#ecd9a0; --blue:#d92323; --blue-dark:#a31616; --pink:#d92323; --pink-dark:#a31616;
+        --yellow:#ffc61a; --green:#1d9e50; --green-dark:#157a3d; --red:#d63a2f;
+        --bar-bg:#111111; --shadow:0 6px 22px rgba(90,50,4,.14);
+        color-scheme:light;
+      }
+      @media (prefers-color-scheme:dark){
+        :root{
+          --bg:#0d0d0d; --surface:#1a1a1a; --surface2:#2a2110; --ink:#fff6dd; --muted:#d8c690;
+          --line:#4a3a12; --bar-bg:#000000; --shadow:0 6px 22px rgba(0,0,0,.45);
+          color-scheme:dark;
+        }
+      }
+      *{box-sizing:border-box}
+      body{margin:0;font-family:'Nunito',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+      h1,h2,h3,.display{font-family:'Baloo 2','Nunito',sans-serif;line-height:1.12;margin:0}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{min-height:2.75rem}
+      button{font-family:inherit;cursor:pointer}
+      input,textarea,select{font-family:inherit;font-size:1rem;color:var(--ink)}
+      .wrap{max-width:1240px;margin:0 auto;padding:0 14px}
+      [hidden]{display:none !important}
+
+      /* ---------- Login ---------- */
+      .login-shell{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px 14px;
+        background:linear-gradient(150deg,#111111 0%,#7a0d0d 55%,#d92323 135%)}
+      .login-card{background:var(--surface);border-radius:20px;box-shadow:0 18px 50px rgba(0,20,50,.35);
+        width:100%;max-width:400px;padding:28px 24px 24px}
+      .login-card .brandmark{width:64px;height:64px;border-radius:50%;background:var(--bar-bg);color:#fff;
+        display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;
+        font-size:1.5rem;border:3px solid var(--yellow);margin-bottom:12px}
+      .login-card h1{font-size:1.65rem}
+      .login-card h1 .drinks{color:var(--pink)}
+      .login-card .sub{color:var(--muted);font-weight:700;margin:4px 0 20px}
+      .field{margin-bottom:14px}
+      .field label{display:block;font-weight:800;font-size:.88rem;margin-bottom:5px}
+      .field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;
+        padding:10px 12px;background:var(--surface);outline:none}
+      .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue)}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;
+        padding:11px 18px;font-weight:800;font-size:1rem;border:none;text-decoration:none;min-height:48px}
+      .btn-block{width:100%}
+      .btn-blue{background:var(--blue);color:#fff}
+      .btn-blue:hover{background:var(--blue-dark)}
+      .btn-pink{background:var(--pink);color:#fff}
+      .btn-pink:hover{background:var(--pink-dark)}
+      .btn-green{background:var(--green);color:#fff}
+      .btn-green:hover{background:var(--green-dark)}
+      .btn-ghost{background:var(--surface2);color:var(--ink)}
+      .err{color:var(--red);font-weight:800;font-size:.92rem;min-height:1.3em;margin:2px 0 10px}
+      .login-note{margin-top:14px;font-size:.82rem;color:var(--muted);font-weight:600;text-align:center}
+
+      /* ---------- POS top bar ---------- */
+      .posbar{position:sticky;top:0;z-index:50;background:var(--bar-bg);color:#fff;
+        box-shadow:0 4px 16px rgba(0,10,30,.25)}
+      .posbar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+      .posbar .ttl{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.08rem;white-space:nowrap}
+      .posbar .ttl .drinks{color:var(--yellow)}
+      .posbar .mode{font-size:.74rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+        background:var(--pink);border-radius:999px;padding:4px 10px;white-space:nowrap}
+      .posbar .spacer{flex:1}
+      .cajero-chip{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;white-space:nowrap}
+      .btn-salir{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.4);
+        border-radius:10px;padding:8px 13px;font-weight:800;min-height:40px}
+      .btn-salir:hover{background:rgba(255,255,255,.25)}
+      .seg{display:flex;background:var(--surface2);border-radius:12px;padding:3px;gap:3px}
+      .seg button{border:none;background:transparent;border-radius:9px;padding:8px 12px;font-weight:800;
+        font-size:.9rem;color:var(--muted);min-height:40px;white-space:nowrap}
+      .seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(4,50,90,.18)}
+      .posbar .seg{background:rgba(255,255,255,.14)}
+      .posbar .seg button{color:#cfe6f7}
+      .posbar .seg button.active{background:#fff;color:#0b1e3a;box-shadow:none}
+
+      /* ---------- POS layout ---------- */
+      .pos-grid{display:grid;grid-template-columns:1fr 400px;gap:16px;align-items:start;
+        padding-top:14px;padding-bottom:26px}
+      @media (max-width:900px){.pos-grid{grid-template-columns:1fr}}
+      .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+      .panel-h{padding:13px 16px 10px;border-bottom:1px solid var(--line);
+        display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .panel-h h2{font-size:1.12rem}
+      .panel-h .hint{color:var(--muted);font-size:.83rem;font-weight:700}
+
+      .search-row{padding:12px 14px 4px}
+      .search-row input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;
+        background:var(--surface);outline:none}
+      .search-row input:focus{border-color:var(--blue)}
+      .cats{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 12px}
+      .cat-chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+        padding:8px 14px;font-weight:800;font-size:.88rem;min-height:40px}
+      .cat-chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+      /* Compact menu rows: one row per product, tap to add */
+      .mrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;
+        border:none;border-bottom:1px solid var(--line);padding:9px 14px;min-height:50px;color:var(--ink)}
+      .mrow:last-child{border-bottom:none}
+      .mrow:hover{background:var(--surface2)}
+      .mrow:active{background:var(--surface2)}
+      .mrow .nm{flex:1;font-weight:700;font-size:.98rem}
+      .mrow .pr{font-weight:900;font-size:.98rem;white-space:nowrap}
+      .mrow .qty-badge{background:var(--pink);color:#fff;font-weight:900;font-size:.8rem;border-radius:999px;
+        min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;padding:0 7px}
+      .mrow .plus{width:30px;height:30px;border-radius:50%;background:var(--surface2);color:var(--blue-dark);
+        display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem;flex:none}
+      @media (prefers-color-scheme:dark){.mrow .plus{color:#ffd34d}}
+      .menu-empty{padding:22px 16px;color:var(--muted);font-weight:700}
+
+      /* ---------- Cuenta ---------- */
+      .cuenta{position:sticky;top:76px}
+      @media (max-width:900px){.cuenta{position:static}}
+      .cline{border-bottom:1px solid var(--line);padding:10px 14px}
+      .cline:last-child{border-bottom:none}
+      .cline-top{display:flex;align-items:flex-start;gap:8px}
+      .cline .nm{flex:1;font-weight:800;font-size:.95rem}
+      .cline .lt{font-weight:900;white-space:nowrap}
+      .cline .unit{color:var(--muted);font-size:.82rem;font-weight:700}
+      .stepper{display:inline-flex;align-items:center;gap:2px;background:var(--surface2);border-radius:999px;padding:2px}
+      .stepper button{width:36px;height:36px;min-height:36px;border:none;border-radius:50%;background:var(--surface);
+        font-weight:900;font-size:1.05rem;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;
+        box-shadow:0 1px 4px rgba(4,50,90,.15)}
+      .stepper .q{min-width:26px;text-align:center;font-weight:900}
+      .cline-actions{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+      .mini-btn{border:1.5px solid var(--line);background:var(--surface);border-radius:9px;padding:6px 11px;
+        font-weight:800;font-size:.83rem;min-height:38px;color:var(--ink)}
+      .mini-btn.on{border-color:var(--blue);color:var(--blue-dark);background:var(--surface2)}
+      @media (prefers-color-scheme:dark){.mini-btn.on{color:#ffd34d}}
+      .mini-btn.danger{color:var(--red)}
+      .det-summary{font-size:.85rem;color:var(--muted);font-weight:700;margin-top:3px}
+      .det-summary b{color:var(--ink)}
+      .det-editor{margin-top:9px;background:var(--surface2);border-radius:12px;padding:11px 12px}
+      .det-editor .dlab{font-size:.8rem;font-weight:900;letter-spacing:.03em;text-transform:uppercase;
+        color:var(--muted);margin:8px 0 6px}
+      .det-editor .dlab:first-child{margin-top:0}
+      .tops{display:flex;gap:6px;flex-wrap:wrap}
+      .top-chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;
+        font-weight:800;font-size:.88rem;min-height:40px;color:var(--ink)}
+      .top-chip.active{background:var(--yellow);border-color:#e0aa00;color:#0b1e3a}
+      .det-editor input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;
+        background:var(--surface);outline:none;min-height:44px}
+      .det-editor input:focus{border-color:var(--blue)}
+      .cart-empty{padding:20px 16px;color:var(--muted);font-weight:700;text-align:center}
+      .cuenta-form{padding:13px 14px 4px;border-top:1px solid var(--line)}
+      .total-row{display:flex;align-items:baseline;justify-content:space-between;padding:12px 14px 4px}
+      .total-row .tl{font-weight:900;font-size:1.02rem}
+      .total-row .tv{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.7rem}
+      .cobrar-zone{padding:8px 14px 16px}
+      .cobrar-zone .btn{font-size:1.12rem;min-height:56px}
+
+      /* ---------- Corte ---------- */
+      .corte-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px}
+      @media (max-width:700px){.corte-grid{grid-template-columns:repeat(2,1fr)}}
+      .stat{background:var(--surface2);border-radius:13px;padding:12px 13px}
+      .stat .sl{font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+      .stat .sv{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.45rem;margin-top:2px}
+      .sale-row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--line);
+        font-size:.92rem;flex-wrap:wrap}
+      .sale-row .folio{font-weight:900}
+      .sale-row .meta{color:var(--muted);font-weight:700}
+      .sale-row .amt{margin-left:auto;font-weight:900}
+      .tag{font-size:.74rem;font-weight:900;border-radius:999px;padding:3px 9px;white-space:nowrap}
+      .tag.ok{background:#e2f6e9;color:#157a3d}
+      .tag.bad{background:#fde7e4;color:#b02a20}
+      @media (prefers-color-scheme:dark){.tag.ok{background:#0f3d24;color:#7fe0a5}.tag.bad{background:#4a1712;color:#ff9d94}}
+      .acum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+      @media (max-width:700px){.acum-grid{grid-template-columns:repeat(2,1fr)}}
+      .acum-esperado{background:#111;color:#f5c518;border-radius:12px;padding:12px;text-align:center;margin:10px 0}
+      .acum-esperado .sl{font-size:.8rem;font-weight:800;letter-spacing:.04em}
+      .acum-esperado .sv{font-size:1.9rem;font-weight:900}
+      .corte-note{padding:0 14px 14px;color:var(--muted);font-size:.84rem;font-weight:600}
+      .cierre-turno-box{border:2px solid #f5c518;border-radius:14px;padding:12px;margin-top:14px;background:var(--surface2)}
+      .cierre-row{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--surface)}
+      .cierre-row textarea{width:100%;box-sizing:border-box;min-height:64px;border-radius:10px;padding:10px;font:inherit}
+      .cierre-row input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;margin:4px 0 8px}
+      .cierre-ok{color:var(--green-dark);font-weight:900;min-height:1.3em;margin:8px 0 0}
+      @media (prefers-color-scheme:dark){.cierre-ok{color:#7fe0a5}}
+      .cierre-acciones{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+      .cierre-acciones .btn{flex:1;min-width:140px}
+
+      /* ---------- Ticket modal ---------- */
+      .overlay{position:fixed;inset:0;background:rgba(3,15,30,.62);z-index:80;display:none;
+        align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 12px}
+      .overlay.open{display:flex}
+      #ticketOverlay{z-index:120}
+      #newSaleBtn{position:relative;z-index:2;pointer-events:auto;cursor:pointer;min-height:52px;font-size:1.05rem}
+      .cobro-total{font-size:2rem;font-weight:900;text-align:center;margin:8px 0}
+      .cobro-cambio{font-size:1.6rem;font-weight:900;text-align:center;padding:12px;border-radius:14px;background:#e8f7ee;margin:10px 0}
+      .cobro-cambio.falta{background:#fdecec;color:#b00020}
+      .billetes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+      .billetes button{flex:1;min-width:64px}
+      .cobro-pagos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+      @media (max-width:480px){.cobro-pagos{grid-template-columns:1fr}}
+      .cobro-suma{font-weight:900;text-align:center;padding:10px;border-radius:12px;background:#e8f7ee;margin:8px 0}
+      .cobro-suma.falta{background:#fdecec;color:#b00020}
+      .terminal-msg{font-weight:900;text-align:center;color:#0b5cad;margin:8px 0}
+      .modal{background:var(--surface);border-radius:18px;width:100%;max-width:460px;padding:20px;
+        box-shadow:0 22px 60px rgba(0,0,0,.4)}
+      .modal h2{font-size:1.3rem;margin-bottom:2px}
+      .modal .sub{color:var(--muted);font-weight:700;margin:0 0 12px}
+      .ticket-pre{background:#fff;color:#111;border:1.5px dashed #b9c8d6;border-radius:10px;
+        font-family:ui-monospace,'Courier New',monospace;font-size:.8rem;line-height:1.5;
+        padding:14px 12px;white-space:pre;overflow-x:auto;margin:0 0 14px}
+      .modal-actions{display:flex;gap:8px;flex-wrap:wrap}
+      .modal-actions .btn{flex:1;min-width:130px}
+      .copy-ok{color:var(--green-dark);font-weight:900;font-size:.9rem;min-height:1.3em;margin-top:8px}
+      @media (prefers-color-scheme:dark){.copy-ok{color:#7fe0a5}}
+      /* En teléfono, la vista previa del ticket se reduce para que las 48 columnas se vean completas sin desplazar */
+      @media (max-width:480px){.ticket-pre{font-size:.68rem;padding:12px 8px}}
+    html,body{overscroll-behavior-y:none}
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= LOGIN ================= -->
+    <div class="login-shell" id="loginView">
+      <form class="login-card" id="loginForm" autocomplete="off">
+        <div class="brandmark">CH</div>
+        <h1>Los <span class="drinks">Boneless</span> de la Granja</h1>
+        <p class="sub">Punto de venta · Venta de mostrador</p>
+        <div class="field">
+          <label for="userInput">Tu nombre</label>
+          <input id="userInput" type="text" placeholder="Ej. Mesero ejemplo" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="passInput">Tu PIN</label>
+          <input id="passInput" type="password" inputmode="numeric" placeholder="PIN personal" autocomplete="current-password" />
+        </div>
+        <p class="err" id="loginErr"></p>
+        <button class="btn btn-blue btn-block" type="submit">Entrar al punto de venta</button>
+        <p class="login-note">Cada quien entra con su nombre y su PIN; cocina no cobra. · v4.15 precio servidor + Wi-Fi/reseña + pendiente pago caja + control por roles · cortes en hoja · pago faltante · recuperación no venta · pausa/relevo · pausa baño · subtotal por empleado · cierre de turno · conteo a ciegas · cierres solo admin · arqueo en vivo · acumulado solo admin · pago separado completo · efectivo/tarjeta/transferencia · recibes/cambio · abrir caja · propinas · PIN empleado · arqueo · correo facturación · hardware-ready · escáner · impresora 80 mm · cajón RJ11 · mesas anti-borrado PRO<br />Las ventas de mostrador se registran en la misma base de datos de los pedidos por WhatsApp.</p>
+      </form>
+    </div>
+
+    <!-- ================= POS ================= -->
+    <div id="posView" hidden>
+      <header class="posbar">
+        <div class="wrap">
+          <span class="ttl">Los <span class="drinks">Boneless</span> de la Granja</span>
+          <span class="mode">Mostrador</span>
+          <span class="spacer"></span>
+          <div class="seg" id="branchSeg" role="group" aria-label="Sucursal">
+                        <button type="button" data-branch="escobedo" class="active">Escobedo (Acueducto)</button>
+            <button type="button" data-branch="aztlan">Aztlán (Monterrey)</button>
+            <button type="button" data-branch="guadalupe">Guadalupe</button>
+            <button type="button" data-branch="santa_lucia">Santa Lucía (Monterrey)</button>
+            <button type="button" data-branch="san_nicolas">San Nicolás (dirección por confirmar)</button>
+          </div>
+          <span class="cajero-chip">Cobra: <b id="cajeroName">—</b></span>
+          <button class="btn-salir" id="cambiarEmpleadoBtn" type="button">👤 Empleado</button>
+          <button class="btn-salir" id="logoutBtn" type="button">Salir</button>
+        </div>
+      </header>
+
+      <main class="wrap pos-grid">
+        <!-- Menú compacto -->
+        <section class="panel" aria-label="Menú">
+          <div class="panel-h">
+            <h2>Menú</h2>
+            <span class="hint">Toca un producto para agregarlo a la cuenta</span>
+          </div>
+          <div class="search-row">
+            <input id="searchInput" type="search" placeholder="Buscar o escanear código… (el escáner escribe aquí y da Enter)" autocomplete="off" />
+            <button class="btn btn-ghost" id="hwBtn" type="button" style="margin-top:8px">⚙️ Hardware: impresora · cajón · escáner · terminal</button>
+            <p class="hint" id="scanMsg" role="status"></p>
+          </div>
+          <div class="cats" id="catTabs"></div>
+          <div id="menuList"></div>
+        </section>
+
+        <!-- Cuenta / corte -->
+        <div>
+          <section class="panel cuenta" aria-label="Cuenta actual">
+            <div class="panel-h">
+              <h2>Cuenta</h2>
+              <span class="hint" id="cartCountHint">Sin productos</span>
+            </div>
+            <div class="cuenta-form" style="padding-bottom:0">
+              <div class="field">
+                <label for="mesaInput">Mesa (opcional)</label>
+                <input id="mesaInput" type="text" inputmode="numeric" placeholder="Ej. 1" />
+              </div>
+              <div class="field" style="margin-bottom:4px">
+                <label>Órdenes de la mesa</label>
+                <div class="seg" id="ordenSeg" role="group" aria-label="Órdenes de la mesa"></div>
+                <p class="hint" style="margin:6px 0 0">Cada orden es de una persona. Toca + Orden para agregar otra.</p>
+              </div>
+            </div>
+            <div id="cartLines"></div>
+            <div class="cuenta-form">
+              <div class="field">
+                <label for="clientInput">Cliente (opcional)</label>
+                <input id="clientInput" type="text" placeholder="Cliente mostrador" />
+              </div>
+              <div class="field">
+                <label for="notesInput">Notas de la venta (opcional)</label>
+                <input id="notesInput" type="text" placeholder="Ej. para llevar, sin cebolla…" />
+              </div>
+              <!-- v3.2: datos para factura en mostrador (igual que página v5.4) -->
+              <div class="field">
+                <label for="facturaCheck" style="display:flex;align-items:center;gap:8px;cursor:pointer"><input id="facturaCheck" type="checkbox" style="width:auto" /> 🧾 Necesito factura</label>
+                <div id="facturaField" hidden>
+                  <div class="field"><label for="facRfc">RFC</label><input id="facRfc" type="text" maxlength="13" placeholder="Ej. XAXX010101000" style="text-transform:uppercase" autocomplete="off" /></div>
+                  <div class="field"><label for="facRazon">Razón social / nombre</label><input id="facRazon" type="text" placeholder="Como aparece en tu constancia fiscal" autocomplete="off" /></div>
+                  <div class="field"><label for="facCp">Código postal fiscal</label><input id="facCp" type="text" inputmode="numeric" maxlength="5" placeholder="Ej. 67170" autocomplete="off" /></div>
+                  <div class="field"><label for="facRegimen">Régimen fiscal</label><select id="facRegimen"><option value="">Elige tu régimen…</option><option>601 - General de Ley Personas Morales</option><option>603 - Personas Morales con Fines no Lucrativos</option><option>605 - Sueldos y Salarios e Ingresos Asimilados a Salarios</option><option>606 - Arrendamiento</option><option>612 - Personas Físicas con Actividades Empresariales y Profesionales</option><option>616 - Sin obligaciones fiscales</option><option>621 - Incorporación Fiscal</option><option>626 - Régimen Simplificado de Confianza</option><option>Otro (escríbelo en comentarios)</option></select></div>
+                  <div class="field" style="margin-bottom:4px"><label for="facUso">Uso CFDI</label><select id="facUso"><option value="">Elige el uso…</option><option>G03 - Gastos en general</option><option>S01 - Sin efectos fiscales</option><option>D01 - Honorarios médicos, dentales y gastos hospitalarios</option><option>Otro (escríbelo en comentarios)</option></select></div>
+                  <p class="hint" style="margin:6px 0 0">Los datos viajan en el ticket y en la base; el negocio emite la factura (CFDI).</p>
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:4px">
+                <label>Método de pago</label>
+                <div class="seg" id="paySeg" role="group" aria-label="Método de pago">
+                  <button type="button" data-pay="Efectivo" class="active">Efectivo</button>
+                  <button type="button" data-pay="Transferencia">Transferencia</button>
+                  <button type="button" data-pay="Tarjeta">Tarjeta</button>
+                </div>
+              </div>
+              <!-- v4: propina, descuento (admin) y pago dividido -->
+              <div class="field" style="margin-bottom:4px">
+                <label>Propina (opcional)</label>
+                <div class="seg" id="propinaSeg" role="group" aria-label="Propina">
+                  <button type="button" data-propina="0" class="active">Sin propina</button>
+                  <button type="button" data-propina="10">10%</button>
+                  <button type="button" data-propina="15">15%</button>
+                  <button type="button" data-propina="20">20%</button>
+                  <button type="button" data-propina="otro">Otro $</button>
+                </div>
+                <input id="propinaOtroInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Propina en pesos, ej. 50" hidden style="margin-top:8px;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)" />
+                <p class="hint" id="propinaHint" style="margin:6px 0 0"></p>
+              </div>
+              <div class="field" style="margin-bottom:4px">
+                <label for="descuentoInput">Descuento $ (solo con autorización admin)</label>
+                <div style="display:flex;gap:8px">
+                  <input id="descuentoInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" style="flex:1;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)" />
+                  <button type="button" class="mini-btn" id="autorizarDescuentoBtn">🔐 Autorizar</button>
+                </div>
+                <p class="hint" id="descuentoHint" style="margin:6px 0 0"></p>
+              </div>
+              <div class="field" style="margin-bottom:4px">
+                <label for="divididoCheck" style="display:flex;align-items:center;gap:8px;cursor:pointer"><input id="divididoCheck" type="checkbox" style="width:auto" /> 💳 Pago dividido (efectivo / transferencia / tarjeta)</label>
+                <div id="divididoField" hidden>
+                  <div class="field"><label for="pagoEfectivoInput">Efectivo $</label><input id="pagoEfectivoInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+                  <div class="field"><label for="pagoTransferenciaInput">Transferencia $</label><input id="pagoTransferenciaInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+                  <div class="field" style="margin-bottom:4px"><label for="pagoTarjetaInput">Tarjeta $</label><input id="pagoTarjetaInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+                  <p class="hint" id="divididoHint" style="margin:6px 0 0">Los tres montos deben sumar el total con propina.</p>
+                </div>
+              </div>
+            </div>
+            <div class="total-row">
+              <span class="tl" id="totalLabel">Total</span>
+              <span class="tv" id="totalOut">$0.00</span>
+            </div>
+            <p class="err" id="cartErr" style="padding:0 14px"></p>
+            <div class="cobrar-zone">
+              <button class="btn btn-green btn-block" id="cobrarBtn" type="button">Cobrar todo junto</button>
+              <button class="btn btn-ghost btn-block" id="cobrarSepBtn" type="button" style="margin-top:8px">Cobrar órdenes por separado</button>
+            </div>
+          </section>
+
+          <section class="panel" style="margin-top:16px" aria-label="Corte de la sesión">
+            <div class="panel-h">
+              <h2>Ventas de mostrador de hoy</h2>
+              <span class="hint">Esta sesión</span>
+            </div>
+            <div class="corte-grid">
+              <div class="stat"><div class="sl">Total vendido</div><div class="sv" id="corteTotal">$0.00</div></div>
+              <div class="stat"><div class="sl">Ventas</div><div class="sv" id="corteCount">0</div></div>
+              <div class="stat"><div class="sl">Efectivo</div><div class="sv" id="corteEfectivo">$0.00</div></div>
+              <div class="stat"><div class="sl">Transferencia</div><div class="sv" id="corteTransfer">$0.00</div></div>
+            </div>
+            <div id="salesList"></div>
+            <p class="hint" id="corteExtra" style="padding:0 14px"></p>
+            <p class="corte-note">Este corte es de la sesión en esta pantalla. El registro permanente queda en la base de datos, sumado con los pedidos por WhatsApp (para recoger y a domicilio) en el resumen del día de la hoja.</p>
+          </section>
+
+          <section class="panel" style="margin-top:16px" aria-label="Arqueo de caja">
+            <div class="panel-h">
+              <h2>🗄️ Caja de la sesión (arqueo)</h2>
+              <span class="hint" id="cajaEstado">Caja cerrada</span>
+            </div>
+            <div class="cuenta-form" style="border-top:none">
+              <div id="cajaAbrirBox">
+                <div class="field"><label for="fondoInput">Fondo inicial en efectivo $</label>
+                <input id="fondoInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 500" /></div>
+                <button class="btn btn-blue btn-block" id="abrirCajaBtn" type="button">Abrir caja (fondo inicial)</button>
+              </div>
+              <div id="cajaAbiertaBox" hidden>
+                <p class="hint" id="cajaResumen" style="margin:0 0 10px"></p>
+                <div class="cierre-turno-box" style="margin-bottom:12px">
+                  <h3 style="margin:0 0 6px">⏸️ Pausa / relevo</h3>
+                  <p class="hint" id="pausaEstado" style="margin:0 0 10px">Sin pausa activa. Si necesitas ir al baño o salir un momento, pausa tu turno: otro empleado entra con su PIN y vende a su nombre en la misma caja, sin cerrar el turno ni el arqueo.</p>
+                  <button class="btn btn-blue btn-block" id="pausarTurnoBtn" type="button">⏸️ Pausar mi turno (baño / relevo)</button>
+                  <button class="btn btn-green btn-block" id="reanudarTurnoBtn" type="button" style="margin-top:8px" hidden>▶️ Reanudar mi turno</button>
+                  <div id="relevosList" style="margin-top:10px"></div>
+                </div>
+                <!-- v4.4: acumulado en vivo SOLO admin. El cajero no ve cuanto
+                     deberia haber en el cajon: cuenta a ciegas al cerrar. -->
+                <button class="btn btn-ghost btn-block" id="verAcumuladoBtn" type="button">🔐 Ver acumulado en vivo (solo admin)</button>
+                <div id="acumuladoBox" hidden>
+                  <div class="acum-grid">
+                    <div class="stat"><div class="sl">Fondo inicial</div><div class="sv" id="acumFondo">$0.00</div></div>
+                    <div class="stat"><div class="sl">+ Ventas en efectivo</div><div class="sv" id="acumEfVentas">$0.00</div></div>
+                    <div class="stat"><div class="sl">+ Entradas</div><div class="sv" id="acumEntradas">$0.00</div></div>
+                    <div class="stat"><div class="sl">− Salidas</div><div class="sv" id="acumSalidas">$0.00</div></div>
+                    <div class="stat"><div class="sl">Tarjeta</div><div class="sv" id="acumTarjeta">$0.00</div></div>
+                    <div class="stat"><div class="sl">Transferencia</div><div class="sv" id="acumTransfer">$0.00</div></div>
+                    <div class="stat"><div class="sl">Propinas</div><div class="sv" id="acumPropinas">$0.00</div></div>
+                    <div class="stat"><div class="sl">Total vendido</div><div class="sv" id="acumTotal">$0.00</div></div>
+                    <div class="stat"><div class="sl">Ventas / aperturas cajón</div><div class="sv" id="acumCount">0 / 0</div></div>
+                  </div>
+                  <div class="acum-esperado"><div class="sl">= EFECTIVO ESPERADO EN CAJÓN</div><div class="sv" id="acumEsperado">$0.00</div></div>
+                  <p class="hint" id="acumFormula" style="margin:0 0 8px"></p>
+                  <h3 style="margin:10px 0 6px">Arqueo por empleado (solo admin)</h3>
+                  <div id="acumPorEmpleado"></div>
+                  <h3 style="margin:10px 0 6px">Pausas y relevos</h3>
+                  <div id="acumRelevos"></div>
+                  <button class="btn btn-pink btn-block" id="ocultarAcumuladoBtn" type="button">Ocultar acumulado</button>
+                </div>
+                <div class="field"><label for="movMontoInput">Movimiento de efectivo $</label>
+                <input id="movMontoInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 200" /></div>
+                <div class="field"><label for="movMotivoSel">Motivo rápido</label>
+                <select id="movMotivoSel">
+                  <option value="">Escribir motivo abajo…</option>
+                  <option value="Cambio de billete">Cambio de billete</option>
+                  <option value="Entrada de cambio (monedas/billetes chicos)">Entrada de cambio</option>
+                  <option value="Compra de hielo/insumos">Compra de hielo/insumos</option>
+                  <option value="Retiro a banco">Retiro a banco</option>
+                  <option value="Pago a proveedor">Pago a proveedor</option>
+                </select></div>
+                <div class="field"><label for="movMotivoInput">Motivo</label>
+                <input id="movMotivoInput" type="text" placeholder="Ej. compra de hielo / retiro a banco" /></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn-ghost" id="movEntradaBtn" type="button" style="flex:1">➕ Entrada</button>
+                  <button class="btn btn-ghost" id="movSalidaBtn" type="button" style="flex:1">➖ Salida</button>
+                </div>
+                <button class="btn btn-ghost btn-block" id="movCambioBilleteBtn" type="button" style="margin-top:8px">🔁 Cambio de billete (entrada + salida, neto $0)</button>
+                <p class="hint" style="margin:6px 0 0">Cambiar un billete de $200 por cuatro de $50 no cambia el arqueo: se registra entrada y salida del mismo monto y queda el rastro. El efectivo contado solo se escribe al cerrar el turno/día, no a cada rato.</p>
+                <div id="movList" style="margin-top:10px"></div>
+                <div class="cierre-turno-box">
+                  <h3 style="margin:0 0 6px">🏁 Terminar turno</h3>
+                  <p class="hint" style="margin:0 0 10px">Cuenta <b>todo el efectivo del cajón</b> y escribe el total. Es <b>conteo a ciegas</b>: no verás cuánto debería haber ni la diferencia. Al cerrar, imprime o descarga tu ticket de cierre y entrégalo con el efectivo; un admin compara tu ticket contra el sistema.</p>
+                  <div class="field"><label for="contadoInput">Efectivo contado en el cajón $</label>
+                  <input id="contadoInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Cuenta el cajón y escribe el total" /></div>
+                  <button class="btn btn-pink btn-block" id="cerrarCajaBtn" type="button">🏁 Terminar turno / Cerrar mi caja</button>
+                </div>
+              </div>
+              <div style="margin-top:14px">
+                <button class="btn btn-ghost btn-block" id="verCierresBtn" type="button">🔐 Últimos cierres de turno (solo admin)</button>
+                <div id="cierresBox" hidden>
+                  <p class="hint" style="margin:8px 0">Comparativo del sistema contra el ticket que entregó el cajero. Se oculta solo en 60 segundos.</p>
+                  <div id="cierresList"></div>
+                  <button class="btn btn-pink btn-block" id="ocultarCierresBtn" type="button">Ocultar cierres</button>
+                </div>
+              </div>
+              <p class="err" id="cajaErr"></p>
+              <p class="copy-ok" id="cajaOk"></p>
+              <p class="corte-note" style="padding:0">La hoja de datos registra las <b>ventas</b> y, con script v11.2, cada <b>cierre de turno en la pestaña Cortes</b> (folio, empleado, fondo, efectivo/tarjeta/transferencia, propinas, esperado/contado/diferencia, subtotal por empleado, pausas y movimientos). El dueño lo ve en Drive/Sheets con su correo. Si falla el envío, queda respaldo local en esta pantalla y se reintenta al ver cierres. El pago de un faltante es <b>recuperación, no venta</b>: entra como movimiento de caja y no altera el total vendido del día ni del mes.</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+
+    <!-- ================= Hardware v3.3 ================= -->
+    <div class="overlay" id="hwOverlay" role="dialog" aria-modal="true" aria-label="Configuración de hardware">
+      <div class="modal">
+        <h2>⚙️ Hardware del paquete completo</h2>
+        <p class="sub">POS v4.15 precio servidor + Wi-Fi/reseña + pendiente pago caja + control por roles · cortes en hoja · pago faltante · recuperación no venta · pausa/relevo · pausa baño · subtotal por empleado · cierre de turno · conteo a ciegas · cierres solo admin · arqueo en vivo · pago separado completo/propinas/empleados/arqueo · hardware-ready. Sin hardware todo sigue funcionando igual: buscar a mano, descargar o copiar el ticket.</p>
+        <div style="text-align:left;line-height:1.55">
+          <p><b>🔫 Escáner de código de barras (USB/Bluetooth como teclado)</b><br>Conéctalo y escanea: escribe el código en el buscador y da Enter solo. Si el código coincide con el id/código del producto, se agrega a la cuenta. Prueba sin escáner: teclea el código y da Enter.</p>
+          <p><b>🖨️ Impresora térmica 80 mm</b><br>Botón «Imprimir ticket 80 mm» en cada venta: abre la vista de impresión en formato 80 mm / 48 caracteres. Elige la impresora térmica como predeterminada.</p>
+          <p><b>🗄️ Cajón de dinero (RJ11 a la impresora)</b><br>El cajón se abre con el comando ESC/POS que manda la impresora. El navegador no manda comandos crudos: usa la app de impresión ESC/POS (ej. RawBT en Android) con «abrir cajón al imprimir», o descarga la prueba con comando de apertura y mándala por esa app.</p>
+          <p><b>💳 Terminal de tarjeta</b><br>Terminal del cliente a su nombre (Clip / Mercado Pago). Se cobra en la terminal y en el POS se registra el método; nosotros no tocamos su dinero ni su comisión.</p>
+          <p><b>✅ Checklist de conexión</b><br>☐ Tablet/PC con el POS abierto &nbsp; ☐ Impresora 80 mm predeterminada y prueba impresa &nbsp; ☐ Cajón conectado por RJ11 a la impresora y abre al imprimir &nbsp; ☐ Escáner agrega producto al escanear &nbsp; ☐ Terminal cobra $1 de prueba &nbsp; ☐ Respaldo de internet (MiFi) a la mano</p>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-green" id="hwTestPrintBtn" type="button">🖨️ Imprimir prueba 80 mm</button>
+          <button class="btn btn-blue" id="hwDrawerBtn" type="button">🗄️ Descargar prueba abrir cajón</button>
+          <button class="btn btn-pink" id="hwCloseBtn" type="button">Cerrar</button>
+        </div>
+        <p class="copy-ok" id="hwMsg"></p>
+      </div>
+    </div>
+    <!-- v4.2: cobro con pago único o dividido visible -->
+    <div class="overlay" id="cobroOverlay" role="dialog" aria-modal="true" aria-label="Cobro rápido">
+      <div class="modal">
+        <h2>💵 Cobrar</h2>
+        <p class="sub" id="cobroModo"></p>
+        <div class="cobro-total" id="cobroTotalOut">$0.00</div>
+        <p class="hint" id="cobroMetodoOut" style="text-align:center"></p>
+        <div class="field"><label>¿Cómo paga?</label>
+          <div class="seg" id="cobroTipoSeg" role="group" aria-label="Tipo de pago">
+            <button type="button" data-cobro-tipo="unico" class="active">Pago único</button>
+            <button type="button" data-cobro-tipo="dividido">Pago dividido</button>
+          </div>
+          <p class="hint" id="cobroDivididoNota" style="margin:6px 0 0"></p>
+        </div>
+        <div class="field" id="cobroUnicoField"><label>Método único</label>
+          <div class="seg" id="cobroMetodoSeg" role="group" aria-label="Método único">
+            <button type="button" data-cobro-metodo="Efectivo" class="active">Efectivo</button>
+            <button type="button" data-cobro-metodo="Tarjeta">Tarjeta</button>
+            <button type="button" data-cobro-metodo="Transferencia">Transferencia</button>
+          </div>
+        </div>
+        <div id="cobroDivididoField" hidden>
+          <div class="cobro-pagos">
+            <div class="field"><label for="cobroEfectivoInput">💵 Efectivo $</label><input id="cobroEfectivoInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+            <div class="field"><label for="cobroTarjetaInput">💳 Tarjeta $</label><input id="cobroTarjetaInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+            <div class="field"><label for="cobroTransferenciaInput">🏦 Transferencia $</label><input id="cobroTransferenciaInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+          </div>
+          <div class="cobro-suma" id="cobroSumaOut"></div>
+        </div>
+        <p class="terminal-msg" id="cobroTerminalMsg"></p>
+        <div id="cobroTarjetaField" hidden style="background:#eef6ff;border:2px solid #0b5cad;border-radius:12px;padding:10px;margin:8px 0">
+          <label>Terminal <select id="cobroTerminalSel" style="font-size:17px;padding:8px"></select></label>
+          <label>Tasa % <input id="cobroTerminalTasa" type="number" min="0" max="30" step="0.01" style="width:80px;padding:8px"></label>
+          <label>IVA % <input id="cobroTerminalIva" type="number" min="0" max="30" step="0.01" style="width:70px;padding:8px"></label>
+          <div id="cobroComisionOut" style="font-weight:900;margin-top:6px"></div>
+          <label style="display:block;margin-top:6px"><input type="checkbox" id="cobroTrasladarComision"> Trasladar comisión al cliente (solo encargado/dueño; por defecto la absorbe el negocio)</label>
+          <p class="hint">Cobra en la terminal física: voucher al cliente y copia caja grapada al ticket POS para el corte. El sistema no procesa tarjeta.</p>
+        </div>
+        <div id="cobroTransferenciaField" hidden style="background:#fff7d6;border:2px solid #f5c518;border-radius:12px;padding:10px;margin:8px 0">
+          <label>Folio / clave de rastreo * <input id="cobroTransFolio" maxlength="60" style="padding:8px"></label>
+          <label>Banco origen <input id="cobroTransBanco" maxlength="40" style="padding:8px"></label>
+          <label>Últimos dígitos <input id="cobroTransUltimos" maxlength="4" inputmode="numeric" style="width:80px;padding:8px"></label>
+          <label style="display:block;margin-top:6px"><input type="checkbox" id="cobroTransValidada"> Ya validé el abono en la app/banco</label>
+          <p class="hint">Sin folio no se cierra. Captura del cliente solo respaldo opcional; nunca CLABE/cuenta completa.</p>
+        </div>
+        <div class="field" id="cobroRecibesField"><label for="cobroRecibesInput">Recibes $ (efectivo)</label>
+        <input id="cobroRecibesInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 500" style="font-size:1.3rem;padding:12px" /></div>
+        <div class="billetes" id="cobroBilletes">
+          <button type="button" class="mini-btn" data-billete="exacto">Exacto</button>
+          <button type="button" class="mini-btn" data-billete="20">$20</button>
+          <button type="button" class="mini-btn" data-billete="50">$50</button>
+          <button type="button" class="mini-btn" data-billete="100">$100</button>
+          <button type="button" class="mini-btn" data-billete="200">$200</button>
+          <button type="button" class="mini-btn" data-billete="500">$500</button>
+          <button type="button" class="mini-btn" data-billete="1000">$1000</button>
+        </div>
+        <div class="cobro-cambio" id="cobroCambioOut">Cambio: $0.00</div>
+        <button class="btn btn-blue btn-block" id="abrirCajonBtn" type="button">🗄️ Abrir caja</button>
+        <p class="hint" id="cajonMsg" style="text-align:center;margin:8px 0"></p>
+        <p class="err" id="cobroErr"></p>
+        <div class="modal-actions">
+          <button class="btn btn-green" id="confirmarCobroBtn" type="button">✅ Confirmar cobro</button>
+          <button class="btn btn-pink" id="cancelarCobroBtn" type="button">Cancelar</button>
+        </div>
+        <p class="hint">El corte/arqueo sigue siendo al final del día: fondo inicial + ventas + movimientos. Abrir caja aquí solo abre el cajón para meter el dinero y dar cambio.</p>
+      </div>
+    </div>
+    <!-- ================= v4: empleado con PIN ================= -->
+    <div class="overlay" id="empleadoOverlay" role="dialog" aria-modal="true" aria-label="Empleado que cobra">
+      <div class="modal">
+        <h2>👤 ¿Quién cobra?</h2>
+        <p class="sub">Escribe tu PIN personal. Cada venta queda con tu nombre y tu rol.</p>
+        <div class="field"><label for="empleadoSelect">Empleado</label><select id="empleadoSelect"></select></div>
+        <div class="field"><label for="empleadoPinInput">PIN</label>
+        <input id="empleadoPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN de empleado" autocomplete="off" /></div>
+        <p class="err" id="empleadoErr"></p>
+        <div class="modal-actions">
+          <button class="btn btn-green" id="empleadoEntrarBtn" type="button">Entrar a cobrar</button>
+          <button class="btn btn-ghost" id="empleadoCancelarBtn" type="button">Cancelar</button>
+        </div>
+      </div>
+    </div>
+    <!-- ================= v4: PIN admin ================= -->
+    <div class="overlay" id="pinAdminOverlay" role="dialog" aria-modal="true" aria-label="Autorización admin">
+      <div class="modal">
+        <h2>🔐 Autorización admin</h2>
+        <p class="sub" id="pinAdminMotivo">Se requiere PIN de un empleado admin.</p>
+        <div class="field"><label for="pinAdminInput">PIN admin</label>
+        <input id="pinAdminInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN de admin" autocomplete="off" /></div>
+        <p class="err" id="pinAdminErr"></p>
+        <div class="modal-actions">
+          <button class="btn btn-green" id="pinAdminOkBtn" type="button">Autorizar</button>
+          <button class="btn btn-ghost" id="pinAdminCancelarBtn" type="button">Cancelar</button>
+        </div>
+      </div>
+    </div>
+    <!-- ================= Ticket ================= -->
+    <div class="overlay" id="ticketOverlay" role="dialog" aria-modal="true" aria-label="Ticket de venta">
+      <div class="modal">
+        <h2>Venta registrada</h2>
+        <p class="sub" id="ticketSub">Ticket listo para imprimir o descargar.</p>
+        <pre class="ticket-pre" id="ticketPre"></pre>
+        <div class="modal-actions">
+          <button class="btn btn-green" id="printTicketBtn" type="button">🖨️ Imprimir ticket 80 mm</button>
+          <button class="btn btn-blue" id="dlTicketBtn" type="button">Descargar ticket</button>
+          <button class="btn btn-ghost" id="copyTicketBtn" type="button">Copiar ticket</button>
+          <button class="btn btn-pink" id="newSaleBtn" type="button">Nueva venta</button>
+        </div>
+        <p class="copy-ok" id="copyOk"></p>
+      </div>
+    </div>
+
+    <script>
+    /* ================= CONFIG =================
+       Acceso del cajero y base de datos.
+       GOOGLE_SCRIPT_URL es el MISMO script de la página de pedidos por
+       WhatsApp de Los Boneless de la Granja: las ventas de mostrador caen en la misma
+       hoja "Pedidos" y se suman al Resumen del día. */
+    var CONFIG = {
+      GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyC0Nh-7wIa-LubSyjLsSdVisbqgKLWF2EclwJXEthqZc2GA8gTiKkvlSMAVUm2pT8Z/exec",
+      NEGOCIO: "Los Boneless de la Granja",
+      /* v3.3: correo del negocio para pedir factura por ticket.
+         Pon aquí el correo REAL del negocio (ej. facturacion@tunegocio.mx).
+         Mientras diga PLACEHOLDER, el bloque de correo NO sale en el ticket. */
+      CORREO_FACTURACION: "CORREO_FACTURACION@PLACEHOLDER",
+      /* v4.15 precio servidor + Wi-Fi/reseña + pendiente pago caja + control por roles: ya NO hay PINs en este código.
+         Cada persona entra con nombre+PIN contra el script v11.4
+         (pestaña Equipo). Dueño/encargado = admin; mesero cobra;
+         cocina no entra al POS. */
+    };
+
+    var BRANCHES = {
+      escobedo: { label: "Escobedo (Acueducto)", dir: "Av. Acueducto 134, Provileón, 67170 Cd. Gral. Escobedo, N.L." },
+      aztlan: { label: "Aztlán (Monterrey)", dir: "Av. Aztlán 7001, Burócratas de Moctezuma, 66218 Monterrey, N.L." },
+      guadalupe: { label: "Guadalupe", dir: "Gral. Plutarco Elías Calles 1533, Valle de las Sabinas, 67169 Guadalupe, N.L." },
+      santa_lucia: { label: "Santa Lucía (Monterrey)", dir: "Calle Pedregal 3533, 64240 Monterrey, N.L. (coordenadas por confirmar)" },
+      san_nicolas: { label: "San Nicolás (dirección por confirmar)", dir: "Antiguo Camino a Lagrange 306, Arboledas de Santo Domingo, 66448 San Nicolás (otra versión: José María Pino Suárez 177 — por confirmar)" }
+    };
+
+    var CATS = [{"id": "todo", "label": "Todo"}, {"id": "boneless", "label": "Boneless"}, {"id": "burgers", "label": "Burgers"}, {"id": "papas", "label": "Papas y snacks"}, {"id": "extras", "label": "Extras"}];
+
+    var TOPPINGS = ["Salsa Búfalo", "Salsa BBQ", "Salsa Barbecue Hot", "Salsa Mango Habanero", "Salsa Tóxica", "Salsa Spicy Lemon", "Ranch extra", "Papas extra", "Queso extra", "Tocino extra", "Sin picante", "Extra picante"]; // salsas/extras por línea
+
+    var PRODUCTS = [
+  {
+    "id": "boneless-personales-250g",
+    "name": "Boneless personales 250 g",
+    "price": 95,
+    "cat": "boneless"
+  },
+  {
+    "id": "boneless-medio-kilo",
+    "name": "Boneless de medio kilo con papas y ranch",
+    "price": 155,
+    "cat": "boneless"
+  },
+  {
+    "id": "boneless-kilo-2pepsi",
+    "name": "1 kg de boneless + 2 Pepsi",
+    "price": 315,
+    "cat": "boneless"
+  },
+  {
+    "id": "kilo-on-fire",
+    "name": "Kilo On Fire (promo por confirmar)",
+    "price": 265,
+    "cat": "boneless"
+  },
+  {
+    "id": "bufalo-fries",
+    "name": "Búfalo Fries",
+    "price": 78,
+    "cat": "papas"
+  },
+  {
+    "id": "burger-clasica",
+    "name": "Hamburguesa clásica",
+    "price": 85,
+    "cat": "burgers"
+  },
+  {
+    "id": "burger-doble-clasica",
+    "name": "Hamburguesa doble clásica",
+    "price": 99,
+    "cat": "burgers"
+  },
+  {
+    "id": "burger-arrachera",
+    "name": "Hamburguesa de arrachera",
+    "price": 99,
+    "cat": "burgers"
+  },
+  {
+    "id": "burger-champi",
+    "name": "Hamburguesa champi",
+    "price": 90,
+    "cat": "burgers"
+  },
+  {
+    "id": "burger-hawaiana",
+    "name": "Hamburguesa hawaiana",
+    "price": 109,
+    "cat": "burgers"
+  },
+  {
+    "id": "chicken-burger",
+    "name": "Chicken Burger",
+    "price": 85,
+    "cat": "burgers"
+  },
+  {
+    "id": "chicken-burger-bufalo",
+    "name": "Chicken Burger Búfalo",
+    "price": 85,
+    "cat": "burgers"
+  },
+  {
+    "id": "chicken-burger-bbq",
+    "name": "Chicken Burger BBQ",
+    "price": 85,
+    "cat": "burgers"
+  },
+  {
+    "id": "chicken-burger-bbq-hot",
+    "name": "Chicken Burger BBQ Hot",
+    "price": 85,
+    "cat": "burgers"
+  },
+  {
+    "id": "chicken-burger-mango",
+    "name": "Chicken Burger Mango Habanero",
+    "price": 85,
+    "cat": "burgers"
+  },
+  {
+    "id": "papas-clasicas",
+    "name": "Papas clásicas",
+    "price": 54,
+    "cat": "papas"
+  },
+  {
+    "id": "papas-queso-tocino",
+    "name": "Papas con queso y tocino",
+    "price": 65,
+    "cat": "papas"
+  },
+  {
+    "id": "papas-bufalo",
+    "name": "Papas búfalo",
+    "price": 65,
+    "cat": "papas"
+  },
+  {
+    "id": "papas-bbq",
+    "name": "Papas BBQ",
+    "price": 65,
+    "cat": "papas"
+  },
+  {
+    "id": "papas-bbq-hot",
+    "name": "Papas BBQ Hot",
+    "price": 65,
+    "cat": "papas"
+  },
+  {
+    "id": "papas-mango-habanero",
+    "name": "Papas mango habanero",
+    "price": 65,
+    "cat": "papas"
+  },
+  {
+    "id": "salsa-extra",
+    "name": "Salsa extra",
+    "price": 15,
+    "cat": "extras"
+  }
+];
+
+    /* ================= Estado (solo en memoria, dura la sesión) ================= */
+    var ordenes = [[]];       // una lista de líneas por persona de la mesa
+    var ordenActiva = 0;
+    var cart = ordenes[0];    // líneas de la orden activa
+    var lineSeq = 0;
+    var sales = [];           // ventas cobradas en esta sesión
+    /* Folio único por fecha+hora (antes: contador en memoria, se reiniciaba
+       en M-001 con cada recarga/login — por eso se repitió el M-001). */
+    var branch = "escobedo"; // v3.1: antes "principal" (no existe en BRANCHES) y cobrar tronaba en silencio
+    var payMethod = "Efectivo";
+    var activeCat = "todo";
+    var currentTicket = "";   // ticket de la venta abierta en el modal
+    var currentTicketName = "ticket.txt";
+    /* ===== v4: propina / descuento / pago dividido / empleado / caja ===== */
+    var propinaSel = "0";
+    var TERMINALES = [
+      {id:"mercado_pago",nombre:"Mercado Pago Point",tasa:3.5,iva:16},
+      {id:"bbva",nombre:"BBVA / Bancomer (Ejemplo)",tasa:2,iva:16},
+      {id:"otra",nombre:"Otra terminal",tasa:0,iva:16},
+      {id:"sin_comision",nombre:"Sin comisión",tasa:0,iva:0}];
+    function terminalSel(){ var id=byId("cobroTerminalSel")?byId("cobroTerminalSel").value:"mercado_pago";
+      var t=TERMINALES.filter(function(x){return x.id===id;})[0]||TERMINALES[0];
+      return {id:t.id,nombre:t.nombre,
+        tasa:Number(byId("cobroTerminalTasa")&&byId("cobroTerminalTasa").value!==""?byId("cobroTerminalTasa").value:t.tasa),
+        iva:Number(byId("cobroTerminalIva")&&byId("cobroTerminalIva").value!==""?byId("cobroTerminalIva").value:t.iva)}; }
+    function comisionDe(montoTarjeta){ var t=terminalSel();
+      return {terminal:t, comision:redondear(Math.max(0,montoTarjeta)*t.tasa/100*(1+t.iva/100)),
+        neto:redondear(Math.max(0,montoTarjeta)-Math.max(0,montoTarjeta)*t.tasa/100*(1+t.iva/100))}; }
+    function datosPagoExtra(montoTarjeta,montoTransferencia){
+      var c=comisionDe(montoTarjeta||0);
+      return {terminal:c.terminal, comision_tarjeta:montoTarjeta>0?c.comision:0,
+        neto_tarjeta:montoTarjeta>0?c.neto:0,
+        trasladar_comision:!!(byId("cobroTrasladarComision")&&byId("cobroTrasladarComision").checked),
+        transferencia:(montoTransferencia>0?{folio:String(byId("cobroTransFolio").value||"").trim(),
+          banco:String(byId("cobroTransBanco").value||"").trim(),
+          ultimos:String(byId("cobroTransUltimos").value||"").replace(/\D/g,"").slice(-4),
+          validada:!!byId("cobroTransValidada").checked}:null)}; }
+    function cargarTerminales(){
+      var sel=byId("cobroTerminalSel"); if(!sel) return;
+      sel.innerHTML=TERMINALES.map(function(t){return '<option value="'+t.id+'">'+t.nombre+' '+t.tasa+'%+IVA'+t.iva+'%</option>';}).join("");
+      sel.onchange=function(){ var t=TERMINALES.filter(function(x){return x.id===sel.value;})[0]||TERMINALES[0];
+        byId("cobroTerminalTasa").value=t.tasa; byId("cobroTerminalIva").value=t.iva; pintarCobro(); };
+      byId("cobroTerminalTasa").value=TERMINALES[0].tasa; byId("cobroTerminalIva").value=TERMINALES[0].iva;
+      ["cobroTerminalTasa","cobroTerminalIva","cobroTrasladarComision"].forEach(function(id){
+        byId(id).addEventListener("input",pintarCobro); byId(id).addEventListener("change",pintarCobro); });
+      try{ fetch(CONFIG.GOOGLE_SCRIPT_URL+"?action=config_terminales&token="+encodeURIComponent(sesionToken||""))
+        .then(function(r){return r.json();}).then(function(d){
+          if(d&&d.ok&&d.terminales&&d.terminales.length){ TERMINALES=d.terminales;
+            sel.innerHTML=TERMINALES.map(function(t){return '<option value="'+t.id+'">'+t.nombre+' '+t.tasa+'%+IVA'+t.iva+'%</option>';}).join("");
+            sel.onchange(); }
+          if(d&&d.trasladar_comision) byId("cobroTrasladarComision").checked=true;
+        }).catch(function(){}); }catch(e){}
+    }            // "0" | "10" | "15" | "20" | "otro"
+    var descuentoAutorizado = false; // admin autorizó el descuento de esta cuenta
+    var empleadoActual = null;       // {nombre, rol} de quien cobra
+    var sesionToken = "";            // v4.11 token firmado del script v11.4
+    function loginEquipo(nombre, pin){
+      return fetch(CONFIG.GOOGLE_SCRIPT_URL, { method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ tipo: "login_equipo", nombre: nombre || "",
+          pin: pin, origen: "pos" }) })
+        .then(function(r){ return r.json(); });
+    }
+    var pinAdminCallback = null;
+    var caja = { abierta:false, fondo:0, apertura:"", movimientos:[], aperturasCajon:[], relevos:[], pausado:null, ultimoCorte:null };
+    var acumuladoVisible = false;   // v4.4: solo tras PIN admin
+    var acumuladoTimer = null;
+    var cierresTurno = [];          // v4.5: registro local de cierres
+    var cierresVisible = false;     // v4.5: solo tras PIN admin
+    var cierresTimer = null;
+    var cierreArmadoHasta = 0;      // v4.5: doble toque para cerrar turno
+    var cierreArmadoContado = null;
+    function redondear(n){ return Math.round(Number(n||0)*100)/100; }
+    function propinaDe(base){
+      if (propinaSel === "otro") return redondear(Math.max(0, Number(byId("propinaOtroInput").value || 0)));
+      return redondear(base * Number(propinaSel || 0) / 100);
+    }
+    function descuentoDe(){ return redondear(Math.max(0, Number(byId("descuentoInput").value || 0))); }
+    function totalConPropina(base){ return redondear(base - descuentoDe() + propinaDe(base)); }
+    function empleadoNombre(){ return empleadoActual ? empleadoActual.nombre : "sin empleado"; }
+    function esAdmin(){ return !!(empleadoActual &&
+      (empleadoActual.rol === "dueno" || empleadoActual.rol === "encargado")); }
+    function pagosDivididos(){
+      var chk = byId("divididoCheck");
+      if (!chk || !chk.checked) return null;
+      return {
+        efectivo: redondear(Math.max(0, Number(byId("pagoEfectivoInput").value || 0))),
+        transferencia: redondear(Math.max(0, Number(byId("pagoTransferenciaInput").value || 0))),
+        tarjeta: redondear(Math.max(0, Number(byId("pagoTarjetaInput").value || 0)))
+      };
+    }
+    function textoPagos(pagos, metodo){
+      if (!pagos) return metodo;
+      var partes = [];
+      if (pagos.efectivo > 0) partes.push("Efectivo " + money(pagos.efectivo));
+      if (pagos.transferencia > 0) partes.push("Transferencia " + money(pagos.transferencia));
+      if (pagos.tarjeta > 0) partes.push("Tarjeta " + money(pagos.tarjeta));
+      return partes.length ? partes.join(" + ") : metodo;
+    }
+    function pagosDeVenta(sale){
+      if (sale.pagos) return sale.pagos;
+      var p = { efectivo:0, transferencia:0, tarjeta:0 };
+      if (sale.pago === "Efectivo") p.efectivo = sale.total;
+      else if (sale.pago === "Tarjeta") p.tarjeta = sale.total;
+      else p.transferencia = sale.total;
+      return p;
+    }
+
+    function byId(id){ return document.getElementById(id); }
+    function money(n){ return "$" + Number(n).toFixed(2); }
+    function productById(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
+    function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    /* v3.1: sucursal segura — si branch no existe en BRANCHES, cae a escobedo. */
+    function branchSegura(b){ return BRANCHES[b] ? b : "escobedo"; }
+    function branchInfo(b){ return BRANCHES[branchSegura(b)]; }
+
+    function fechaHoraMX(){
+      var now = new Date();
+      return {
+        fecha: new Intl.DateTimeFormat("es-MX",{timeZone:"America/Mexico_City",day:"2-digit",month:"2-digit",year:"numeric"}).format(now),
+        hora:  new Intl.DateTimeFormat("es-MX",{timeZone:"America/Mexico_City",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now)
+      };
+    }
+
+    /* ================= Login ================= */
+    byId("loginForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var nombre = byId("userInput").value.trim();
+      var pin = byId("passInput").value.trim();
+      if (!nombre || !pin){
+        byId("loginErr").textContent = "Escribe tu nombre y tu PIN.";
+        return;
+      }
+      byId("loginErr").textContent = "Entrando…";
+      loginEquipo(nombre, pin).then(function(d){
+        if (!d || !d.ok){
+          byId("loginErr").textContent = d && d.error === "demasiados_intentos"
+            ? "Demasiados intentos. Espera 10 minutos."
+            : "Nombre o PIN incorrectos. Si es la primera vez, revisa el archivo privado de PINs Ejemplo.";
+          byId("passInput").value = ""; byId("passInput").focus(); return;
+        }
+        if (d.rol === "cocina"){
+          byId("loginErr").textContent = "Cocina no cobra: tu rol ve pedidos en la comandera, no la caja.";
+          byId("passInput").value = ""; return;
+        }
+        empleadoActual = { nombre: d.nombre, rol: d.rol };
+        sesionToken = d.token;
+        window.SESION_POS = { nombre: d.nombre, rol: d.rol, token: d.token };
+        registrarEntradaRelevo();
+        ocultarAcumulado(); ocultarCierres();
+        descuentoAutorizado = false; pintarDescuentoHint();
+        cargarTerminales();
+    pintarEmpleado();
+        byId("loginErr").textContent = "";
+        byId("loginView").hidden = true;
+        byId("posView").hidden = false;
+        byId("passInput").value = "";
+      }).catch(function(){
+        byId("loginErr").textContent = "Sin conexión con el script. Revisa internet y que ya esté desplegado v11.4.";
+      });
+    });
+    byId("logoutBtn").addEventListener("click", function(){
+      ocultarAcumulado(); ocultarCierres();
+      empleadoActual = null; sesionToken = ""; window.SESION_POS = null;
+      byId("posView").hidden = true;
+      byId("loginView").hidden = false;
+      byId("passInput").value = "";
+    });
+
+    /* ================= Sucursal y pago ================= */
+    byId("branchSeg").addEventListener("click", function(e){
+      var b = e.target.closest("[data-branch]"); if (!b) return;
+      branch = branchSegura(b.getAttribute("data-branch"));
+      var btns = byId("branchSeg").querySelectorAll("button");
+      for (var i=0;i<btns.length;i++) btns[i].classList.toggle("active", btns[i]===b);
+    });
+    byId("paySeg").addEventListener("click", function(e){
+      var b = e.target.closest("[data-pay]"); if (!b) return;
+      payMethod = b.getAttribute("data-pay");
+      var btns = byId("paySeg").querySelectorAll("button");
+      for (var i=0;i<btns.length;i++) btns[i].classList.toggle("active", btns[i]===b);
+    });
+
+    /* ================= v4: empleado con PIN y roles ================= */
+    function pintarEmpleado(){
+      byId("cajeroName").textContent = empleadoActual
+        ? empleadoActual.nombre + " (" + empleadoActual.rol + ")" : "— sin empleado —";
+    }
+    function pedirEmpleado(){
+      var sel = byId("empleadoSelect");
+      sel.innerHTML = '<option value="">Escribe tu PIN personal abajo</option>';
+      sel.disabled = true;
+      byId("empleadoPinInput").value = "";
+      byId("empleadoErr").textContent = "";
+      byId("empleadoOverlay").classList.add("open");
+      byId("empleadoPinInput").focus();
+    }
+    byId("cambiarEmpleadoBtn").addEventListener("click", pedirEmpleado);
+    byId("empleadoCancelarBtn").addEventListener("click", function(){
+      byId("empleadoOverlay").classList.remove("open");
+      if (!empleadoActual) byId("cartErr").textContent = "Elige quién cobra con su PIN para poder cobrar.";
+    });
+    byId("empleadoEntrarBtn").addEventListener("click", function(){
+      var pin = byId("empleadoPinInput").value.trim();
+      if (!pin){
+        byId("empleadoErr").textContent = "Escribe tu PIN personal.";
+        byId("empleadoPinInput").focus(); return;
+      }
+      byId("empleadoErr").textContent = "Entrando…";
+      loginEquipo("", pin).then(function(d){
+        if (!d || !d.ok){
+          byId("empleadoErr").textContent = "PIN incorrecto. Inténtalo de nuevo.";
+          byId("empleadoPinInput").value = ""; byId("empleadoPinInput").focus(); return;
+        }
+        if (d.rol === "cocina"){
+          byId("empleadoErr").textContent = "Cocina no cobra: ese PIN es de comandera, no de caja.";
+          byId("empleadoPinInput").value = ""; return;
+        }
+        empleadoActual = { nombre: d.nombre, rol: d.rol };
+        sesionToken = d.token;
+        window.SESION_POS = { nombre: d.nombre, rol: d.rol, token: d.token };
+        registrarEntradaRelevo(); // v4.6: relevo o reanudación si había pausa
+        ocultarAcumulado(); ocultarCierres();
+        descuentoAutorizado = false; pintarDescuentoHint();
+        pintarEmpleado();
+        byId("empleadoOverlay").classList.remove("open");
+        byId("cartErr").textContent = "";
+        byId("searchInput").focus();
+      }).catch(function(){
+        byId("empleadoErr").textContent = "Sin conexión con el script, reintenta.";
+      });
+    });
+    byId("empleadoPinInput").addEventListener("keydown", function(e){
+      if (e.key === "Enter"){ e.preventDefault(); byId("empleadoEntrarBtn").click(); }
+    });
+    /* PIN admin: cancelar venta y autorizar descuento */
+    function pedirPinAdmin(motivo, callback){
+      if (esAdmin()){ callback(empleadoActual.nombre, sesionToken); return; }
+      pinAdminCallback = callback;
+      byId("pinAdminMotivo").textContent = motivo + " Escribe el PIN de dueño o encargado.";
+      byId("pinAdminInput").value = "";
+      byId("pinAdminErr").textContent = "";
+      byId("pinAdminOverlay").classList.add("open");
+      byId("pinAdminInput").focus();
+    }
+    byId("pinAdminCancelarBtn").addEventListener("click", function(){
+      pinAdminCallback = null;
+      byId("pinAdminOverlay").classList.remove("open");
+    });
+    byId("pinAdminOkBtn").addEventListener("click", function(){
+      var pin = byId("pinAdminInput").value.trim();
+      if (!pin){
+        byId("pinAdminErr").textContent = "Escribe el PIN de dueño o encargado.";
+        return;
+      }
+      byId("pinAdminErr").textContent = "Verificando…";
+      loginEquipo("", pin).then(function(d){
+        if (!d || !d.ok || (d.rol !== "dueno" && d.rol !== "encargado")){
+          byId("pinAdminErr").textContent = "Ese PIN no es de dueño ni encargado. La acción no se hizo.";
+          byId("pinAdminInput").value = ""; byId("pinAdminInput").focus(); return;
+        }
+        byId("pinAdminOverlay").classList.remove("open");
+        var cb = pinAdminCallback; pinAdminCallback = null;
+        if (cb) cb(d.nombre, d.token || "");
+      }).catch(function(){
+        byId("pinAdminErr").textContent = "Sin conexión con el script, reintenta.";
+      });
+    });
+    byId("pinAdminInput").addEventListener("keydown", function(e){
+      if (e.key === "Enter"){ e.preventDefault(); byId("pinAdminOkBtn").click(); }
+    });
+
+    /* ================= v4: propina / descuento / pago dividido UI ================= */
+    function pintarPropinaHint(){
+      var base = mesaTotal(), prop = propinaDe(base), desc = descuentoDe();
+      byId("propinaHint").textContent = base > 0
+        ? "Productos " + money(base) + (desc ? " − descuento " + money(desc) : "")
+          + (prop ? " + propina " + money(prop) : "") + " = " + money(totalConPropina(base))
+        : "";
+      pintarDivididoHint();
+    }
+    function pintarDescuentoHint(){
+      var d = descuentoDe();
+      byId("descuentoHint").textContent = !d ? ""
+        : (esAdmin() || descuentoAutorizado)
+          ? "✅ Descuento de " + money(d) + " autorizado."
+          : "⚠️ Falta autorización admin para este descuento (botón 🔐 Autorizar).";
+    }
+    function pintarDivididoHint(){
+      var pagos = pagosDivididos();
+      if (!pagos) return;
+      var suma = redondear(pagos.efectivo + pagos.transferencia + pagos.tarjeta);
+      var total = totalConPropina(mesaTotal());
+      var falta = redondear(total - suma);
+      byId("divididoHint").textContent = falta === 0
+        ? "✅ Cuadra: " + money(suma) + " de " + money(total) + "."
+        : "Van " + money(suma) + " de " + money(total) + " · "
+          + (falta > 0 ? "faltan " + money(falta) : "sobran " + money(-falta)) + ".";
+    }
+    byId("propinaSeg").addEventListener("click", function(e){
+      var b = e.target.closest("[data-propina]"); if (!b) return;
+      propinaSel = b.getAttribute("data-propina");
+      var btns = byId("propinaSeg").querySelectorAll("button");
+      for (var i=0;i<btns.length;i++) btns[i].classList.toggle("active", btns[i]===b);
+      byId("propinaOtroInput").hidden = propinaSel !== "otro";
+      if (propinaSel === "otro") byId("propinaOtroInput").focus();
+      renderCart();
+    });
+    ["propinaOtroInput","pagoEfectivoInput","pagoTransferenciaInput","pagoTarjetaInput"].forEach(function(id){
+      byId(id).addEventListener("input", function(){ renderCart(); });
+    });
+    byId("descuentoInput").addEventListener("input", function(){
+      descuentoAutorizado = false; window.descuentoAutorizadoToken = ""; pintarDescuentoHint(); renderCart();
+    });
+    byId("autorizarDescuentoBtn").addEventListener("click", function(){
+      if (!descuentoDe()){ byId("descuentoHint").textContent = "Escribe primero el monto del descuento."; return; }
+      pedirPinAdmin("Autorizar descuento de " + money(descuentoDe()) + ".", function(adminNombre, adminToken){ window.descuentoAutorizadoPorNombre = adminNombre; window.descuentoAutorizadoToken = adminToken || "";
+        descuentoAutorizado = true; pintarDescuentoHint();
+      });
+    });
+    byId("divididoCheck").addEventListener("change", function(){
+      byId("divididoField").hidden = !byId("divididoCheck").checked;
+      pintarDivididoHint(); guardarCuenta();
+    });
+    function limpiarCobroV4(){
+      propinaSel = "0"; descuentoAutorizado = false;
+      var btns = byId("propinaSeg").querySelectorAll("button");
+      for (var i=0;i<btns.length;i++) btns[i].classList.toggle("active", btns[i].getAttribute("data-propina") === "0");
+      byId("propinaOtroInput").value = ""; byId("propinaOtroInput").hidden = true;
+      byId("descuentoInput").value = "";
+      byId("divididoCheck").checked = false; byId("divididoField").hidden = true;
+      ["pagoEfectivoInput","pagoTransferenciaInput","pagoTarjetaInput"].forEach(function(id){ byId(id).value = ""; });
+      pintarDescuentoHint();
+    }
+
+    /* ================= Menú compacto ================= */
+    function renderCats(){
+      var html = "";
+      CATS.forEach(function(c){
+        html += '<button type="button" class="cat-chip' + (activeCat===c.id ? " active" : "") + '" data-cat="' + c.id + '">' + esc(c.label) + "</button>";
+      });
+      byId("catTabs").innerHTML = html;
+    }
+    byId("catTabs").addEventListener("click", function(e){
+      var b = e.target.closest("[data-cat]"); if (!b) return;
+      activeCat = b.getAttribute("data-cat");
+      renderCats(); renderMenu();
+    });
+    byId("searchInput").addEventListener("input", renderMenu);
+
+    function qtyInCart(pid){
+      var n = 0;
+      cart.forEach(function(l){ if (l.pid===pid) n += l.qty; });
+      return n;
+    }
+    function renderMenu(){
+      var q = byId("searchInput").value.trim().toLowerCase();
+      var html = "";
+      PRODUCTS.forEach(function(p){
+        if (activeCat !== "todo" && p.cat !== activeCat) return;
+        if (q && p.name.toLowerCase().indexOf(q) === -1) return;
+        var n = qtyInCart(p.id);
+        html += '<button type="button" class="mrow" data-add="' + p.id + '">'
+          + '<span class="nm">' + esc(p.name) + "</span>"
+          + (n ? '<span class="qty-badge">×' + n + "</span>" : "")
+          + '<span class="pr">' + money(p.price) + "</span>"
+          + '<span class="plus" aria-hidden="true">+</span></button>';
+      });
+      byId("menuList").innerHTML = html || '<p class="menu-empty">Ningún producto coincide con la búsqueda.</p>';
+    }
+    byId("menuList").addEventListener("click", function(e){
+      var b = e.target.closest("[data-add]"); if (!b) return;
+      addToCart(b.getAttribute("data-add"));
+    });
+
+    /* ================= Cuenta ================= */
+    function lineDetailsText(l){
+      var parts = [];
+      if (l.toppings.length) parts.push("Extras: " + l.toppings.join(", "));
+      if (l.cerveza.trim()) parts.push("Detalle: " + l.cerveza.trim());
+      if (l.complementos.trim()) parts.push("Complementos: " + l.complementos.trim());
+      return parts;
+    }
+    function addToCart(pid){
+      // Si ya hay una línea igual sin detalles, suma ahí (toque rápido).
+      for (var i=0;i<cart.length;i++){
+        var l = cart[i];
+        if (l.pid===pid && !l.toppings.length && !l.cerveza.trim() && !l.complementos.trim()){
+          l.qty++; renderCart(); renderMenu(); return;
+        }
+      }
+      lineSeq++;
+      cart.push({ key: lineSeq, pid: pid, qty: 1, toppings: [], cerveza: "", complementos: "", open: false });
+      renderCart(); renderMenu();
+    }
+    function cartTotal(){
+      var t = 0;
+      cart.forEach(function(l){ var p = productById(l.pid); if (p) t += p.price * l.qty; });
+      return t;
+    }
+    function cartCount(){
+      var n = 0; cart.forEach(function(l){ n += l.qty; }); return n;
+    }
+
+    function ordenTotal(o){ var t=0; o.forEach(function(l){ var p=productById(l.pid); if(p) t+=p.price*l.qty; }); return t; }
+    function mesaTotal(){ var t=0; ordenes.forEach(function(o){ t+=ordenTotal(o); }); return t; }
+    /* v3.2 factura en mostrador: mismos datos/validación que página v5.4.
+       El script v11.1 ya guarda d.factura en columnas U-Y también para
+       venta_mostrador (registrarPedido no distingue canal para factura). */
+    function datosFacturaPOS(){
+      var chk = byId("facturaCheck");
+      if (!chk || !chk.checked) return null;
+      return { rfc: byId("facRfc").value.trim().toUpperCase(), razon: byId("facRazon").value.trim(), cp: byId("facCp").value.trim(), regimen: byId("facRegimen").value, uso: byId("facUso").value };
+    }
+    function validarFacturaPOS(fac){
+      if (!fac) return "";
+      if (!/^[A-ZÑ&]{3,4}[0-9]{6}[A-Z0-9]{3}$/.test(fac.rfc)) return "Revisa el RFC para factura: deben ser 12 o 13 caracteres, como en la constancia fiscal. La cuenta sigue intacta.";
+      if (!fac.razon) return "Escribe la razón social o nombre para la factura. La cuenta sigue intacta.";
+      if (!/^[0-9]{5}$/.test(fac.cp)) return "El código postal fiscal son 5 dígitos. La cuenta sigue intacta.";
+      if (!fac.regimen || !fac.uso) return "Elige régimen fiscal y uso CFDI para la factura. La cuenta sigue intacta.";
+      return "";
+    }
+    function limpiarFacturaPOS(){
+      var chk = byId("facturaCheck"); if (chk) chk.checked = false;
+      var box = byId("facturaField"); if (box) box.hidden = true;
+      ["facRfc","facRazon","facCp","facRegimen","facUso"].forEach(function(id){ var el=byId(id); if(el) el.value=""; });
+    }
+    (function(){
+      var chk = byId("facturaCheck");
+      if (chk) chk.addEventListener("change", function(){ byId("facturaField").hidden = !chk.checked; guardarCuenta(); });
+      ["facRfc","facRazon","facCp","facRegimen","facUso"].forEach(function(id){
+        var el = byId(id); if (!el) return;
+        el.addEventListener("input", guardarCuenta); el.addEventListener("change", guardarCuenta);
+      });
+    })();
+    var LS_KEY = "pos-boneless-granja-cuenta-v1";
+    function guardarCuenta(){
+      try {
+        var datos = { ordenes: ordenes, ordenActiva: ordenActiva, mesa: byId("mesaInput").value, cliente: byId("clientInput").value, notas: byId("notesInput").value, pago: payMethod, factura: datosFacturaPOS(), propinaSel: propinaSel, propinaOtro: byId("propinaOtroInput").value, descuento: byId("descuentoInput").value, dividido: !!pagosDivididos(), pagos: pagosDivididos() };
+        if (mesaTotal() > 0 || datos.mesa) localStorage.setItem(LS_KEY, JSON.stringify(datos));
+        else localStorage.removeItem(LS_KEY);
+      } catch(e){}
+    }
+    function restaurarCuenta(){
+      try {
+        var raw = localStorage.getItem(LS_KEY); if (!raw) return;
+        var d = JSON.parse(raw);
+        if (d.ordenes && d.ordenes.length){ ordenes = d.ordenes; ordenActiva = Math.min(d.ordenActiva||0, ordenes.length-1); cart = ordenes[ordenActiva]; }
+        if (d.mesa) byId("mesaInput").value = d.mesa;
+        if (d.cliente) byId("clientInput").value = d.cliente;
+        if (d.notas) byId("notesInput").value = d.notas;
+        if (d.pago) payMethod = d.pago;
+        if (d.propinaSel){ propinaSel = d.propinaSel;
+          var pb = byId("propinaSeg").querySelectorAll("button");
+          for (var pi=0;pi<pb.length;pi++) pb[pi].classList.toggle("active", pb[pi].getAttribute("data-propina") === propinaSel);
+          byId("propinaOtroInput").hidden = propinaSel !== "otro";
+          if (d.propinaOtro) byId("propinaOtroInput").value = d.propinaOtro;
+        }
+        if (d.descuento) byId("descuentoInput").value = d.descuento;
+        if (d.dividido && d.pagos){
+          byId("divididoCheck").checked = true; byId("divididoField").hidden = false;
+          byId("pagoEfectivoInput").value = d.pagos.efectivo || "";
+          byId("pagoTransferenciaInput").value = d.pagos.transferencia || "";
+          byId("pagoTarjetaInput").value = d.pagos.tarjeta || "";
+        }
+        if (d.factura && d.factura.rfc){
+          byId("facturaCheck").checked = true; byId("facturaField").hidden = false;
+          byId("facRfc").value = d.factura.rfc || ""; byId("facRazon").value = d.factura.razon || "";
+          byId("facCp").value = d.factura.cp || ""; byId("facRegimen").value = d.factura.regimen || "";
+          byId("facUso").value = d.factura.uso || "";
+        }
+        lineSeq = 1000;
+      } catch(e){}
+    }
+    window.addEventListener("beforeunload", function(e){
+      if (mesaTotal() > 0){ e.preventDefault(); e.returnValue = "Hay una cuenta sin cobrar. Si actualizas, se perderá."; }
+    });
+    ["mesaInput","clientInput","notesInput"].forEach(function(id){ byId(id).addEventListener("input", guardarCuenta); });
+
+    function renderOrdenes(){
+      var html="";
+      ordenes.forEach(function(o,i){
+        html += '<button type="button" data-orden="'+i+'" class="'+(i===ordenActiva?"active":"")+'">Orden '+(i+1)+(o.length?" · "+money(ordenTotal(o)):"")+'</button>';
+      });
+      html += '<button type="button" data-orden="nueva">+ Orden</button>';
+      if (ordenes.length>1 && !cart.length) html += '<button type="button" data-orden="quitar">Quitar orden</button>';
+      byId("ordenSeg").innerHTML = html;
+    }
+    byId("ordenSeg").addEventListener("click", function(e){
+      var b=e.target.closest("[data-orden]"); if(!b) return;
+      var v=b.getAttribute("data-orden");
+      if (v==="nueva"){ ordenes.push([]); ordenActiva=ordenes.length-1; }
+      else if (v==="quitar"){ ordenes.splice(ordenActiva,1); if(ordenActiva>=ordenes.length) ordenActiva=ordenes.length-1; }
+      else ordenActiva=Number(v);
+      cart=ordenes[ordenActiva];
+      renderOrdenes(); renderCart(); renderMenu();
+    });
+
+    function renderCart(){
+      var box = byId("cartLines");
+      if (!cart.length){
+        box.innerHTML = '<p class="cart-empty">La cuenta está vacía.<br />Toca productos del menú para agregarlos.</p>';
+      } else {
+        var html = "";
+        cart.forEach(function(l){
+          var p = productById(l.pid); if (!p) return;
+          var parts = lineDetailsText(l);
+          html += '<div class="cline" data-line="' + l.key + '">'
+            + '<div class="cline-top">'
+            +   '<div style="flex:1"><div class="nm">' + esc(p.name) + '</div>'
+            +   '<div class="unit">' + money(p.price) + ' c/u</div>'
+            +   (parts.length ? '<div class="det-summary">' + parts.map(function(x){
+                    var idx = x.indexOf(": ");
+                    return "<b>" + esc(x.slice(0, idx+1)) + "</b> " + esc(x.slice(idx+2));
+                  }).join(" · ") + "</div>" : "")
+            +   "</div>"
+            +   '<div class="lt">' + money(p.price * l.qty) + "</div>"
+            + "</div>"
+            + '<div class="cline-actions">'
+            +   '<span class="stepper"><button type="button" data-act="dec" aria-label="Quitar uno">−</button>'
+            +   '<span class="q">' + l.qty + '</span>'
+            +   '<button type="button" data-act="inc" aria-label="Agregar uno">+</button></span>'
+            +   '<button type="button" class="mini-btn' + (l.open ? " on" : "") + '" data-act="det">Detalles</button>'
+            +   '<button type="button" class="mini-btn danger" data-act="del">Quitar</button>'
+            + "</div>";
+          if (l.open){
+            html += '<div class="det-editor">'
+              + '<div class="dlab">Extras / salsas</div><div class="tops">'
+              + TOPPINGS.map(function(t){
+                  return '<button type="button" class="top-chip' + (l.toppings.indexOf(t) >= 0 ? " active" : "") + '" data-top="' + esc(t) + '">' + esc(t) + "</button>";
+                }).join("")
+              + "</div>"
+              + '<div class="dlab">Detalle del taco</div>'
+              + '<input type="text" data-field="cerveza" placeholder="Ej. bien dorado, sin cebolla" value="' + esc(l.cerveza) + '" />'
+              + '<div class="dlab">Complementos</div>'
+              + '<input type="text" data-field="complementos" placeholder="Ej. bolsita de salsa extra, para llevar…" value="' + esc(l.complementos) + '" />'
+              + "</div>";
+          }
+          html += "</div>";
+        });
+        box.innerHTML = html;
+      }
+      byId("totalOut").textContent = money(totalConPropina(mesaTotal()));
+      byId("totalLabel").textContent = (ordenes.length>1 ? "Total de la mesa" : "Total")
+        + (propinaDe(mesaTotal()) ? " con propina" : "");
+      pintarPropinaHint();
+      renderOrdenes();
+      guardarCuenta();
+      var n = cartCount();
+      byId("cartCountHint").textContent = n === 0 ? "Sin productos" : (n + (n === 1 ? " producto" : " productos"));
+    }
+
+    byId("cartLines").addEventListener("click", function(e){
+      var lineEl = e.target.closest("[data-line]"); if (!lineEl) return;
+      var key = Number(lineEl.getAttribute("data-line"));
+      var l = null;
+      for (var i=0;i<cart.length;i++) if (cart[i].key===key) l = cart[i];
+      if (!l) return;
+
+      var topBtn = e.target.closest("[data-top]");
+      if (topBtn){
+        var t = topBtn.getAttribute("data-top");
+        var ix = l.toppings.indexOf(t);
+        if (ix >= 0) l.toppings.splice(ix,1); else l.toppings.push(t);
+        renderCart(); return;
+      }
+      var btn = e.target.closest("[data-act]"); if (!btn) return;
+      var act = btn.getAttribute("data-act");
+      if (act === "inc"){ l.qty++; }
+      else if (act === "dec"){ l.qty--; if (l.qty <= 0){ cart = cart.filter(function(x){ return x.key !== key; }); ordenes[ordenActiva] = cart; } }
+      else if (act === "del"){ cart = cart.filter(function(x){ return x.key !== key; }); ordenes[ordenActiva] = cart; }
+      else if (act === "det"){ l.open = !l.open; }
+      renderCart(); renderMenu();
+    });
+    byId("cartLines").addEventListener("input", function(e){
+      var inp = e.target.closest("[data-field]"); if (!inp) return;
+      var lineEl = e.target.closest("[data-line]"); if (!lineEl) return;
+      var key = Number(lineEl.getAttribute("data-line"));
+      for (var i=0;i<cart.length;i++){
+        if (cart[i].key === key){
+          cart[i][inp.getAttribute("data-field")] = inp.value;
+          // Actualiza solo el resumen de detalles de la línea, sin re-render (no perder el foco).
+          var parts = lineDetailsText(cart[i]);
+          var top = lineEl.querySelector(".cline-top > div");
+          var sum = lineEl.querySelector(".det-summary");
+          var txt = parts.map(function(x){
+            var idx = x.indexOf(": ");
+            return "<b>" + esc(x.slice(0, idx+1)) + "</b> " + esc(x.slice(idx+2));
+          }).join(" · ");
+          if (sum){ sum.innerHTML = txt; }
+          else if (parts.length && top){
+            var d = document.createElement("div");
+            d.className = "det-summary"; d.innerHTML = txt;
+            top.appendChild(d);
+          }
+          renderMenu();
+          return;
+        }
+      }
+    });
+
+    /* ================= Ticket 80 mm (48 columnas) ================= */
+    function plain(s){
+      return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+    function center48(s){ s = plain(s); if (s.length >= 48) return s.slice(0,48); var pad = Math.floor((48 - s.length)/2); return Array(pad+1).join(" ") + s; }
+    function row48(left, right){
+      left = plain(left); right = plain(right);
+      if (left.length + right.length + 1 > 48) left = left.slice(0, 48 - right.length - 1);
+      return left + Array(48 - left.length - right.length + 1).join(" ") + right;
+    }
+    function wrap48(s, indent){
+      s = plain(s); indent = indent || "";
+      var out = [], line = indent;
+      var words = [];
+      s.split(" ").forEach(function(w){
+        var maxW = 48 - indent.length;
+        while (w.length > maxW){ words.push(w.slice(0, maxW)); w = w.slice(maxW); }
+        if (w) words.push(w);
+      });
+      words.forEach(function(w){
+        if ((line + " " + w).trim().length > 48 && line.trim()){ out.push(line); line = indent + w; }
+        else line = line === indent && line ? line + w : (line ? line + " " + w : w);
+        if (line === indent) line = indent + w;
+      });
+      if (line.trim()) out.push(line);
+      return out;
+    }
+    function itemsText(sale){
+      var lines = [];
+      sale.ordenes.forEach(function(o){
+        if (sale.ordenes.length>1) lines.push("— ORDEN " + o.n + " —");
+        o.items.forEach(function(it){
+          lines.push(it.qty + " x " + it.name + " — " + money(it.price * it.qty));
+          it.detalles.forEach(function(d){ lines.push("   " + d); });
+        });
+        if (sale.ordenes.length>1) lines.push("Subtotal orden " + o.n + ": " + money(o.subtotal));
+      });
+      return lines.join("\n");
+    }
+    /* v3.3: correo de facturación solo si es real (no placeholder) */
+    function correoFacturacion(){
+      var c = String(CONFIG.CORREO_FACTURACION || "").trim();
+      if (!c || /PLACEHOLDER/i.test(c)) return "";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) return "";
+      return c;
+    }
+    function buildTicket(sale){
+      var L = [];
+      L.push(center48("LOS BONELESS DE LA GRANJA"));
+      L.push(center48("Venta de mostrador"));
+      var bi = branchInfo(sale.branch); L.push(center48(bi.label + " · " + bi.dir));
+      L.push("------------------------------------------------");
+      L.push("Folio: " + sale.folio + "   Cajero: " + sale.cajero);
+      L.push("Fecha: " + sale.fecha + "  " + sale.hora);
+      L.push("Cliente: " + (sale.cliente || "Cliente mostrador") + (sale.mesa ? "   Mesa: " + sale.mesa : ""));
+      L.push("------------------------------------------------");
+      sale.ordenes.forEach(function(o){
+        if (sale.ordenes.length>1) L.push("--- ORDEN " + o.n + " ---");
+        o.items.forEach(function(it){
+          wrap48(it.qty + " x " + it.name, "").forEach(function(wl, ix){
+            if (ix === 0) L.push(row48(wl, money(it.price * it.qty)));
+            else L.push(wl);
+          });
+          it.detalles.forEach(function(d){
+            wrap48(d, "   ").forEach(function(wl){ L.push(wl); });
+          });
+        });
+        if (sale.ordenes.length>1) L.push(row48("Subtotal orden " + o.n, money(o.subtotal)));
+      });
+      L.push("------------------------------------------------");
+      if (sale.propina || sale.descuento) L.push(row48("Subtotal productos", money(sale.subtotalProductos)));
+      if (sale.descuento) L.push(row48("Descuento", "-" + money(sale.descuento)));
+      if (sale.propina) L.push(row48("Propina" + (sale.propinaPct ? " " + sale.propinaPct + "%" : ""), money(sale.propina)));
+      L.push(row48(sale.mesa && sale.ordenes.length>1 ? "TOTAL MESA " + sale.mesa : "TOTAL", money(sale.total)));
+      wrap48("Pago: " + sale.pago).forEach(function(wl){ L.push(wl); });
+      if (sale.pagos){
+        if (sale.pagos.efectivo>0) L.push(row48("  Efectivo", money(sale.pagos.efectivo)));
+        if (sale.pagos.tarjeta>0) L.push(row48("  Tarjeta (terminal)", money(sale.pagos.tarjeta)));
+        if (sale.pagos.transferencia>0) L.push(row48("  Transferencia", money(sale.pagos.transferencia)));
+      }
+      var tarjetaVenta = sale.pagos ? sale.pagos.tarjeta : (sale.pago==="Tarjeta" ? sale.total : 0);
+      if (tarjetaVenta>0){ var pe=sale.pagoExtra||{};
+        wrap48("Pagado con tarjeta en terminal " + ((pe.terminal&&pe.terminal.nombre)||"") + ".").forEach(function(wl){ L.push(wl); });
+        if (pe.comision_tarjeta!=null) L.push(row48("Comision terminal", money(pe.comision_tarjeta)));
+        if (pe.neto_tarjeta!=null) L.push(row48("Neto banco", money(pe.neto_tarjeta)));
+        wrap48(pe.trasladar_comision ? "Comision trasladada al cliente." : "Comision absorbida por el negocio.").forEach(function(wl){ L.push(wl); });
+        wrap48("Comprobante terminal: copia cliente + copia caja para corte.").forEach(function(wl){ L.push(wl); }); }
+      if (sale.pagoExtra && sale.pagoExtra.transferencia){ var tr=sale.pagoExtra.transferencia;
+        wrap48("Transferencia folio " + tr.folio + (tr.banco ? " banco " + tr.banco : "") + (tr.ultimos ? " terminacion " + tr.ultimos : "")).forEach(function(wl){ L.push(wl); });
+        wrap48(tr.validada ? "Transferencia validada." : "Transferencia pendiente validar.").forEach(function(wl){ L.push(wl); }); }
+      if (sale.recibido != null) L.push(row48("Recibido", money(sale.recibido)));
+      if (sale.cambio != null) L.push(row48("Cambio", money(sale.cambio)));
+      if (sale.empleado) L.push("Atendio: " + plain(sale.empleado) + (sale.empleadoRol ? " (" + sale.empleadoRol + ")" : ""));
+      if (sale.cancelada) { L.push("------------------------------------------------"); L.push(center48("*** VENTA CANCELADA ***")); }
+      if (sale.notas) { L.push("Notas:"); wrap48(sale.notas, "  ").forEach(function(wl){ L.push(wl); }); }
+      if (sale.factura) {
+        L.push("------------------------------------------------");
+        L.push("FACTURA (el negocio emite el CFDI):");
+        wrap48("RFC: " + sale.factura.rfc).forEach(function(wl){ L.push(wl); });
+        wrap48("Razon social: " + sale.factura.razon).forEach(function(wl){ L.push(wl); });
+        L.push("CP fiscal: " + sale.factura.cp);
+        wrap48("Regimen: " + sale.factura.regimen).forEach(function(wl){ L.push(wl); });
+        wrap48("Uso CFDI: " + sale.factura.uso).forEach(function(wl){ L.push(wl); });
+        L.push("------------------------------------------------");
+        wrap48("Datos para factura recibidos. Tu factura se emite con los datos capturados.").forEach(function(wl){ L.push(wl); });
+      } else if (correoFacturacion()) {
+        L.push("------------------------------------------------");
+        wrap48("¿Necesitas factura? Manda foto de este ticket y tus datos (RFC, razon social, CP, regimen, uso CFDI) a:").forEach(function(wl){ L.push(wl); });
+        wrap48(correoFacturacion()).forEach(function(wl){ L.push(wl); });
+      }
+      L.push("------------------------------------------------");
+      wrap48("No olvides visitarnos en redes y haz clic aqui para dejar tu resena:").forEach(function(wl){ L.push(wl); });
+      L.push("https://search.google.com/local/writereview?placeid=ChIJ1zXebgGTYoYRiD-z0vbqxoI");
+      wrap48("Siguenos en nuestras redes:").forEach(function(wl){ L.push(wl); });
+      L.push("https://lnk.bio/torreSZStore");
+      wrap48("Tambien puedes pedir en linea:").forEach(function(wl){ L.push(wl); });
+      L.push("https://sites.google.com/view/bonnelesdelagranjaa/p%C3%A1gina-principal");
+      L.push(center48("Gracias por su compra"));
+      return L.join("\n");
+    }
+
+    /* ================= Registro en la base de datos =================
+       Mismo payload que manda la página de pedidos por WhatsApp, con el
+       canal marcado como Mostrador. NO pasa por WhatsApp ni entra a la
+       Red de Repartidores: es venta de local, ya cobrada. */
+    function sendToSheet(sale){
+      var payload = {
+        tipo: "venta_mostrador",
+        negocio: CONFIG.NEGOCIO,
+        cliente: sale.cliente || "Cliente mostrador",
+        telefono: "",
+        direccion: "",
+        entrega: "Mostrador · Sucursal: " + branchInfo(sale.branch).label,
+        productos: itemsText(sale),
+        items: sale.ordenes.reduce(function(acc,o){ return acc.concat(o.items.map(function(it){ return { id: it.id || "", nombre: it.name, cantidad: it.qty, extras: it.toppings || [], detalle: it.detalle || "", complementos: it.complementos || "" }; })); }, []),
+        subtotal: sale.subtotalProductos,
+        envio: 0,
+        total: sale.total,
+        propina: sale.propina || 0,
+        descuento_combos: sale.descuento || 0,
+        pago: sale.pago,
+        pagos: sale.pagos || null,
+        empleado: sale.empleado || sale.cajero,
+        notas: (sale.notas ? sale.notas + " · " : "") + "Pago: " + sale.pago + ((sale.pagos && sale.pagos.tarjeta>0) || sale.pago==="Tarjeta" ? " · Tarjeta " + money(sale.pagos ? sale.pagos.tarjeta : sale.total) + " en terminal " + ((sale.pagoExtra&&sale.pagoExtra.terminal&&sale.pagoExtra.terminal.nombre)||"") + " · Comisión tarjeta " + money((sale.pagoExtra||{}).comision_tarjeta||0) + " · Neto banco " + money((sale.pagoExtra||{}).neto_tarjeta||0) + ((sale.pagoExtra||{}).trasladar_comision ? " · Comisión trasladada al cliente" : " · Comisión absorbida por el negocio") + " · Voucher: copia cliente + copia caja" : "") + " · Venta de mostrador · Empleado: " + (sale.empleado || sale.cajero) + (sale.empleadoRol ? " (" + sale.empleadoRol + ")" : "") + (sale.descuento ? " · Descuento " + money(sale.descuento) + " autorizado por " + (sale.descuentoAutorizadoPor || "admin") : "") + " · Folio: " + sale.folio,
+        fecha: sale.fecha,
+        hora: sale.hora,
+        canal: "Mostrador",
+        cajero: sale.empleado || sale.cajero,
+        estado: "Entregado",
+        pagoEstado: "Pagado",
+        factura: sale.factura || null,
+        token: sesionToken,
+        descuentoAutorizadoPor: sale.descuentoAutorizadoPor || "",
+        descuento_token: sale.descuentoToken || "",
+        pago_extra: sale.pagoExtra || null
+      };
+      try {
+        return fetch(CONFIG.GOOGLE_SCRIPT_URL, {
+          method: "POST", mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).then(function(){ return true; }).catch(function(){ return false; });
+      } catch (e) {
+        return Promise.resolve(false);
+      }
+    }
+
+    /* ================= Cobrar ================= */
+    var cobroPendiente = null;
+    function cobrar(modo){
+      var err = byId("cartErr");
+      try {
+      var conProductos = ordenes.map(function(o,i){ return {n:i+1, lineas:o}; }).filter(function(x){ return x.lineas.length; });
+      if (!conProductos.length){ err.textContent = "Agrega al menos un producto para cobrar."; return; }
+      var factura = datosFacturaPOS();
+      var errFac = validarFacturaPOS(factura);
+      if (errFac){ err.textContent = errFac; if (err.scrollIntoView) err.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+      /* v4: empleado, descuento autorizado y pago dividido que cuadre */
+      if (!empleadoActual){ err.textContent = "Primero elige quién cobra con su PIN (botón 👤 Empleado). La cuenta sigue intacta."; pedirEmpleado(); return; }
+      var desc = descuentoDe();
+      if (desc > mesaTotal()){ err.textContent = "El descuento no puede ser mayor que el total de productos. La cuenta sigue intacta."; return; }
+      if (desc > 0 && !esAdmin() && !descuentoAutorizado){
+        err.textContent = "El descuento necesita autorización admin: toca 🔐 Autorizar y escribe el PIN admin. La cuenta sigue intacta.";
+        return;
+      }
+      var pagos = pagosDivididos();
+      var esSeparadoMultiple = (modo === "separado" && conProductos.length > 1);
+      if (((pagos && cobroPendiente && cobroPendiente.confirmado) || propinaSel === "otro" || desc > 0) && esSeparadoMultiple){
+        err.textContent = "Propina en pesos, descuento y pago dividido van con «Cobrar todo junto». Para cobrar por separado usa propina en % o quita el dividido/descuento. La cuenta sigue intacta.";
+        return;
+      }
+      if (pagos && cobroPendiente && cobroPendiente.confirmado){
+        var sumaPagos = redondear(pagos.efectivo + pagos.transferencia + pagos.tarjeta);
+        var totalEsperado = totalConPropina(mesaTotal());
+        if (sumaPagos !== totalEsperado){
+          var dif = redondear(totalEsperado - sumaPagos);
+          err.textContent = "El pago dividido no cuadra: van " + money(sumaPagos) + " de " + money(totalEsperado)
+            + " (" + (dif > 0 ? "faltan " + money(dif) : "sobran " + money(-dif)) + "). Ajusta los montos; la cuenta sigue intacta.";
+          if (err.scrollIntoView) err.scrollIntoView({behavior:"smooth", block:"center"});
+          return;
+        }
+      }
+      err.textContent = "";
+      /* v4.3: ventana cobro pago único/dividido antes de registrar */
+      if (!cobroPendiente || cobroPendiente.modo !== modo || !cobroPendiente.confirmado){
+        var totalGeneral = 0;
+        if (modo === "separado" && conProductos.length > 1){
+          conProductos.forEach(function(x){ var sub=0; x.lineas.forEach(function(l){ sub += productById(l.pid).price*l.qty; }); totalGeneral = redondear(totalGeneral + sub - 0 + propinaDe(sub)); });
+        } else totalGeneral = totalConPropina(mesaTotal());
+        var esSepMult = (modo === "separado" && conProductos.length > 1);
+        cobroPendiente = { modo:modo, total:totalGeneral, efectivoDebido:0, confirmado:false, recibido:null, cambio:null,
+          tipo: (!esSepMult && pagos) ? "dividido" : "unico", metodo: payMethod, esSeparadoMultiple: esSepMult };
+        byId("cobroModo").textContent = esSepMult ? "Cobrar órdenes por separado · " + conProductos.length + " órdenes" : "Cobrar todo junto";
+        byId("cobroTotalOut").textContent = money(totalGeneral);
+        byId("cobroEfectivoInput").value = pagos && pagos.efectivo ? pagos.efectivo : "";
+        byId("cobroTarjetaInput").value = pagos && pagos.tarjeta ? pagos.tarjeta : "";
+        byId("cobroTransferenciaInput").value = pagos && pagos.transferencia ? pagos.transferencia : "";
+        byId("cobroDivididoNota").textContent = esSepMult
+          ? "Órdenes por separado: pago único para todas. Para efectivo + tarjeta/transferencia usa «Cobrar todo junto» y Pago dividido."
+          : "Dividido: escribe cuánto va en efectivo, cuánto en tarjeta y cuánto en transferencia.";
+        byId("cobroRecibesInput").value = "";
+        byId("cajonMsg").textContent = "";
+        byId("cobroErr").textContent = "";
+        pintarCobro();
+        byId("cobroOverlay").classList.add("open");
+        return;
+      }
+      var fh = fechaHoraMX();
+      var fp = fh.fecha.split("/");
+      var folioBase = "M-" + fp[2].slice(2) + fp[1] + fp[0] + "-" + fh.hora.replace(/:/g, "");
+      var mesa = byId("mesaInput").value.trim();
+      var clienteBase = byId("clientInput").value.trim();
+      function itemsDe(lineas){
+        return lineas.map(function(l){
+          var p = productById(l.pid);
+          return { qty: l.qty, id: p.id, name: p.name, price: p.price, toppings: (l.toppings || []).slice(), detalle: String(l.cerveza || "").trim(), complementos: String(l.complementos || "").trim(), detalles: lineDetailsText(l) };
+        });
+      }
+      function hacerVenta(grupo, sufijo){
+        var ords = grupo.map(function(x){
+          var items = itemsDe(x.lineas);
+          var sub = 0; items.forEach(function(it){ sub += it.price*it.qty; });
+          return { n: x.n, items: items, subtotal: sub };
+        });
+        var subtotalProductos = 0; ords.forEach(function(o){ subtotalProductos += o.subtotal; });
+        var propina = propinaDe(subtotalProductos);
+        var descuentoVenta = esSeparadoMultiple ? 0 : desc;
+        var total = redondear(subtotalProductos - descuentoVenta + propina);
+        var sale = {
+          folio: folioBase + sufijo,
+          branch: branchSegura(branch),
+          cajero: empleadoNombre(),
+          empleado: empleadoNombre(),
+          empleadoRol: empleadoActual ? empleadoActual.rol : "",
+          subtotalProductos: subtotalProductos,
+          propina: propina,
+          propinaPct: (propinaSel !== "otro" && Number(propinaSel) > 0) ? Number(propinaSel) : 0,
+          descuento: descuentoVenta,
+          descuentoAutorizadoPor: descuentoVenta ? (esAdmin() ? empleadoNombre() : (window.descuentoAutorizadoPorNombre || "encargado/dueño")) : "",
+          descuentoToken: descuentoVenta ? (esAdmin() ? sesionToken : (window.descuentoAutorizadoToken || "")) : "",
+          pagos: pagos,
+          pagoExtra: datosPagoExtra(pagos ? pagos.tarjeta : (payMethod==="Tarjeta" ? total : 0),
+            pagos ? pagos.transferencia : (payMethod==="Transferencia" ? total : 0)),
+          cancelada: false,
+          mesa: mesa,
+          cliente: clienteBase || (mesa ? "Mesa " + mesa : ""),
+          notas: byId("notesInput").value.trim() + (mesa ? (byId("notesInput").value.trim() ? " · " : "") + "Mesa " + mesa + (modo==="separado" ? " · Orden " + grupo[0].n : " · " + grupo.length + " órdenes") : ""),
+          pago: textoPagos(pagos, payMethod),
+          fecha: fh.fecha,
+          hora: fh.hora,
+          total: total,
+          sent: null,
+          factura: factura,
+          ordenes: ords
+        };
+        sale.ticket = buildTicket(sale);
+        sales.unshift(sale);
+        sendToSheet(sale).then(function(ok){ sale.sent = ok; renderSales(); });
+        return sale;
+      }
+      var ventas;
+      if (modo === "separado" && conProductos.length > 1){
+        ventas = conProductos.map(function(x){ return hacerVenta([x], "-" + x.n); });
+      } else {
+        ventas = [hacerVenta(conProductos, "")];
+      }
+      if (cobroPendiente && cobroPendiente.recibido != null && ventas.length){
+        ventas[0].recibido = cobroPendiente.recibido;
+        ventas[0].cambio = cobroPendiente.cambio;
+        ventas[0].ticket = buildTicket(ventas[0]);
+      }
+      cobroPendiente = null;
+      byId("cobroOverlay").classList.remove("open");
+      ordenes = [[]]; ordenActiva = 0; cart = ordenes[0];
+      byId("clientInput").value = "";
+      byId("notesInput").value = "";
+      byId("mesaInput").value = "";
+      limpiarFacturaPOS(); limpiarCobroV4(); guardarCuenta(); guardarSesionCaja();
+      renderCart(); renderMenu(); renderSales();
+      currentTicket = ventas.map(function(v){ return v.ticket; }).join("\n\n- - - - - - - - - - - - - - - - - - - - - - - - - -\n\n");
+      currentTicketName = "ticket-" + ventas[0].folio + ".txt";
+      byId("ticketPre").textContent = currentTicket;
+      byId("ticketSub").textContent = ventas.length>1
+        ? ventas.length + " tickets separados de la misma mesa, cada uno registrado en la base de datos."
+        : "Un solo ticket con todas las órdenes de la mesa, registrado en la base de datos.";
+      byId("copyOk").textContent = "";
+      byId("ticketOverlay").classList.add("open");
+      } catch (e) {
+        /* v3.1: cobrar nunca falla en silencio */
+        err.textContent = "No se pudo cobrar: " + (e && e.message ? e.message : e) + ". La cuenta sigue intacta, inténtalo otra vez.";
+        if (err.scrollIntoView) err.scrollIntoView({behavior:"smooth", block:"center"});
+      }
+    }
+    function pagosCobroModal(){
+      return {
+        efectivo: redondear(Math.max(0, Number(byId("cobroEfectivoInput").value || 0))),
+        tarjeta: redondear(Math.max(0, Number(byId("cobroTarjetaInput").value || 0))),
+        transferencia: redondear(Math.max(0, Number(byId("cobroTransferenciaInput").value || 0)))
+      };
+    }
+    function pintarCobro(){
+      if (!cobroPendiente) return;
+      var tipoBtns = byId("cobroTipoSeg").querySelectorAll("button");
+      for (var i=0;i<tipoBtns.length;i++){
+        tipoBtns[i].classList.toggle("active", tipoBtns[i].getAttribute("data-cobro-tipo") === cobroPendiente.tipo);
+        if (tipoBtns[i].getAttribute("data-cobro-tipo") === "dividido") tipoBtns[i].disabled = !!cobroPendiente.esSeparadoMultiple;
+      }
+      var metBtns = byId("cobroMetodoSeg").querySelectorAll("button");
+      for (var j=0;j<metBtns.length;j++) metBtns[j].classList.toggle("active", metBtns[j].getAttribute("data-cobro-metodo") === cobroPendiente.metodo);
+      var dividido = cobroPendiente.tipo === "dividido";
+      byId("cobroUnicoField").hidden = dividido;
+      byId("cobroDivididoField").hidden = !dividido;
+      var pagos = pagosCobroModal();
+      var suma = redondear(pagos.efectivo + pagos.tarjeta + pagos.transferencia);
+      var difSuma = redondear(cobroPendiente.total - suma);
+      if (dividido){
+        var so = byId("cobroSumaOut");
+        so.textContent = difSuma === 0
+          ? "✅ Cuadra: " + money(suma) + " de " + money(cobroPendiente.total)
+          : "Van " + money(suma) + " de " + money(cobroPendiente.total) + " · " + (difSuma > 0 ? "faltan " + money(difSuma) : "sobran " + money(-difSuma));
+        so.className = "cobro-suma" + (difSuma === 0 ? "" : " falta");
+        cobroPendiente.efectivoDebido = pagos.efectivo;
+        byId("cobroMetodoOut").textContent = "Pago dividido: " + textoPagos(pagos, cobroPendiente.metodo);
+      } else {
+        cobroPendiente.efectivoDebido = cobroPendiente.metodo === "Efectivo" ? cobroPendiente.total : 0;
+        byId("cobroMetodoOut").textContent = "Método único: " + cobroPendiente.metodo;
+      }
+      var tarjetaMonto = dividido ? pagos.tarjeta : (cobroPendiente.metodo === "Tarjeta" ? cobroPendiente.total : 0);
+      byId("cobroTerminalMsg").textContent = tarjetaMonto > 0
+        ? "💳 Cobra " + money(tarjetaMonto) + " en la terminal " + terminalSel().nombre : "";
+      byId("cobroTarjetaField").hidden = !(tarjetaMonto > 0);
+      var transfMonto = dividido ? pagos.transferencia : (cobroPendiente.metodo === "Transferencia" ? cobroPendiente.total : 0);
+      byId("cobroTransferenciaField").hidden = !(transfMonto > 0);
+      if (tarjetaMonto > 0){ var cc = comisionDe(tarjetaMonto);
+        byId("cobroComisionOut").textContent = "Comisión estimada " + money(cc.comision)
+          + " · Neto banco " + money(cc.neto)
+          + (byId("cobroTrasladarComision").checked ? " · se suma al cliente: cobra " + money(tarjetaMonto + cc.comision) + " en terminal"
+             : " · la absorbe el negocio"); }
+      var hayEfectivo = cobroPendiente.efectivoDebido > 0;
+      byId("cobroRecibesField").style.display = hayEfectivo ? "" : "none";
+      byId("cobroBilletes").style.display = hayEfectivo ? "" : "none";
+      byId("abrirCajonBtn").style.display = hayEfectivo ? "" : "none";
+      var out = byId("cobroCambioOut");
+      if (!hayEfectivo){ out.textContent = "Sin efectivo: no hay cambio ni se abre caja"; out.className="cobro-cambio"; return; }
+      var rec = redondear(Math.max(0, Number(byId("cobroRecibesInput").value || 0)));
+      var dif = redondear(rec - cobroPendiente.efectivoDebido);
+      if (!byId("cobroRecibesInput").value){ out.textContent = "Recibes en efectivo: escribe cuánto te dan"; out.className="cobro-cambio"; }
+      else if (dif < 0){ out.textContent = "Faltan " + money(-dif) + " en efectivo"; out.className="cobro-cambio falta"; }
+      else { out.textContent = "Cambio: " + money(dif); out.className="cobro-cambio"; }
+    }
+    function pintarCambio(){ pintarCobro(); }
+    byId("cobroRecibesInput").addEventListener("input", pintarCambio);
+    byId("cobroTipoSeg").addEventListener("click", function(e){
+      var b=e.target.closest("[data-cobro-tipo]"); if(!b||!cobroPendiente||b.disabled) return;
+      cobroPendiente.tipo = b.getAttribute("data-cobro-tipo"); byId("cobroErr").textContent=""; pintarCobro();
+    });
+    byId("cobroMetodoSeg").addEventListener("click", function(e){
+      var b=e.target.closest("[data-cobro-metodo]"); if(!b||!cobroPendiente) return;
+      cobroPendiente.metodo = b.getAttribute("data-cobro-metodo"); byId("cobroErr").textContent=""; pintarCobro();
+    });
+    ["cobroEfectivoInput","cobroTarjetaInput","cobroTransferenciaInput"].forEach(function(id){
+      byId(id).addEventListener("input", function(){ byId("cobroErr").textContent=""; pintarCobro(); });
+    });
+    byId("cobroBilletes").addEventListener("click", function(e){
+      var b=e.target.closest("[data-billete]"); if(!b||!cobroPendiente) return;
+      var v=b.getAttribute("data-billete");
+      byId("cobroRecibesInput").value = v==="exacto" ? cobroPendiente.efectivoDebido : v;
+      pintarCambio();
+    });
+    byId("abrirCajonBtn").addEventListener("click", function(){
+      var fh=fechaHoraMX();
+      if (!caja.aperturasCajon) caja.aperturasCajon=[];
+      caja.aperturasCajon.push({ hora:fh.hora.slice(0,5), empleado:empleadoNombre(), total:cobroPendiente?cobroPendiente.total:0 });
+      guardarSesionCaja();
+      byId("cajonMsg").textContent = "🗄️ Cajón abierto " + fh.hora.slice(0,5) + " (simulado sin hardware). Con cajón RJ11 conectado se abre al imprimir / por la app ESC/POS; la apertura quedó registrada en la sesión.";
+    });
+    byId("cancelarCobroBtn").addEventListener("click", function(){
+      cobroPendiente=null; byId("cobroOverlay").classList.remove("open");
+      byId("cartErr").textContent="Cobro cancelado. La cuenta sigue intacta.";
+    });
+    byId("confirmarCobroBtn").addEventListener("click", function(){
+      if (!cobroPendiente) return;
+      pintarCobro();
+      if (cobroPendiente.tipo === "dividido"){
+        var pagos = pagosCobroModal();
+        var suma = redondear(pagos.efectivo + pagos.tarjeta + pagos.transferencia);
+        var difSuma = redondear(cobroPendiente.total - suma);
+        if (difSuma !== 0){
+          byId("cobroErr").textContent = "El pago dividido no cuadra: van " + money(suma) + " de " + money(cobroPendiente.total)
+            + " (" + (difSuma > 0 ? "faltan " + money(difSuma) : "sobran " + money(-difSuma)) + "). Ajusta efectivo/tarjeta/transferencia.";
+          return;
+        }
+        byId("divididoCheck").checked = true; byId("divididoField").hidden = false;
+        byId("pagoEfectivoInput").value = pagos.efectivo || "";
+        byId("pagoTarjetaInput").value = pagos.tarjeta || "";
+        byId("pagoTransferenciaInput").value = pagos.transferencia || "";
+      } else {
+        byId("divididoCheck").checked = false; byId("divididoField").hidden = true;
+        payMethod = cobroPendiente.metodo;
+        var pb = byId("paySeg").querySelectorAll("button");
+        for (var pi=0;pi<pb.length;pi++) pb[pi].classList.toggle("active", pb[pi].getAttribute("data-pay") === payMethod);
+      }
+      var _pagosConf = cobroPendiente.tipo==="dividido" ? pagosCobroModal() : null;
+      var _tarjConf = _pagosConf ? _pagosConf.tarjeta : (cobroPendiente.metodo==="Tarjeta" ? cobroPendiente.total : 0);
+      var _transConf = _pagosConf ? _pagosConf.transferencia : (cobroPendiente.metodo==="Transferencia" ? cobroPendiente.total : 0);
+      if (_transConf>0 && !String(byId("cobroTransFolio").value||"").trim()){
+        byId("cobroErr").textContent="Transferencia: escribe el folio o clave de rastreo para cerrar."; return; }
+      if (_tarjConf>0 && byId("cobroTrasladarComision").checked && !esAdmin()){
+        byId("cobroErr").textContent="Trasladar la comisión al cliente solo lo autoriza encargado/dueño."; return; }
+      if (cobroPendiente.efectivoDebido>0){
+        var rec=redondear(Math.max(0, Number(byId("cobroRecibesInput").value || 0)));
+        if (rec < cobroPendiente.efectivoDebido){ byId("cobroErr").textContent="Faltan " + money(redondear(cobroPendiente.efectivoDebido-rec)) + " para completar el efectivo."; pintarCambio(); return; }
+        cobroPendiente.recibido=rec;
+        cobroPendiente.cambio=redondear(rec-cobroPendiente.efectivoDebido);
+      }
+      cobroPendiente.confirmado=true;
+      cobrar(cobroPendiente.modo);
+    });
+    byId("cobrarBtn").addEventListener("click", function(){ cobrar("junto"); });
+    byId("cobrarSepBtn").addEventListener("click", function(){ cobrar("separado"); });
+
+    /* ================= Corte de la sesión ================= */
+    function renderSales(){
+      var total = 0, ef = 0, tr = 0, tj = 0, prop = 0, n = 0;
+      sales.forEach(function(s){
+        if (s.cancelada) return;
+        n++; total += s.total; prop += (s.propina || 0);
+        var pg = pagosDeVenta(s);
+        ef += pg.efectivo; tr += pg.transferencia; tj += pg.tarjeta;
+      });
+      /* v4.4: totales de la sesion enmascarados hasta que un admin
+         desbloquee el acumulado; el cajero cobra sin ver el corte. */
+      var ver = acumuladoVisible;
+      byId("corteTotal").textContent = ver ? money(total) : "•••";
+      byId("corteCount").textContent = ver ? n : "•••";
+      byId("corteEfectivo").textContent = ver ? money(ef) : "•••";
+      byId("corteTransfer").textContent = ver ? money(tr) : "•••";
+      byId("corteExtra").textContent = ver
+        ? "Tarjeta bruto " + money(tj) + " · Comisión " + money(sales.reduce(function(a,s){return a+((s.pagoExtra||{}).comision_tarjeta||0);},0))
+          + " · Neto banco " + money(sales.reduce(function(a,s){var pg=pagosDeVenta(s);return a+((s.pagoExtra&&s.pagoExtra.neto_tarjeta!=null)?s.pagoExtra.neto_tarjeta:pg.tarjeta);},0))
+          + " · Transf. validada " + money(sales.reduce(function(a,s){var pg=pagosDeVenta(s);return a+((s.pagoExtra&&s.pagoExtra.transferencia&&s.pagoExtra.transferencia.validada)?pg.transferencia:0);},0))
+          + " · Transf. pendiente " + money(sales.reduce(function(a,s){var pg=pagosDeVenta(s);return a+((pg.transferencia>0&&!(s.pagoExtra&&s.pagoExtra.transferencia&&s.pagoExtra.transferencia.validada))?pg.transferencia:0);},0))
+          + " · Propinas " + money(prop)
+          + (sales.some(function(s){ return s.cancelada; }) ? " · canceladas no cuentan en el corte" : "")
+        : "🔐 Totales ocultos: un admin los ve con «Ver acumulado en vivo» en la caja de la sesión.";
+      pintarCaja();
+      if (!sales.length){
+        byId("salesList").innerHTML = '<p class="corte-note" style="padding-top:12px">Todavía no hay ventas cobradas en esta sesión.</p>';
+        return;
+      }
+      byId("salesList").innerHTML = sales.map(function(s, i){
+        var tag = s.sent === null ? '<span class="tag ok">Enviando…</span>'
+          : s.sent ? '<span class="tag ok">En la base de datos</span>'
+          : '<span class="tag bad">No enviada</span>';
+        return '<div class="sale-row"><span class="folio">' + s.folio + '</span>'
+          + '<span class="meta">' + s.hora.slice(0,5) + " · " + esc(branchInfo(s.branch).label) + " · " + esc(s.pago)
+          + (s.empleado ? " · " + esc(s.empleado) : "") + (s.cancelada ? " · ❌ CANCELADA" : "") + "</span>"
+          + tag
+          + '<span class="amt">' + money(s.total) + "</span>"
+          + '<button type="button" class="mini-btn" data-ticket="' + i + '">Ticket</button>'
+          + (s.cancelada ? "" : '<button type="button" class="mini-btn danger" data-cancelar="' + i + '">Cancelar venta</button>')
+          + "</div>";
+      }).join("");
+    }
+    byId("salesList").addEventListener("click", function(e){
+      var bc = e.target.closest("[data-cancelar]");
+      if (bc){
+        var sc = sales[Number(bc.getAttribute("data-cancelar"))]; if (!sc || sc.cancelada) return;
+        pedirPinAdmin("Cancelar la venta " + sc.folio + " de " + money(sc.total) + ".", function(adminNombre){
+          sc.cancelada = true;
+          sc.canceladaPor = adminNombre;
+          sc.ticket = buildTicket(sc);
+          guardarSesionCaja(); renderSales();
+          byId("cartErr").textContent = "Venta " + sc.folio + " cancelada por " + adminNombre
+            + ". Ojo: en la hoja de la base hay que marcar esa fila como Cancelado a mano (el POS no borra filas).";
+        });
+        return;
+      }
+      var b = e.target.closest("[data-ticket]"); if (!b) return;
+      var s = sales[Number(b.getAttribute("data-ticket"))]; if (!s) return;
+      currentTicket = s.ticket;
+      currentTicketName = "ticket-" + s.folio + ".txt";
+      byId("ticketPre").textContent = s.ticket;
+      byId("ticketSub").textContent = "Ticket de la venta " + s.folio + " · " + s.fecha + " " + s.hora.slice(0,5);
+      byId("copyOk").textContent = "";
+      byId("ticketOverlay").classList.add("open");
+    });
+
+    /* ================= Ticket: descargar / copiar ================= */
+    byId("dlTicketBtn").addEventListener("click", function(){
+      var blob = new Blob([currentTicket], { type: "text/plain;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = currentTicketName;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    });
+    byId("copyTicketBtn").addEventListener("click", function(){
+      function done(){ byId("copyOk").textContent = "✅ Ticket copiado. Pégalo en RawBT para imprimir."; }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(currentTicket).then(done).catch(function(){ fallback(); });
+      } else fallback();
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = currentTicket;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); }
+        catch (e) { byId("copyOk").textContent = "No se pudo copiar; usa Descargar ticket."; }
+        ta.remove();
+      }
+    });
+    /* v4.3/v4.4: Nueva venta robusta. Antes solo cerraba el ticket con un
+       listener tardio y sin respaldo: si ese registro no corria en el
+       embed, el clic quedaba muerto y sin error visible. Ahora limpia
+       cuenta/propina/pago/factura, cierra todas las ventanas, avisa en
+       pantalla y cualquier falla se ve. */
+    var nuevaVentaUltimoClic = 0;
+    function nuevaVentaPOS(e){
+      if (e && e.preventDefault) e.preventDefault();
+      var ahora = Date.now();
+      if (ahora - nuevaVentaUltimoClic < 400) return false; // anti doble registro
+      nuevaVentaUltimoClic = ahora;
+      try {
+        cobroPendiente = null;
+        ["ticketOverlay","cobroOverlay","empleadoOverlay","pinAdminOverlay","hwOverlay"].forEach(function(id){
+          var el = byId(id); if (el) el.classList.remove("open");
+        });
+        ordenes = [[]]; ordenActiva = 0; cart = ordenes[0];
+        ["clientInput","notesInput","mesaInput","searchInput"].forEach(function(id){
+          var el = byId(id); if (el) el.value = "";
+        });
+        limpiarFacturaPOS();
+        limpiarCobroV4();
+        payMethod = "Efectivo";
+        var pb = byId("paySeg").querySelectorAll("button");
+        for (var i=0;i<pb.length;i++) pb[i].classList.toggle("active", pb[i].getAttribute("data-pay") === "Efectivo");
+        byId("cartErr").textContent = "";
+        byId("copyOk").textContent = "";
+        guardarCuenta();
+        renderOrdenes(); renderCart(); renderMenu();
+        byId("scanMsg").textContent = "✅ Nueva venta lista: cuenta, propina, pago y factura limpios. Busca o escanea el primer producto.";
+        var si = byId("searchInput");
+        if (si.scrollIntoView) si.scrollIntoView({behavior:"smooth", block:"center"});
+        setTimeout(function(){ try { si.focus(); } catch(e2){} }, 60);
+      } catch (err) {
+        var msg = "No se pudo iniciar la nueva venta: " + (err && err.message ? err.message : err) + ". Recarga la pagina; la venta cobrada ya quedo registrada.";
+        var co = byId("copyOk"); if (co) co.textContent = "⚠️ " + msg;
+        var ce = byId("cartErr"); if (ce) ce.textContent = msg;
+        var to = byId("ticketOverlay"); if (to) to.classList.remove("open");
+      }
+      return false;
+    }
+    window.nuevaVentaPOS = nuevaVentaPOS;
+    byId("newSaleBtn").addEventListener("click", nuevaVentaPOS);
+    document.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("#newSaleBtn") : null;
+      if (b) nuevaVentaPOS(e);
+    }, true);
+    byId("ticketOverlay").addEventListener("click", function(e){
+      if (e.target === byId("ticketOverlay")) byId("ticketOverlay").classList.remove("open");
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape") byId("ticketOverlay").classList.remove("open");
+    });
+
+    /* ================= v4: arqueo de caja (local + ticket) =================
+       El script v11.1 no maneja tipo corte_caja (caería en registrarPedido
+       y crearía una fila falsa), así que el corte NO se manda a la hoja:
+       queda guardado en esta pantalla y en ticket 80 mm. */
+    var LS_CAJA = "pos-boneless-granja-caja-v4";
+    function guardarSesionCaja(){
+      try { localStorage.setItem(LS_CAJA, JSON.stringify({ caja: caja, sales: sales })); } catch(e){}
+    }
+    function restaurarSesionCaja(){
+      try {
+        var raw = localStorage.getItem(LS_CAJA); if (!raw) return;
+        var d = JSON.parse(raw);
+        if (d.caja) caja = d.caja;
+        if (d.sales && d.sales.length) sales = d.sales;
+      } catch(e){}
+    }
+    function efectivoVentas(){
+      var ef = 0;
+      sales.forEach(function(s){ if (!s.cancelada) ef += pagosDeVenta(s).efectivo; });
+      return redondear(ef);
+    }
+    function esperadoCaja(){
+      var mov = 0;
+      (caja.movimientos || []).forEach(function(m){ mov += (m.tipo === "entrada" ? m.monto : -m.monto); });
+      return redondear((caja.fondo || 0) + efectivoVentas() + mov);
+    }
+    function totalesSesion(){
+      var t = { total:0, efectivo:0, transferencia:0, tarjeta:0, comisionTarjeta:0, netoTarjeta:0, transferenciaValidada:0, transferenciaPendiente:0, propinas:0, n:0,
+                entradas:0, salidas:0 };
+      sales.forEach(function(s){
+        if (s.cancelada) return;
+        t.n++; t.total += s.total; t.propinas += (s.propina || 0);
+        var pg = pagosDeVenta(s);
+        t.efectivo += pg.efectivo; t.transferencia += pg.transferencia; t.tarjeta += pg.tarjeta;
+        var pe=s.pagoExtra||{}; t.comisionTarjeta += (pe.comision_tarjeta||0);
+        t.netoTarjeta += (pe.neto_tarjeta!=null?pe.neto_tarjeta:pg.tarjeta);
+        if (pg.transferencia>0){ if(pe.transferencia&&pe.transferencia.validada) t.transferenciaValidada+=pg.transferencia; else t.transferenciaPendiente+=pg.transferencia; }
+      });
+      (caja.movimientos || []).forEach(function(m){
+        if (m.tipo === "entrada") t.entradas += m.monto; else t.salidas += m.monto;
+      });
+      ["total","efectivo","transferencia","tarjeta","comisionTarjeta","netoTarjeta","transferenciaValidada","transferenciaPendiente","propinas","entradas","salidas"]
+        .forEach(function(k){ t[k] = redondear(t[k]); });
+      t.esperado = redondear((caja.fondo || 0) + t.efectivo + t.entradas - t.salidas);
+      return t;
+    }
+    /* ================= v4.6: pausa / relevo =================
+       Pausar NO cierra turno ni caja: bloquea al cajero original,
+       otro empleado vende a su nombre en la misma caja física y al
+       volver el original reanuda con su PIN. Todo queda con hora. */
+    function asegurarRelevos(){ if (!caja.relevos) caja.relevos=[]; if (!("pausado" in caja)) caja.pausado=null; }
+    function eventoRelevo(tipo, detalle){
+      asegurarRelevos();
+      var fh = fechaHoraMX();
+      caja.relevos.push({ tipo:tipo, empleado:empleadoNombre(), detalle:detalle||"", fecha:fh.fecha, hora:fh.hora });
+    }
+    function registrarEntradaRelevo(){
+      asegurarRelevos();
+      if (!caja.abierta || !caja.pausado || !empleadoActual) return;
+      if (empleadoActual.nombre === caja.pausado.empleado){
+        eventoRelevo("reanuda", "Reanuda su turno pausado desde las " + (caja.pausado.hora||"").slice(0,5));
+        caja.pausado = null;
+      } else {
+        eventoRelevo("relevo", "Entra de relevo cubriendo a " + caja.pausado.empleado);
+      }
+      guardarSesionCaja();
+    }
+    function totalesPorEmpleado(){
+      var map = {};
+      function fila(n){ if (!map[n]) map[n]={nombre:n,n:0,total:0,efectivo:0,transferencia:0,tarjeta:0,propinas:0,entradas:0,salidas:0}; return map[n]; }
+      sales.forEach(function(s){ if (s.cancelada) return; var f=fila(s.empleado||s.cajero||"—");
+        f.n++; f.total+=s.total; f.propinas+=(s.propina||0); var pg=pagosDeVenta(s);
+        f.efectivo+=pg.efectivo; f.transferencia+=pg.transferencia; f.tarjeta+=pg.tarjeta; });
+      (caja.movimientos||[]).forEach(function(m){ var f=fila(m.empleado||"—");
+        if (m.tipo==="entrada") f.entradas+=m.monto; else f.salidas+=m.monto; });
+      return Object.keys(map).sort().map(function(k){ var f=map[k];
+        ["total","efectivo","transferencia","tarjeta","comisionTarjeta","netoTarjeta","transferenciaValidada","transferenciaPendiente","propinas","entradas","salidas"].forEach(function(x){f[x]=redondear(f[x]);});
+        f.netoMovimientos=redondear(f.entradas-f.salidas); return f; });
+    }
+    function textoRelevos(){
+      asegurarRelevos();
+      if (!caja.relevos.length) return '<p class="hint">Sin pausas ni relevos en esta caja.</p>';
+      return caja.relevos.map(function(r){
+        var icono = r.tipo==="pausa" ? "⏸️ Pausa" : (r.tipo==="relevo" ? "🔁 Relevo" : "▶️ Reanuda");
+        return '<div class="sale-row" style="border-top:1px solid var(--line)"><span class="meta">'
+          + icono + " · <b>" + esc(r.empleado) + "</b>" + (r.detalle ? " · " + esc(r.detalle) : "")
+          + '</span><span class="amt">' + esc((r.hora||"").slice(0,5)) + "</span></div>";
+      }).join("");
+    }
+    function pintarPausa(){
+      asegurarRelevos();
+      var est=byId("pausaEstado"); if (!est) return;
+      var pausado=caja.pausado;
+      est.innerHTML = pausado
+        ? "⏸️ <b>" + esc(pausado.empleado) + "</b> está en pausa desde las " + esc((pausado.hora||"").slice(0,5))
+          + ". La caja sigue abierta en la misma caja física; quien entre con su PIN vende a su nombre. Al volver, " + esc(pausado.empleado) + " reanuda con su PIN."
+        : "Sin pausa activa. Si necesitas ir al baño o salir un momento, pausa tu turno: otro empleado entra con su PIN y vende a su nombre en la misma caja, sin cerrar el turno ni el arqueo.";
+      byId("pausarTurnoBtn").hidden = !!pausado;
+      byId("reanudarTurnoBtn").hidden = !pausado;
+      if (pausado) byId("reanudarTurnoBtn").textContent = "▶️ Reanudar turno de " + pausado.empleado;
+      byId("relevosList").innerHTML = textoRelevos();
+    }
+    function pintarAcumulado(){
+      var box = byId("acumuladoBox"); if (!box) return;
+      box.hidden = !acumuladoVisible;
+      byId("verAcumuladoBtn").hidden = acumuladoVisible;
+      if (!acumuladoVisible) return;
+      var t = totalesSesion();
+      byId("acumFondo").textContent = money(caja.fondo);
+      byId("acumEfVentas").textContent = money(t.efectivo);
+      byId("acumEntradas").textContent = money(t.entradas);
+      byId("acumSalidas").textContent = money(t.salidas);
+      byId("acumTarjeta").textContent = money(t.tarjeta);
+      byId("acumTransfer").textContent = money(t.transferencia);
+      byId("acumPropinas").textContent = money(t.propinas);
+      byId("acumTotal").textContent = money(t.total);
+      byId("acumCount").textContent = t.n + " / " + ((caja.aperturasCajon||[]).length);
+      byId("acumEsperado").textContent = money(t.esperado);
+      var porEmp = totalesPorEmpleado();
+      byId("acumPorEmpleado").innerHTML = porEmp.length ? porEmp.map(function(f){
+        return '<div class="sale-row" style="border-top:1px solid var(--line)"><span class="meta"><b>' + esc(f.nombre) + '</b> · '
+          + f.n + ' venta(s) · efectivo ' + money(f.efectivo) + ' · tarjeta ' + money(f.tarjeta)
+          + ' · transferencia ' + money(f.transferencia) + ' · propinas ' + money(f.propinas)
+          + ' · movimientos neto ' + money(f.netoMovimientos) + '</span><span class="amt">' + money(f.total) + '</span></div>';
+      }).join("") : '<p class="hint">Todavía sin ventas ni movimientos por empleado.</p>';
+      byId("acumRelevos").innerHTML = textoRelevos();
+      byId("acumFormula").textContent = "En vivo: fondo " + money(caja.fondo)
+        + " + efectivo de ventas " + money(t.efectivo)
+        + " + entradas " + money(t.entradas) + " − salidas " + money(t.salidas)
+        + " = " + money(t.esperado) + " en cajón. Tarjeta y transferencia no van en el cajón. Se oculta solo en 60 segundos.";
+    }
+    function ocultarAcumulado(){
+      acumuladoVisible = false;
+      if (acumuladoTimer){ clearTimeout(acumuladoTimer); acumuladoTimer = null; }
+      pintarAcumulado();
+      if (typeof renderSales === "function" && byId("corteTotal")) renderSalesSinRecursion();
+    }
+    /* renderSales llama pintarCaja; para re-enmascarar sin ciclo se
+       repinta solo el corte con los totales ya calculados. */
+    function renderSalesSinRecursion(){
+      var t = totalesSesion();
+      byId("corteTotal").textContent = acumuladoVisible ? money(t.total) : "•••";
+      byId("corteCount").textContent = acumuladoVisible ? t.n : "•••";
+      byId("corteEfectivo").textContent = acumuladoVisible ? money(t.efectivo) : "•••";
+      byId("corteTransfer").textContent = acumuladoVisible ? money(t.transferencia) : "•••";
+      byId("corteExtra").textContent = acumuladoVisible
+        ? "Tarjeta " + money(t.tarjeta) + " · Propinas " + money(t.propinas)
+        : "🔐 Totales ocultos: un admin los ve con «Ver acumulado en vivo» en la caja de la sesión.";
+    }
+    function mostrarAcumulado(){
+      acumuladoVisible = true;
+      pintarAcumulado(); renderSalesSinRecursion();
+      if (acumuladoTimer) clearTimeout(acumuladoTimer);
+      acumuladoTimer = setTimeout(ocultarAcumulado, 60000); // auto-ocultar 60 s
+    }
+    function pintarCaja(){
+      var abierta = !!caja.abierta;
+      byId("cajaEstado").textContent = abierta
+        ? "Caja abierta" + (caja.apertura ? " · " + caja.apertura : "")
+        : "Caja cerrada" + (caja.ultimoCorte ? " · último corte " + caja.ultimoCorte : "");
+      byId("cajaAbrirBox").hidden = abierta;
+      byId("cajaAbiertaBox").hidden = !abierta;
+      if (!abierta){ pintarAcumulado(); return; }
+      /* Sin montos a la vista del cajero: solo conteos operativos. */
+      byId("cajaResumen").textContent = "Movimientos registrados: " + ((caja.movimientos||[]).length)
+        + " · aperturas de cajón: " + ((caja.aperturasCajon||[]).length)
+        + " · el acumulado y el efectivo esperado los ve solo un admin.";
+      pintarAcumulado(); pintarPausa();
+      byId("movList").innerHTML = (caja.movimientos || []).map(function(m){
+        return '<div class="sale-row" style="border-top:1px solid var(--line)">'
+          + '<span class="meta">' + (m.tipo === "entrada" ? "➕ Entrada" : "➖ Salida") + " · " + esc(m.motivo)
+          + (m.empleado ? " · " + esc(m.empleado) : "") + " · " + esc(m.hora || "") + "</span>"
+          + '<span class="amt">' + (m.tipo === "entrada" ? "+" : "−") + money(m.monto) + "</span></div>";
+      }).join("");
+    }
+    byId("abrirCajaBtn").addEventListener("click", function(){
+      var fondo = redondear(Math.max(0, Number(byId("fondoInput").value || 0)));
+      var fh = fechaHoraMX();
+      caja = { abierta:true, fondo:fondo, apertura:fh.fecha + " " + fh.hora.slice(0,5),
+               movimientos:[], aperturasCajon:[], relevos:[], pausado:null, ultimoCorte:caja.ultimoCorte || null };
+      sales = []; // sesión nueva: el corte arranca en cero
+      acumuladoVisible = false; ocultarCierres();
+      byId("cajaErr").textContent = "";
+      var aplicados = aplicarPagosFaltantePendientes(); // v4.7
+      byId("cajaOk").textContent = aplicados.length
+        ? "✅ Se aplicó a esta caja el pago de faltante pendiente: " + aplicados.join(" · ")
+          + ". Es recuperación, no venta: no suma al total vendido."
+        : "";
+      guardarSesionCaja(); renderSales();
+    });
+    function agregarMovimiento(tipo){
+      var monto = redondear(Math.max(0, Number(byId("movMontoInput").value || 0)));
+      var motivo = byId("movMotivoInput").value.trim();
+      if (!monto){ byId("cajaErr").textContent = "Escribe el monto del movimiento."; return; }
+      if (!motivo){ byId("cajaErr").textContent = "Escribe el motivo del movimiento (queda en el arqueo)."; return; }
+      var fh = fechaHoraMX();
+      caja.movimientos.push({ tipo:tipo, monto:monto, motivo:motivo,
+        empleado:empleadoNombre(), hora:fh.hora.slice(0,5) });
+      byId("movMontoInput").value = ""; byId("movMotivoInput").value = "";
+      byId("cajaErr").textContent = "";
+      guardarSesionCaja(); pintarCaja();
+    }
+    byId("movEntradaBtn").addEventListener("click", function(){ agregarMovimiento("entrada"); });
+    byId("movSalidaBtn").addEventListener("click", function(){ agregarMovimiento("salida"); });
+    byId("movMotivoSel").addEventListener("change", function(){
+      if (byId("movMotivoSel").value) byId("movMotivoInput").value = byId("movMotivoSel").value;
+    });
+    byId("movCambioBilleteBtn").addEventListener("click", function(){
+      var monto = redondear(Math.max(0, Number(byId("movMontoInput").value || 0)));
+      if (!monto){ byId("cajaErr").textContent = "Escribe el monto del billete a cambiar, ej. 200."; return; }
+      var fh = fechaHoraMX();
+      var base = { monto:monto, motivo:"Cambio de billete", empleado:empleadoNombre(), hora:fh.hora.slice(0,5) };
+      caja.movimientos.push({ tipo:"entrada", monto:base.monto, motivo:base.motivo, empleado:base.empleado, hora:base.hora });
+      caja.movimientos.push({ tipo:"salida", monto:base.monto, motivo:base.motivo, empleado:base.empleado, hora:base.hora });
+      byId("movMontoInput").value = ""; byId("movMotivoInput").value = ""; byId("movMotivoSel").value = "";
+      byId("cajaErr").textContent = "";
+      guardarSesionCaja(); pintarCaja();
+    });
+    byId("pausarTurnoBtn").addEventListener("click", function(){
+      asegurarRelevos();
+      if (!caja.abierta){ byId("cajaErr").textContent = "Abre la caja antes de pausar tu turno."; return; }
+      if (!empleadoActual){ byId("cajaErr").textContent = "Primero elige quién pausa con su PIN (botón 👤 Empleado)."; pedirEmpleado(); return; }
+      if (caja.pausado){ byId("cajaErr").textContent = "Ya hay una pausa activa de " + caja.pausado.empleado + "."; return; }
+      var fh = fechaHoraMX();
+      caja.pausado = { empleado:empleadoActual.nombre, rol:empleadoActual.rol, fecha:fh.fecha, hora:fh.hora };
+      eventoRelevo("pausa", "Pausa su turno (baño/relevo), caja sigue abierta");
+      empleadoActual = null; pintarEmpleado();
+      ocultarAcumulado(); ocultarCierres();
+      byId("cajaErr").textContent = "";
+      byId("cartErr").textContent = "Turno en pausa. Otro empleado puede entrar con su PIN y vender a su nombre en la misma caja.";
+      guardarSesionCaja(); pintarCaja();
+      pedirEmpleado();
+    });
+    byId("reanudarTurnoBtn").addEventListener("click", function(){
+      asegurarRelevos();
+      if (!caja.pausado) return;
+      pedirEmpleado();
+      byId("empleadoErr").textContent = caja.pausado.empleado + ": escribe tu PIN personal para reanudar tu turno.";
+      byId("empleadoPinInput").focus();
+    });
+    byId("verAcumuladoBtn").addEventListener("click", function(){
+      if (!caja.abierta){ byId("cajaErr").textContent = "Abre la caja con el fondo inicial para ver el acumulado."; return; }
+      pedirPinAdmin("Ver el acumulado en vivo y el efectivo esperado en cajón.", function(){ mostrarAcumulado(); });
+    });
+    byId("ocultarAcumuladoBtn").addEventListener("click", ocultarAcumulado);
+
+    /* v4.8: cortes a hoja (script v11.2) + respaldo local */
+    function enviarCorteHoja(registro){
+      try{
+        return fetch(CONFIG.GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",
+          headers:{"Content-Type":"text/plain;charset=utf-8"},
+          body:JSON.stringify({tipo:"corte_caja",corte:registro,token:sesionToken})})
+          .then(function(){ registro.enviadoHoja=true; guardarCierres(); return true; })
+          .catch(function(){ registro.enviadoHoja=false; guardarCierres(); return false; });
+      }catch(e){ registro.enviadoHoja=false; guardarCierres(); return Promise.resolve(false); }
+    }
+    function actualizarCorteHoja(r){
+      try{ fetch(CONFIG.GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({tipo:"actualizar_corte",folio:r.id,aclaracion:r.aclaracion||"",pagosFaltante:r.pagosFaltante||[],token:sesionToken})}).catch(function(){}); }catch(e){}
+    }
+    function leerCortesHoja(){
+      return fetch(CONFIG.GOOGLE_SCRIPT_URL+"?action=cortes&limite=10&token="+encodeURIComponent(sesionToken))
+        .then(function(x){return x.json();})
+        .then(function(d){
+          if(d&&d.ok&&d.cortes&&d.cortes.length){
+            var ids={}; d.cortes.forEach(function(c){ids[c.id]=1;});
+            cierresTurno=d.cortes.concat(cierresTurno.filter(function(c){return !ids[c.id];})).slice(0,30);
+            guardarCierres();
+          }
+          /* reintentar respaldos locales no enviados */
+          cierresTurno.forEach(function(c){ if(c.origen!=="hoja"&&!c.enviadoHoja) enviarCorteHoja(c); });
+          return true;
+        }).catch(function(){ return false; });
+    }
+    /* ================= v4.5: cierre de turno =================
+       Cajero cuenta a ciegas: su ticket solo trae lo que declaró.
+       El registro local guarda esperado/diferencia para que un admin
+       compare ticket del cajero vs sistema y anote aclaraciones.
+       La hoja solo recibe ventas; el corte sigue local hasta script futuro. */
+    var LS_CIERRES = "pos-boneless-granja-cierres-v45";
+    function guardarCierres(){
+      try { localStorage.setItem(LS_CIERRES, JSON.stringify(cierresTurno.slice(0,30))); } catch(e){}
+    }
+    function restaurarCierres(){
+      try {
+        var raw = localStorage.getItem(LS_CIERRES); if (!raw) return;
+        var d = JSON.parse(raw);
+        if (d && d.length) cierresTurno = d;
+      } catch(e){}
+    }
+    function etiquetaDiferencia(d){
+      return d === 0 ? "cuadra" : (d > 0 ? "sobra" : "falta");
+    }
+    function ticketCierreCajero(r){
+      var L = [];
+      L.push(center48("LOS BONELESS DE LA GRANJA"));
+      L.push(center48("CIERRE DE TURNO - CAJERO"));
+      L.push(center48(r.sucursal));
+      L.push("------------------------------------------------");
+      L.push("Folio cierre: " + r.id);
+      L.push("Cierre: " + r.fecha + "  " + r.hora);
+      L.push("Empleado: " + plain(r.empleado));
+      if (r.apertura) L.push("Apertura: " + r.apertura);
+      L.push("------------------------------------------------");
+      L.push(row48("EFECTIVO CONTADO", money(r.contado)));
+      L.push("------------------------------------------------");
+      wrap48("Conteo a ciegas: este ticket solo trae el efectivo que declaraste. Entregalo con el efectivo; un admin lo compara contra el sistema.").forEach(function(wl){ L.push(wl); });
+      L.push("");
+      L.push("Firma cajero: ______________________");
+      L.push("Firma admin:  ______________________");
+      return L.join("\n");
+    }
+    function ticketComparativoAdmin(r){
+      var L = [];
+      L.push(center48("LOS BONELESS DE LA GRANJA"));
+      L.push(center48("COMPARATIVO CIERRE - ADMIN"));
+      L.push(center48(r.sucursal));
+      L.push("------------------------------------------------");
+      L.push("Folio cierre: " + r.id);
+      L.push("Cierre: " + r.fecha + "  " + r.hora);
+      L.push("Empleado: " + plain(r.empleado));
+      if (r.apertura) L.push("Apertura: " + r.apertura);
+      L.push("------------------------------------------------");
+      L.push(row48("Ventas cobradas", String(r.n)));
+      if (r.canceladas) L.push(row48("Ventas canceladas", String(r.canceladas)));
+      L.push(row48("Total vendido", money(r.total)));
+      L.push(row48("  Efectivo", money(r.efectivo)));
+      L.push(row48("  Transferencia", money(r.transferencia)));
+      L.push(row48("  Tarjeta", money(r.tarjeta)));
+      L.push(row48("  Propinas incluidas", money(r.propinas)));
+      L.push("------------------------------------------------");
+      L.push(row48("Fondo inicial", money(r.fondo)));
+      (r.movimientos || []).forEach(function(m){
+        wrap48((m.tipo === "entrada" ? "+ Entrada: " : "- Salida: ") + m.motivo).forEach(function(wl){ L.push(wl); });
+        L.push(row48("  " + (m.hora || ""), (m.tipo === "entrada" ? "+" : "-") + money(m.monto)));
+      });
+      L.push(row48("Efectivo esperado (sistema)", money(r.esperado)));
+      L.push(row48("Efectivo contado (cajero)", money(r.contado)));
+      L.push(row48("DIFERENCIA (" + etiquetaDiferencia(r.diferencia) + ")",
+                     (r.diferencia > 0 ? "+" : "") + money(r.diferencia)));
+      if (r.porEmpleado && r.porEmpleado.length){
+        L.push("------------------------------------------------");
+        L.push("ARQUEO POR EMPLEADO");
+        r.porEmpleado.forEach(function(f){
+          wrap48(f.nombre + ": " + f.n + " venta(s), total " + money(f.total) + ", efectivo " + money(f.efectivo) + ", tarjeta " + money(f.tarjeta) + ", transferencia " + money(f.transferencia) + ", propinas " + money(f.propinas)).forEach(function(wl){ L.push(wl); });
+        });
+      }
+      if (r.relevos && r.relevos.length){
+        L.push("------------------------------------------------");
+        L.push("PAUSAS Y RELEVOS");
+        r.relevos.forEach(function(x){
+          wrap48((x.hora||"").slice(0,5) + " " + x.tipo + " - " + x.empleado + (x.detalle ? ": " + x.detalle : "")).forEach(function(wl){ L.push(wl); });
+        });
+      }
+      if (r.aclaracion){
+        L.push("------------------------------------------------");
+        wrap48("Aclaracion admin: " + r.aclaracion).forEach(function(wl){ L.push(wl); });
+      }
+      var pf = resumenFaltante(r);
+      if (pf.faltante > 0){
+        L.push("------------------------------------------------");
+        L.push("PAGO DE FALTANTE (recuperacion, no venta)");
+        L.push(row48("Faltante", money(pf.faltante)));
+        L.push(row48("Pagado", money(pf.pagado)));
+        L.push(row48("Pendiente", money(pf.pendiente)));
+        (r.pagosFaltante || []).forEach(function(pg){
+          wrap48("- " + fechaBonita(pg.fecha) + " " + pg.empleado + ": " + money(pg.monto)
+            + (pg.aplicado ? " (aplicado a caja)" : " (pendiente de aplicar a caja)")).forEach(function(wl){ L.push(wl); });
+        });
+      }
+      L.push("------------------------------------------------");
+      wrap48("Corte local del POS: la hoja registra ventas; el cierre queda en esta pantalla hasta script futuro.").forEach(function(wl){ L.push(wl); });
+      return L.join("\n");
+    }
+    /* ================= v4.7: pago de faltante =================
+       Recuperación, NO venta: entra como movimiento (entrada) de la
+       caja actual o de la siguiente al abrirla. No suma a total
+       vendido del día/mes ni crea fila en la hoja. */
+    function resumenFaltante(r){
+      var faltante = redondear(Math.max(0, -(r.diferencia || 0)));
+      var pagado = 0, porAplicar = 0;
+      (r.pagosFaltante || []).forEach(function(pg){
+        pagado += pg.monto || 0;
+        if (!pg.aplicado) porAplicar += pg.monto || 0;
+      });
+      pagado = redondear(pagado); porAplicar = redondear(porAplicar);
+      return { faltante:faltante, pagado:pagado, porAplicar:porAplicar,
+               pendiente:redondear(Math.max(0, faltante - pagado)) };
+    }
+    function estadoFaltante(r){
+      var pf = resumenFaltante(r);
+      if (pf.faltante <= 0) return "";
+      if (pf.pendiente > 0 && pf.pagado > 0) return "🟡 Faltante pagado en parte · pendiente " + money(pf.pendiente);
+      if (pf.pendiente > 0) return "🔴 Faltante pendiente de pago: " + money(pf.pendiente);
+      if (pf.porAplicar > 0) return "🟡 Faltante pagado · pendiente de aplicar a caja al abrirla";
+      return "✅ Faltante pagado y aplicado a caja";
+    }
+    function fechaBonita(iso){
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+      return m ? m[3] + "/" + m[2] + "/" + m[1] : (iso || "");
+    }
+    function hoyISO(){
+      return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    }
+    function aplicarPagosFaltantePendientes(){
+      var aplicados = [];
+      if (!caja.abierta) return aplicados;
+      var fh = fechaHoraMX();
+      cierresTurno.forEach(function(r){
+        (r.pagosFaltante || []).forEach(function(pg){
+          if (pg.aplicado) return;
+          caja.movimientos.push({ tipo:"entrada", monto:pg.monto,
+            motivo:"Pago de faltante " + r.id + " · " + pg.empleado + " · recuperación, no venta",
+            empleado:pg.empleado, hora:fh.hora.slice(0,5) });
+          pg.aplicado = true;
+          pg.aplicadoEn = fh.fecha + " " + fh.hora.slice(0,5);
+          aplicados.push(money(pg.monto) + " de " + pg.empleado + " (" + r.id + ")");
+        });
+      });
+      if (aplicados.length) guardarCierres();
+      return aplicados;
+    }
+    function pintarCierres(){
+      var box = byId("cierresBox"); if (!box) return;
+      box.hidden = !cierresVisible;
+      byId("verCierresBtn").hidden = cierresVisible;
+      if (!cierresVisible){ byId("cierresList").innerHTML = ""; return; }
+      if (!cierresTurno.length){
+        byId("cierresList").innerHTML = '<p class="hint">Todavía no hay cierres de turno en esta pantalla.</p>';
+        return;
+      }
+      byId("cierresList").innerHTML = cierresTurno.slice(0,10).map(function(r){
+        var pf = resumenFaltante(r);
+        var faltanteHtml = "";
+        if (pf.faltante > 0){
+          faltanteHtml = '<br><b>' + estadoFaltante(r) + '</b>'
+            + '<br>Faltante: ' + money(pf.faltante) + ' · Pagado: ' + money(pf.pagado)
+            + ' · Pendiente: ' + money(pf.pendiente)
+            + (r.pagosFaltante || []).map(function(pg){
+                return '<br>· ' + esc(fechaBonita(pg.fecha)) + ' · ' + esc(pg.empleado) + ' pagó <b>' + money(pg.monto) + '</b>'
+                  + (pg.aplicado ? ' · aplicado a caja' + (pg.aplicadoEn ? ' (' + esc(pg.aplicadoEn) + ')' : '')
+                                 : ' · pendiente de aplicar a caja al abrirla');
+              }).join("")
+            + (pf.pendiente > 0
+              ? '<label class="hint" for="pago-monto-' + esc(r.id) + '">Registrar pago de faltante $ (recuperación, no venta)</label>'
+                + '<input id="pago-monto-' + esc(r.id) + '" type="number" min="0" step="0.01" inputmode="decimal" value="' + pf.pendiente.toFixed(2) + '" />'
+                + '<label class="hint" for="pago-empleado-' + esc(r.id) + '">Empleado que paga</label>'
+                + '<input id="pago-empleado-' + esc(r.id) + '" type="text" value="' + esc(r.empleado) + '" />'
+                + '<label class="hint" for="pago-fecha-' + esc(r.id) + '">Fecha del pago</label>'
+                + '<input id="pago-fecha-' + esc(r.id) + '" type="date" value="' + hoyISO() + '" />'
+                + '<button class="btn btn-green btn-block" type="button" data-cierre-accion="pago" data-cierre-id="' + esc(r.id) + '">💵 Registrar pago de faltante</button>'
+                + '<p class="hint" style="margin:6px 0 0">' + (caja.abierta
+                    ? 'La caja está abierta: el pago entra de inmediato como entrada de esta caja.'
+                    : 'La caja está cerrada: el pago queda registrado y se aplica como entrada al abrir la siguiente caja.')
+                + ' No suma al total vendido del día ni del mes.</p>'
+              : '');
+        }
+        return '<div class="cierre-row">'
+          + '<b>' + esc(r.id) + '</b> · ' + esc(r.fecha) + ' ' + esc(r.hora.slice(0,5))
+          + '<br>Empleado: <b>' + esc(r.empleado) + '</b>'
+          + '<br>Ticket cajero (contado): <b>' + money(r.contado) + '</b>'
+          + '<br>Sistema (esperado): <b>' + money(r.esperado) + '</b>'
+          + '<br>Diferencia: <b>' + (r.diferencia > 0 ? "+" : "") + money(r.diferencia)
+          + ' (' + etiquetaDiferencia(r.diferencia) + ')</b>'
+          + '<div class="cierre-acciones">'
+          + '<button class="btn btn-ghost" type="button" data-cierre-accion="ticket" data-cierre-id="' + esc(r.id) + '">Ver ticket cajero</button>'
+          + '<button class="btn btn-ghost" type="button" data-cierre-accion="comparativo" data-cierre-id="' + esc(r.id) + '">Ver comparativo sistema</button>'
+          + '</div>'
+          + '<label class="hint" for="aclaracion-' + esc(r.id) + '">Aclaración admin (queda en pestaña Cortes)</label>'
+          + '<textarea id="aclaracion-' + esc(r.id) + '" placeholder="Ej. faltaron $10, se revisó con el cajero…">' + esc(r.aclaracion || "") + '</textarea>'
+          + '<button class="btn btn-blue btn-block" type="button" data-cierre-accion="guardar" data-cierre-id="' + esc(r.id) + '">Guardar aclaración</button>'
+          + faltanteHtml
+          + '<p class="cierre-ok" id="cierre-ok-' + esc(r.id) + '"></p>'
+          + '</div>';
+      }).join("");
+    }
+    function ocultarCierres(){
+      cierresVisible = false;
+      if (cierresTimer){ clearTimeout(cierresTimer); cierresTimer = null; }
+      pintarCierres();
+    }
+    function mostrarCierres(){
+      cierresVisible = true;
+      pintarCierres();
+      if (cierresTimer) clearTimeout(cierresTimer);
+      cierresTimer = setTimeout(ocultarCierres, 60000);
+    }
+    byId("verCierresBtn").addEventListener("click", function(){
+      pedirPinAdmin("Ver los últimos cierres de turno y comparar ticket del cajero contra el sistema.", function(){ leerCortesHoja().then(function(){ mostrarCierres(); }); });
+    });
+    byId("ocultarCierresBtn").addEventListener("click", ocultarCierres);
+    byId("cierresList").addEventListener("click", function(e){
+      var b = e.target.closest("[data-cierre-accion]"); if (!b) return;
+      var id = b.getAttribute("data-cierre-id");
+      var r = cierresTurno.filter(function(x){ return x.id === id; })[0]; if (!r) return;
+      var accion = b.getAttribute("data-cierre-accion");
+      if (accion === "guardar"){
+        r.aclaracion = byId("aclaracion-" + id).value.trim(); actualizarCorteHoja(r);
+        guardarCierres(); mostrarCierres();
+        byId("cajaErr").textContent = "";
+        var okG = byId("cierre-ok-" + id);
+        if (okG){ okG.textContent = "✅ Aclaración guardada en el cierre " + r.id + " (pestaña Cortes)."; okG.scrollIntoView({block:"nearest"}); }
+        byId("cajaOk").textContent = "✅ Aclaración guardada en el cierre " + r.id + ".";
+        return;
+      }
+      if (accion === "pago"){
+        var pf2 = resumenFaltante(r);
+        var monto = redondear(Math.max(0, Number(byId("pago-monto-" + id).value || 0)));
+        var empleadoPago = byId("pago-empleado-" + id).value.trim();
+        var fechaPago = byId("pago-fecha-" + id).value;
+        function errPago(msg){ var o = byId("cierre-ok-" + id); if (o) o.textContent = "⚠️ " + msg; byId("cajaErr").textContent = msg; }
+        if (!monto){ errPago("Escribe el monto del pago de faltante."); return; }
+        if (monto > pf2.pendiente){ errPago("El pago " + money(monto) + " pasa el faltante pendiente " + money(pf2.pendiente) + "."); return; }
+        if (!empleadoPago){ errPago("Escribe el empleado que paga el faltante."); return; }
+        if (!fechaPago){ errPago("Elige la fecha del pago de faltante."); return; }
+        var fh2 = fechaHoraMX();
+        var pago = { monto:monto, empleado:empleadoPago, fecha:fechaPago,
+                     registradoEn:fh2.fecha + " " + fh2.hora.slice(0,5), aplicado:false, aplicadoEn:"" };
+        if (caja.abierta){
+          caja.movimientos.push({ tipo:"entrada", monto:monto,
+            motivo:"Pago de faltante " + r.id + " · " + empleadoPago + " · recuperación, no venta",
+            empleado:empleadoPago, hora:fh2.hora.slice(0,5) });
+          pago.aplicado = true;
+          pago.aplicadoEn = fh2.fecha + " " + fh2.hora.slice(0,5);
+          guardarSesionCaja(); pintarCaja();
+        }
+        if (!r.pagosFaltante) r.pagosFaltante = [];
+        r.pagosFaltante.push(pago);
+        guardarCierres(); actualizarCorteHoja(r); mostrarCierres();
+        byId("cajaErr").textContent = "";
+        var pf3 = resumenFaltante(r);
+        var msgPago = "✅ Pago de faltante registrado: " + money(monto) + " de " + empleadoPago
+          + " (" + fechaBonita(fechaPago) + ") para " + r.id + ". "
+          + (pago.aplicado ? "Entró como entrada de la caja abierta." : "Queda pendiente y se aplicará como entrada al abrir la siguiente caja.")
+          + " Es recuperación, no venta: no altera el total vendido."
+          + (pf3.pendiente > 0 ? " Aún pendiente: " + money(pf3.pendiente) + "." : " Faltante cubierto por completo.");
+        var okP = byId("cierre-ok-" + id);
+        if (okP){ okP.textContent = msgPago; okP.scrollIntoView({block:"nearest"}); }
+        byId("cajaOk").textContent = msgPago;
+        return;
+      }
+      currentTicket = accion === "ticket" ? ticketCierreCajero(r) : ticketComparativoAdmin(r);
+      currentTicketName = (accion === "ticket" ? "cierre-turno-" : "comparativo-cierre-") + r.id + ".txt";
+      byId("ticketPre").textContent = currentTicket;
+      byId("ticketSub").textContent = accion === "ticket"
+        ? "Ticket del cajero (conteo a ciegas) · " + r.id
+        : "Comparativo admin: sistema vs ticket del cajero · " + r.id;
+      byId("copyOk").textContent = "";
+      byId("ticketOverlay").classList.add("open");
+    });
+    byId("cerrarCajaBtn").addEventListener("click", function(){
+      var btn = byId("cerrarCajaBtn");
+      if (!caja.abierta){ byId("cajaErr").textContent = "La caja no está abierta."; return; }
+      if (!empleadoActual){ byId("cajaErr").textContent = "Primero elige quién cierra el turno con su PIN (botón 👤 Empleado)."; pedirEmpleado(); return; }
+      var contadoRaw = byId("contadoInput").value.trim();
+      if (contadoRaw === ""){ byId("cajaErr").textContent = "Cuenta todo el efectivo del cajón y escribe el total contado para terminar tu turno."; return; }
+      var contado = redondear(Math.max(0, Number(contadoRaw)));
+      /* Doble toque: el cierre no se deshace desde esta pantalla. */
+      if (cierreArmadoContado !== contado || Date.now() > cierreArmadoHasta){
+        cierreArmadoContado = contado;
+        cierreArmadoHasta = Date.now() + 6000;
+        btn.textContent = "Toca otra vez para cerrar tu turno con " + money(contado) + " contados";
+        byId("cajaErr").textContent = "";
+        return;
+      }
+      cierreArmadoContado = null; cierreArmadoHasta = 0;
+      btn.textContent = "🏁 Terminar turno / Cerrar mi caja";
+      var t = totalesSesion();
+      var canceladas = sales.filter(function(s){ return s.cancelada; }).length;
+      var fh = fechaHoraMX();
+      var registro = {
+        id: "TURNO-" + fh.fecha.replace(/\//g,"") + "-" + fh.hora.replace(/:/g,""),
+        fecha: fh.fecha, hora: fh.hora,
+        empleado: empleadoNombre(),
+        sucursal: branchInfo(branch).label,
+        apertura: caja.apertura || "",
+        fondo: redondear(caja.fondo || 0),
+        n: t.n, canceladas: canceladas, total: t.total,
+        efectivo: t.efectivo, transferencia: t.transferencia,
+        tarjeta: t.tarjeta, comisionTarjeta: t.comisionTarjeta, netoTarjeta: t.netoTarjeta, transferenciaValidada: t.transferenciaValidada, transferenciaPendiente: t.transferenciaPendiente, propinas: t.propinas,
+        movimientos: (caja.movimientos || []).slice(),
+        aperturasCajon: (caja.aperturasCajon || []).length,
+        esperado: t.esperado, contado: contado,
+        diferencia: redondear(contado - t.esperado),
+        relevos: (caja.relevos || []).slice(), porEmpleado: totalesPorEmpleado(), aclaracion: "", pagosFaltante: []
+      };
+      cierresTurno.unshift(registro);
+      cierresTurno = cierresTurno.slice(0,30);
+      guardarCierres(); enviarCorteHoja(registro);
+      currentTicket = ticketCierreCajero(registro);
+      currentTicketName = "cierre-turno-" + registro.id + ".txt";
+      caja.abierta = false; caja.pausado = null;
+      acumuladoVisible = false; ocultarCierres();
+      caja.ultimoCorte = fh.fecha + " " + fh.hora.slice(0,5);
+      byId("contadoInput").value = "";
+      byId("cajaErr").textContent = "";
+      guardarSesionCaja(); pintarCaja(); renderSalesSinRecursion();
+      byId("ticketPre").textContent = currentTicket;
+      byId("ticketSub").textContent = "Cierre de turno " + registro.id + " · imprímelo o descárgalo y entrégalo con el efectivo. Un admin lo compara contra el sistema.";
+      byId("copyOk").textContent = "";
+      byId("ticketOverlay").classList.add("open");
+    });
+
+    /* ================= Arranque ================= */
+    window.POS_REGISTRAR_COBRO_MESA=function(r,mesa){
+      try{
+        var fh=fechaHoraMX();
+        sales.unshift({folio:"MESA-"+mesa+"-"+(r.folios||[]).join("-"),
+          branch:branchSegura(branch),cajero:empleadoNombre(),empleado:empleadoNombre(),
+          empleadoRol:empleadoActual?empleadoActual.rol:"",
+          subtotalProductos:r.subtotal||r.total_cobrado,propina:r.propina||0,propinaPct:0,
+          descuento:r.descuento||0,pagos:r.pagos||{},cancelada:false,mesa:String(mesa),
+          cliente:"Mesa "+mesa,notas:"Cobro cuenta mesa "+mesa+" folios "+(r.folios||[]).join(","),
+          pago:r.metodo||"",fecha:fh.fecha,hora:fh.hora,total:r.total_cobrado,
+          recibido:r.recibido||0,cambio:r.cambio||0,pagoExtra:{terminal:r.terminal,comision_tarjeta:r.comision_tarjeta||0,neto_tarjeta:r.neto_tarjeta,trasladar_comision:!!r.trasladar_comision,transferencia:r.transferencia||null},sent:true,ordenes:[]});
+        guardarSesionCaja();renderSales();
+      }catch(e){}
+    };
+    restaurarCuenta();
+    restaurarSesionCaja();
+    restaurarCierres();
+    pintarEmpleado();
+    pintarDescuentoHint();
+    renderCats();
+    renderOrdenes();
+    renderMenu();
+    renderCart();
+    renderSales();
+    </script>
+  <script>(function(){var X=[{"id": "aderezo-ranch-extra", "name": "Aderezo ranch extra (por confirmar)", "price": 15, "cat": "extras", "desc": "Porción extra de ranch. El ranch ya viene en medio kilo y Kilo On Fire; venta suelta por confirmar."}, {"id": "aderezo-blue-cheese", "name": "Aderezo blue cheese (por confirmar)", "price": 15, "cat": "extras", "desc": "Clásico del giro boneless/alitas. Por confirmar si lo venden."}, {"id": "aderezo-chipotle", "name": "Aderezo chipotle (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aderezo-honey-mustard", "name": "Aderezo honey mustard (por confirmar)", "price": 15, "cat": "extras", "desc": "Por confirmar si lo venden."}, {"id": "aros-cebolla", "name": "Aros de cebolla (por confirmar)", "price": 79, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "dedos-queso", "name": "Dedos de queso (por confirmar)", "price": 95, "cat": "papas", "desc": "Complemento clásico del giro, precio de referencia. Por confirmar si lo venden."}, {"id": "apio-zanahoria", "name": "Apio y zanahoria (por confirmar)", "price": 35, "cat": "papas", "desc": "Vegetales para acompañar boneless. Por confirmar si lo venden."}, {"id": "ensalada", "name": "Ensalada (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si la venden."}, {"id": "poppers-jalapeno", "name": "Poppers de jalapeño (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "nachos", "name": "Nachos (por confirmar)", "price": 85, "cat": "papas", "desc": "Por confirmar si los venden."}, {"id": "pepsi-400", "name": "Pepsi 400 ml (por confirmar)", "price": 25, "cat": "extras", "desc": "La Pepsi 400 ml viene en el Kilo On Fire; venta suelta y precio por confirmar."}, {"id": "agua-sabor", "name": "Agua de sabor (por confirmar)", "price": 30, "cat": "extras", "desc": "Por confirmar si la venden."}];if(typeof PRODUCTS!=="undefined"){X.forEach(function(p){PRODUCTS.push({id:p.id,name:p.name,price:p.price,cat:p.cat})});}})();</script>
+<script>
+/* POS v4.13 Pendiente por validar pago en caja: comandera envia
+   la cuenta en rojo; POS lista pendientes primero y es el unico
+   que cobra/cierra (origen=pos), con metodo/recibido/cambio/
+   propina/descuento/pago dividido/factura/separar notas, ticket
+   QR lealtad y enlaces. Script v11.7 idempotente. */
+(function(){
+  var panel=document.createElement("section");
+  panel.style.cssText="max-width:900px;margin:16px auto;background:#fff;color:#111;border-radius:16px;padding:18px;border:3px solid #f5c518";
+  panel.innerHTML='<h2 style="margin:0 0 8px">🧾 Cuentas abiertas por mesa · caja enlazada</h2>'
+    +'<p style="margin:0 0 10px">🔴 Pendientes por validar pago en caja primero. Comandera envía la cuenta; el cajero cobra y cierra aquí: efectivo, tarjeta, transferencia o dividido, con cambio, propina y factura.</p>'
+    +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
+    +'<input id="cuentaMesaInput" placeholder="Mesa, ej. 2 o Mesa 2" style="flex:1;font-size:20px;padding:12px;border-radius:10px;border:1px solid #999">'
+    +'<button type="button" id="btnVerCuentaMesa" style="font-size:18px;font-weight:800;padding:12px 18px;border:0;border-radius:10px;background:#111;color:#fff;cursor:pointer">Ver cuenta</button>'
+    +'<button type="button" id="btnMesasHoy" style="font-size:18px;font-weight:800;padding:12px 18px;border:0;border-radius:10px;background:#f5c518;color:#111;cursor:pointer">Actualizar mesas</button></div>'
+    +'<div id="mesasHoyOut" style="margin-top:12px;font-size:17px"></div>'
+    +'<div id="cuentaMesaOut" style="margin-top:12px;font-size:18px"></div>';
+  (document.getElementById("posView")||document.body).appendChild(panel);
+  function urlExec(){try{return CONFIG.GOOGLE_SCRIPT_URL;}catch(e){return "";}}
+  function tok(){return encodeURIComponent((window.SESION_POS||{}).token||"");}
+  function money2(n){return "$"+Number(n||0).toFixed(2);}
+  function esc2(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function mesaNorm(v){return String(v||"").trim().replace(/^mesa\s+/i,"").trim();}
+  function mesa(){return mesaNorm(document.getElementById("cuentaMesaInput").value);}
+  var cuentaActual=null;
+  var LEALTAD_POS={URL:"https://servtecinter.github.io/qr/boneless/lealtad/",
+    EXEC:"https://script.google.com/macros/s/AKfycbxrpBbJPAAdY69CTJzX6xRvb9g-j6U7gR9tSRSkTBUnG6hT3FuOvikv8bXbYtI3GoU8/exec",
+    MINIMO:300,SELLOS:4};
+  var WIFI_POS=null;
+  function escaparWifiPos(v){return String(v||"").replace(/([\\;,:"])/g,"\\$1");}
+  function payloadWifiPos(w){if(!w||!w.activo||!w.ssid)return "";var seg=String(w.seguridad||"WPA").toUpperCase();return "WIFI:T:"+seg+";S:"+escaparWifiPos(w.ssid)+";"+(seg==="NOPASS"?"":"P:"+escaparWifiPos(w.password||"")+";")+";";}
+  function cargarWifiPos(){return fetch(urlExec()+"?action=config_wifi&token="+tok()).then(function(r){return r.json();}).then(function(d){WIFI_POS=d&&d.ok?d.wifi:null;return WIFI_POS;}).catch(function(){return null;});}
+/* QR local byte-mode, ECC M, version 5 fixed (capacity 84 bytes).
+   Written for this project; no external service receives the payload. */
+function qrMatrizPos(texto){
+  var bytes=[]; var utf=unescape(encodeURIComponent(String(texto||"")));
+  for(var i=0;i<utf.length;i++)bytes.push(utf.charCodeAt(i));
+  if(bytes.length>84)return null;
+  var VERSION=5,SIZE=37,DATA_CW=86,EC_CW=24,BLOCKS=2;
+  var bits=[];
+  function pushBits(v,n){for(var i=n-1;i>=0;i--)bits.push((v>>>i)&1);}
+  pushBits(4,4);pushBits(bytes.length,8);
+  bytes.forEach(function(b){pushBits(b,8);});
+  var cap=DATA_CW*8,term=Math.min(4,cap-bits.length);
+  for(i=0;i<term;i++)bits.push(0);
+  while(bits.length%8)bits.push(0);
+  var data=[];for(i=0;i<bits.length;i+=8){var b=0;for(var j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b);}
+  for(i=0;data.length<DATA_CW;i++)data.push(i%2?0x11:0xEC);
+  // Reed-Solomon over GF(256), primitive 0x11D, generator root 2.
+  var EXP=new Array(512),LOG=new Array(256),x=1;
+  for(i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=0x11D;}
+  for(i=255;i<512;i++)EXP[i]=EXP[i-255];
+  function mul(a,b){return a&&b?EXP[LOG[a]+LOG[b]]:0;}
+  function rsDivisor(deg){
+    var res=[];for(i=0;i<deg-1;i++)res.push(0);res.push(1);
+    var root=1;
+    for(i=0;i<deg;i++){
+      for(j=0;j<res.length;j++){
+        res[j]=mul(res[j],root);
+        if(j+1<res.length)res[j]^=res[j+1];
+      }
+      root=mul(root,2);
+    }
+    return res;
+  }
+  function rsRemainder(dat,div){
+    var res=div.map(function(){return 0;});
+    dat.forEach(function(b){
+      var factor=b^res.shift();res.push(0);
+      div.forEach(function(coef,i){res[i]^=mul(coef,factor);});
+    });
+    return res;
+  }
+  var div=rsDivisor(EC_CW),blocks=[],perBlock=DATA_CW/BLOCKS;
+  for(i=0;i<BLOCKS;i++){
+    var blk=data.slice(i*perBlock,(i+1)*perBlock);
+    blocks.push({data:blk,ecc:rsRemainder(blk,div)});
+  }
+  var result=[];
+  for(i=0;i<perBlock;i++)blocks.forEach(function(bl){result.push(bl.data[i]);});
+  for(i=0;i<EC_CW;i++)blocks.forEach(function(bl){result.push(bl.ecc[i]);});
+  // Function modules.
+  var mod=[],fn=[];
+  for(i=0;i<SIZE;i++){mod.push(new Array(SIZE).fill(false));fn.push(new Array(SIZE).fill(false));}
+  function set(x,y,v){if(x>=0&&x<SIZE&&y>=0&&y<SIZE){mod[y][x]=!!v;fn[y][x]=true;}}
+  for(i=0;i<SIZE;i++){set(6,i,i%2===0);set(i,6,i%2===0);}
+  function finder(cx,cy){
+    for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){
+      var d=Math.max(Math.abs(dx),Math.abs(dy));
+      set(cx+dx,cy+dy,d!==2&&d!==4);
+    }
+  }
+  finder(3,3);finder(SIZE-4,3);finder(3,SIZE-4);
+  [6,30].forEach(function(cy){[6,30].forEach(function(cx){
+    if((cx===6&&cy===6)||(cx===30&&cy===6)||(cx===6&&cy===30))return;
+    for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)
+      set(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);
+  });});
+  // Reserve format bits.
+  for(i=0;i<6;i++){set(8,i,true);set(i,8,true);}
+  set(8,7,true);set(8,8,true);set(7,8,true);
+  for(i=0;i<8;i++){set(SIZE-1-i,8,true);set(8,SIZE-1-i,true);}
+  set(8,SIZE-8,true); // dark module position in format area
+  function drawFormat(mask){
+    var dataFmt=(0<<3)|mask; // ECC M indicator = 00
+    var rem=dataFmt;
+    for(i=0;i<10;i++)rem=(rem<<1)^(((rem>>>9)&1)?0x537:0);
+    var bitsFmt=((dataFmt<<10)|rem)^0x5412;
+    function bit(n){return ((bitsFmt>>>n)&1)!==0;}
+    for(i=0;i<6;i++)set(8,i,bit(i));
+    set(8,7,bit(6));set(8,8,bit(7));set(7,8,bit(8));
+    for(i=9;i<15;i++)set(14-i,8,bit(i));
+    for(i=0;i<8;i++)set(SIZE-1-i,8,bit(i));
+    for(i=8;i<15;i++)set(8,SIZE-15+i,bit(i));
+    set(8,SIZE-8,true);
+  }
+  function maskBit(mask,x,y){
+    switch(mask){
+      case 0:return (x+y)%2===0;
+      case 1:return y%2===0;
+      case 2:return x%3===0;
+      case 3:return (x+y)%3===0;
+      case 4:return (Math.floor(x/3)+Math.floor(y/2))%2===0;
+      case 5:return (x*y)%2+(x*y)%3===0;
+      case 6:return ((x*y)%2+(x*y)%3)%2===0;
+      case 7:return ((x+y)%2+(x*y)%3)%2===0;
+    }
+  }
+  function placeData(mask){
+    var idx=0,total=result.length*8+7; // 7 remainder bits in v5
+    for(var right=SIZE-1;right>=1;right-=2){
+      if(right===6)right=5;
+      for(var vert=0;vert<SIZE;vert++){
+        for(var j=0;j<2;j++){
+          var xx=right-j;
+          var upward=((right+1)&2)===0;
+          var yy=upward?SIZE-1-vert:vert;
+          if(fn[yy][xx])continue;
+          var bit=false;
+          if(idx<result.length*8)bit=((result[idx>>>3]>>>(7-(idx&7)))&1)!==0;
+          if(maskBit(mask,xx,yy))bit=!bit;
+          mod[yy][xx]=bit;idx++;
+        }
+      }
+    }
+  }
+  function penalty(){
+    var pen=0,r,c;
+    function runScore(line){
+      var s=0,run=1;
+      for(var i=1;i<=line.length;i++){
+        if(i<line.length&&line[i]===line[i-1])run++;
+        else{if(run>=5)s+=run-2;run=1;}
+      }
+      return s;
+    }
+    for(r=0;r<SIZE;r++){pen+=runScore(mod[r]);pen+=runScore(mod.map(function(row){return row[r];}));}
+    for(r=0;r<SIZE-1;r++)for(c=0;c<SIZE-1;c++)
+      if(mod[r][c]===mod[r][c+1]&&mod[r][c]===mod[r+1][c]&&mod[r][c]===mod[r+1][c+1])pen+=3;
+    var pat1=[true,false,true,true,true,false,true,false,false,false,false];
+    var pat2=[false,false,false,false,true,false,true,true,true,false,true];
+    function patScore(line){
+      var s=0;
+      for(var i=0;i+11<=line.length;i++){
+        var a=true,b=true;
+        for(var j=0;j<11;j++){if(line[i+j]!==pat1[j])a=false;if(line[i+j]!==pat2[j])b=false;}
+        if(a||b)s+=40;
+      }
+      return s;
+    }
+    for(r=0;r<SIZE;r++){pen+=patScore(mod[r]);pen+=patScore(mod.map(function(row){return row[r];}));}
+    var dark=0;mod.forEach(function(row){row.forEach(function(v){if(v)dark++;});});
+    var ratio=dark*100/(SIZE*SIZE);
+    pen+=Math.floor(Math.abs(ratio-50)/5)*10;
+    return pen;
+  }
+  var best=null,bestPen=Infinity;
+  var baseFn=fn.map(function(r){return r.slice();});
+  var baseMod=mod.map(function(r){return r.slice();});
+  for(var mask=0;mask<8;mask++){
+    mod=baseMod.map(function(r){return r.slice();});
+    fn=baseFn.map(function(r){return r.slice();});
+    placeData(mask);drawFormat(mask);
+    var p=penalty();
+    if(p<bestPen){bestPen=p;best=mod.map(function(r){return r.slice();});}
+  }
+  return best;
+}
+function qrSvgPos(texto,tam){
+  var m=qrMatrizPos(texto);if(!m)return "";
+  tam=tam||220;var n=m.length,cell=tam/(n+8),rects="";
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(m[y][x])
+    rects+='<rect x="'+((x+4)*cell).toFixed(2)+'" y="'+((y+4)*cell).toFixed(2)+'" width="'+cell.toFixed(2)+'" height="'+cell.toFixed(2)+'"/>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+tam+'" height="'+tam+'" viewBox="0 0 '+tam+' '+tam+'" role="img" aria-label="QR Wi-Fi"><rect width="100%" height="100%" fill="#fff"/><g fill="#000">'+rects+'</g></svg>';
+}
+
+  function tel10Pos(v){var d=String(v||"").replace(/\D/g,"");
+    if(d.length===13&&d.indexOf("521")===0)d=d.slice(3);
+    else if(d.length===12&&d.indexOf("52")===0)d=d.slice(2);
+    return d.length===10?d:"";}
+  function cargarMesas(){
+    var out=document.getElementById("mesasHoyOut");
+    out.textContent="Consultando mesas de hoy…";
+    fetch(urlExec()+"?action=cuentas_mesas&token="+tok())
+     .then(function(r){return r.json();}).then(function(d){
+      if(!d||!d.ok){out.textContent="No se pudieron consultar las mesas. Revisa tu sesión.";return;}
+      if(!d.mesas.length){out.innerHTML="<b>Sin mesas con pedidos hoy.</b>";return;}
+      out.innerHTML=d.mesas.map(function(g){
+        var estados={};g.pedidos.forEach(function(p){estados[p.estado]=(estados[p.estado]||0)+1;});
+        var av=Object.keys(estados).map(function(e){return e+" ×"+estados[e];}).join(" · ");
+        return '<button type="button" data-mesa-hoy="'+esc2(g.mesa)+'" style="display:block;width:100%;text-align:left;margin-top:8px;padding:12px;border-radius:12px;border:'+(g.pendiente_pago_caja?"3px solid #b71c1c":"2px solid "+(g.cantidad_sin_liquidar?"#b71c1c":"#1a7f37"))+';background:'+(g.pendiente_pago_caja?"#fdecea":"#fff")+';cursor:pointer;font-size:17px">'
+          +'<b>Mesa '+esc2(g.mesa)+'</b> · '+(g.pendiente_pago_caja?'<b style="color:#b71c1c">🔴 Pendiente por validar pago en caja '+money2(g.total_pendiente_caja)+'</b>'
+            +(g.total_sin_liquidar>g.total_pendiente_caja?' · además abierto '+money2(g.total_sin_liquidar-g.total_pendiente_caja):'')
+            :(g.cantidad_sin_liquidar?'<b style="color:#b71c1c">Sin liquidar '+money2(g.total_sin_liquidar)+'</b>':'<b style="color:#1a7f37">Liquidada</b>'))
+          +'<br>'+esc2(av)+'</button>';
+      }).join("");
+      Array.prototype.forEach.call(out.querySelectorAll("[data-mesa-hoy]"),function(b){
+        b.onclick=function(){document.getElementById("cuentaMesaInput").value=b.dataset.mesaHoy;verCuenta();};
+      });
+     }).catch(function(){out.textContent="Sin conexión, inténtalo de nuevo.";});
+  }
+  function verCuenta(){
+    var m=mesa(),out=document.getElementById("cuentaMesaOut");
+    if(!m){out.textContent="Escribe el número de mesa.";return;}
+    out.textContent="Consultando cuenta de la mesa "+m+"…";
+    fetch(urlExec()+"?action=cuenta_mesa&mesa="+encodeURIComponent(m)+"&token="+tok())
+     .then(function(r){return r.json();}).then(function(d){
+      if(!d||!d.ok){out.textContent="No se pudo consultar la cuenta"+(d&&d.error?": "+d.error:"")+".";return;}
+      cuentaActual=d;
+      if(!d.cantidad){out.innerHTML="<b>Mesa "+esc2(m)+": sin pedidos sin cobrar hoy.</b>";return;}
+      out.innerHTML=(d.pendiente_pago_caja?'<div style="background:#fdecea;border:3px solid #b71c1c;border-radius:12px;padding:10px;color:#b71c1c;font-weight:900">🔴 Pendiente por validar pago en caja: '+money2(d.total_pendiente_caja)+' · cobra aquí para cerrar y liberar la mesa.</div>':'')
+        +"<b>Mesa "+esc2(m)+" · Sin liquidar "+money2(d.total)+" · "+d.cantidad+" pedido(s)</b>"
+        +(d.cantidad>1?'<div style="margin:8px 0"><b>✂️ Separar cuentas:</b> palomea las notas de esta parte.</div>':'')
+        +d.pedidos.map(function(p){return '<div style="border-top:1px solid #ddd;padding:8px 0">'
+          +'<label style="display:flex;gap:8px;align-items:center;font-weight:800">'
+          +'<input type="checkbox" class="sepMesa" data-folio="'+esc2(p.folio)+'" data-total="'+Number(p.total||0)+'" '
+          +((!d.pendiente_pago_caja||p.pendiente_pago_caja)?'checked':'')+' style="width:24px;height:24px">'
+          +esc2(p.hora)+" · "+esc2(p.folio)+" · <b>"+money2(p.total)+"</b> · "+esc2(p.estado)+" · "
+          +(p.pendiente_pago_caja?'<span style="color:#b71c1c">🔴 Pendiente pago caja</span>':"Sin liquidar")+"</label>"
+          +'<div style="white-space:pre-line">'+esc2(p.productos)+"</div></div>";}).join("")
+        +'<div style="background:#fff7d6;border:2px solid #f5c518;border-radius:12px;padding:12px;margin-top:10px">'
+        +'<div id="sepMesaTotal" style="font-weight:900"></div>'
+        +'<label>Método <select id="mesaMetodo" style="font-size:18px;padding:8px"><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option><option value="dividido">Pago dividido</option></select></label> '
+        +'<label>Recibido $ <input id="mesaRecibido" type="number" min="0" step="1" style="width:110px;font-size:18px;padding:8px"></label> '
+        +'<label>Propina $ <input id="mesaPropina" type="number" min="0" step="1" value="0" style="width:90px;font-size:18px;padding:8px"></label> '
+        +'<label>Descuento $ <input id="mesaDescuento" type="number" min="0" step="1" value="0" style="width:90px;font-size:18px;padding:8px"></label>'
+        +'<div id="mesaDividido" hidden style="margin-top:8px">Efectivo $ <input id="mesaPagoEf" type="number" min="0" step="1" style="width:100px"> Tarjeta $ <input id="mesaPagoTa" type="number" min="0" step="1" style="width:100px"> Transferencia $ <input id="mesaPagoTr" type="number" min="0" step="1" style="width:100px"></div>'
+        +'<div id="mesaTarjetaField" hidden style="margin-top:8px;background:#eef6ff;border:2px solid #0b5cad;border-radius:10px;padding:10px">Terminal <select id="mesaTerminalSel"></select> Tasa % <input id="mesaTerminalTasa" type="number" min="0" max="30" step="0.01" style="width:80px"> IVA % <input id="mesaTerminalIva" type="number" min="0" max="30" step="0.01" style="width:70px"><div id="mesaComisionOut" style="font-weight:900"></div><label><input type="checkbox" id="mesaTrasladar"> Trasladar comisión al cliente (encargado/dueño)</label><div>Cobra en terminal física: voucher cliente + copia caja grapada al ticket POS.</div></div>'
+        +'<div id="mesaTransField" hidden style="margin-top:8px;background:#fff7d6;border:2px solid #f5c518;border-radius:10px;padding:10px">Folio/clave rastreo * <input id="mesaTransFolio" maxlength="60"> Banco <input id="mesaTransBanco" maxlength="40"> Últimos dígitos <input id="mesaTransUltimos" maxlength="4" style="width:80px"> <label><input type="checkbox" id="mesaTransValidada"> Ya validé abono</label></div>'
+        +'<div style="margin-top:8px"><label><input type="checkbox" id="mesaFactura"> Necesita factura</label>'
+        +'<span id="mesaFacturaDatos" hidden> RFC <input id="mesaFacRfc" style="width:130px"> Razón <input id="mesaFacRazon" style="width:150px"> CP <input id="mesaFacCp" style="width:70px"> Régimen <input id="mesaFacReg" style="width:90px"> Uso <input id="mesaFacUso" style="width:70px"></span></div>'
+        +'<div style="margin-top:10px;background:#fff;border:2px solid #6a1b9a;border-radius:12px;padding:10px">'
+        +'<b>🎟️ Lealtad:</b> el cliente puede registrarse con el QR del ticket desde antes; '
+        +'el sello se registra <b>solo después de cobrar aquí en POS</b> si la parte pagada llega a $300. '
+        +'WhatsApp registrado <input id="mesaLealtadTel" type="tel" inputmode="tel" maxlength="13" style="width:130px;font-size:17px;padding:6px" value="'
+        +esc2(tel10Pos((d.pedidos.filter(function(x){return x.telefono;})[0]||{}).telefono))+'"> '
+        +'PIN lealtad cajero <input id="mesaLealtadPin" type="password" inputmode="numeric" style="width:90px;font-size:17px;padding:6px"></div>'
+        +'<div id="mesaCambio" style="font-weight:900;margin-top:8px"></div>'
+        +'<button type="button" id="btnCobrarMesa" style="width:100%;margin-top:10px;font-size:20px;font-weight:900;padding:14px;border:0;border-radius:10px;background:#1a7f37;color:#fff;cursor:pointer">💵 Cobrar en caja y liberar mesa</button>'
+        +'<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">'
+        +'<button type="button" id="btnTicketMesa" style="flex:1;padding:12px;font-weight:900">🖨️ Ticket con QR sellos</button>'
+        +'<button type="button" id="btnWaMesa" style="flex:1;padding:12px;font-weight:900;background:#25d366">📲 Ticket WhatsApp</button></div>'
+        +'<div id="mesaCobroMsg" style="font-weight:900;margin-top:8px"></div></div>';
+      function sel(){var f=[],t=0;Array.prototype.forEach.call(out.querySelectorAll(".sepMesa"),function(c){if(c.checked){f.push(c.dataset.folio);t+=Number(c.dataset.total||0);}});return{folios:f,subtotal:Math.round(t*100)/100};}
+      function pintar(){
+        var s=sel(),prop=Number(document.getElementById("mesaPropina").value||0),
+            desc=Number(document.getElementById("mesaDescuento").value||0),
+            total=Math.round((s.subtotal-desc+prop)*100)/100,
+            rec=Number(document.getElementById("mesaRecibido").value||0),
+            met=document.getElementById("mesaMetodo").value;
+        document.getElementById("sepMesaTotal").textContent="Parte: "+money2(s.subtotal)+" · Total a cobrar: "+money2(total);
+        document.getElementById("mesaDividido").hidden=met!=="dividido";
+        var _ta=met==="dividido"?Number(document.getElementById("mesaPagoTa").value||0):(met==="tarjeta"?total:0);
+        var _tr=met==="dividido"?Number(document.getElementById("mesaPagoTr").value||0):(met==="transferencia"?total:0);
+        var _tf=document.getElementById("mesaTarjetaField"); if(_tf)_tf.hidden=!(_ta>0);
+        var _xf=document.getElementById("mesaTransField"); if(_xf)_xf.hidden=!(_tr>0);
+        if(_ta>0){var _tasa=Number(document.getElementById("mesaTerminalTasa").value||0),_iva=Number(document.getElementById("mesaTerminalIva").value||0);
+          var _com=Math.round(_ta*_tasa/100*(1+_iva/100)*100)/100;
+          document.getElementById("mesaComisionOut").textContent="Comisión estimada "+money2(_com)+" · Neto banco "+money2(_ta-_com)+(document.getElementById("mesaTrasladar").checked?" · se suma al cliente":" · la absorbe el negocio");}
+        document.getElementById("mesaCambio").textContent=
+          (met==="efectivo"&&rec>0)?("Cambio: "+money2(Math.max(0,rec-total))+(rec<total?" · falta "+money2(total-rec):"")):"";
+        return{sel:s,propina:prop,descuento:desc,total:total,recibido:rec,metodo:met};
+      }
+      ["mesaPropina","mesaDescuento","mesaRecibido","mesaMetodo"].forEach(function(id){
+        document.getElementById(id).oninput=pintar;document.getElementById(id).onchange=pintar;});
+      Array.prototype.forEach.call(out.querySelectorAll(".sepMesa"),function(c){c.onchange=pintar;});
+      document.getElementById("mesaFactura").onchange=function(){
+        document.getElementById("mesaFacturaDatos").hidden=!this.checked;};
+      pintar();
+      (function(){var sel=document.getElementById("mesaTerminalSel");if(!sel)return;
+        var terms=(typeof TERMINALES!=="undefined"&&TERMINALES.length)?TERMINALES:[{id:"mercado_pago",nombre:"Mercado Pago Point",tasa:3.5,iva:16},{id:"bbva",nombre:"BBVA / Bancomer (Ejemplo)",tasa:2,iva:16},{id:"otra",nombre:"Otra terminal",tasa:0,iva:16},{id:"sin_comision",nombre:"Sin comisión",tasa:0,iva:0}];
+        sel.innerHTML=terms.map(function(t){return '<option value="'+esc2(t.id)+'">'+esc2(t.nombre)+' '+t.tasa+'%+IVA'+t.iva+'%</option>';}).join("");
+        function sync(){var t=terms.filter(function(x){return x.id===sel.value;})[0]||terms[0];
+          document.getElementById("mesaTerminalTasa").value=t.tasa;document.getElementById("mesaTerminalIva").value=t.iva;pintar();}
+        sel.onchange=sync;sync();
+        ["mesaTerminalTasa","mesaTerminalIva","mesaTrasladar","mesaPagoTa","mesaPagoTr"].forEach(function(id){
+          var el=document.getElementById(id);if(el){el.oninput=pintar;el.onchange=pintar;}});
+      })();
+      function ticketTxt(extra){
+        var s=sel(),L=["LOS BONELESS DE LA GRANJA","CUENTA MESA "+m,"----------------------------------------"];
+        d.pedidos.filter(function(p){return s.folios.indexOf(p.folio)!==-1;}).forEach(function(p){
+          L.push(p.folio+" "+p.hora+"  "+money2(p.total));L.push(p.productos);});
+        L.push("----------------------------------------","TOTAL "+money2(extra&&extra.total!=null?extra.total:s.subtotal));
+        if(extra&&extra.metodo)L.push("Pago: "+extra.metodo);
+        if(extra&&extra.recibido)L.push("Recibido "+money2(extra.recibido)+" Cambio "+money2(extra.cambio||0));
+        L.push("","TARJETA DE LEALTAD","Escanea el QR para registrarte o ver tus sellos.",
+          "https://servtecinter.github.io/qr/boneless/lealtad/","",
+          "⭐ No olvides visitarnos en redes y haz clic aquí para dejar tu reseña:","https://search.google.com/local/writereview?placeid=ChIJ1zXebgGTYoYRiD-z0vbqxoI",
+          "Síguenos en nuestras redes:","https://lnk.bio/torreSZStore",
+          "Tambien puedes pedir en linea:","https://sites.google.com/view/bonnelesdelagranjaa/p%C3%A1gina-principal",
+          "","Gracias por tu visita");
+        return L.join("\n");
+      }
+      cargarWifiPos();
+      document.getElementById("btnTicketMesa").onclick=function(){
+        var w=window.open("","_blank","width=420,height=640");if(!w)return;
+        var qr="https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=12&data="+encodeURIComponent("https://servtecinter.github.io/qr/boneless/lealtad/");
+        w.document.write("<html><head><title>Ticket mesa</title><style>@page{size:80mm auto;margin:4mm}body{font-family:'Courier New',monospace}pre{white-space:pre-wrap}.qr{display:block;width:42mm;margin:4mm auto}.t{text-align:center;font-weight:bold}</style></head><body><pre></pre><img class='qr' src='"+qr+"'><div class='t'>Escanea para registrarte o ver tus sellos</div></body></html>");
+        w.document.querySelector("pre").textContent=ticketTxt(pintar());
+        if(WIFI_POS&&WIFI_POS.activo&&payloadWifiPos(WIFI_POS)){var d=w.document.createElement('div');d.style.textAlign='center';d.innerHTML=qrSvgPos(payloadWifiPos(WIFI_POS),220)+'<div class="t">Escanea para conectarte al Wi-Fi · Red: '+esc2(WIFI_POS.ssid)+'</div>';w.document.body.appendChild(d);}
+        w.document.close();
+        setTimeout(function(){w.print();},400);
+      };
+      document.getElementById("btnWaMesa").onclick=function(){
+        var msg="Hola, aquí está tu cuenta de la mesa "+m+" de Los Boneless de la Granja:\n\n"+ticketTxt(pintar());
+        window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+      };
+      document.getElementById("btnCobrarMesa").onclick=function(){
+        var btn=this,msg=document.getElementById("mesaCobroMsg"),x=pintar();
+        if(!x.sel.folios.length){msg.textContent="Palomea al menos una nota.";return;}
+        var _met0=document.getElementById("mesaMetodo").value;
+        var _tr0=_met0==="dividido"?Number(document.getElementById("mesaPagoTr").value||0):(_met0==="transferencia"?x.total:0);
+        if(_tr0>0&&!document.getElementById("mesaTransFolio").value.trim()){msg.textContent="Transferencia: escribe folio/clave de rastreo.";return;}
+        if(!btn.dataset.arm){btn.dataset.arm="1";btn.textContent="Toca otra vez: cobrar "+money2(x.total)+" mesa "+m;
+          setTimeout(function(){btn.dataset.arm="";btn.textContent="💵 Cobrar en caja y liberar mesa";},4000);return;}
+        var q="&mesa="+encodeURIComponent(m)+"&folios="+encodeURIComponent(x.sel.folios.join(","))
+          +"&propina="+x.propina+"&descuento="+x.descuento+"&recibido="+x.recibido;
+        if(x.metodo==="dividido"){
+          q+="&pago_efectivo="+Number(document.getElementById("mesaPagoEf").value||0)
+            +"&pago_tarjeta="+Number(document.getElementById("mesaPagoTa").value||0)
+            +"&pago_transferencia="+Number(document.getElementById("mesaPagoTr").value||0);
+        }else q+="&metodo="+x.metodo;
+        q+="&terminal_id="+encodeURIComponent(document.getElementById("mesaTerminalSel").value)
+          +"&terminal_tasa="+Number(document.getElementById("mesaTerminalTasa").value||0)
+          +"&terminal_iva="+Number(document.getElementById("mesaTerminalIva").value||0)
+          +"&trasladar_comision="+(document.getElementById("mesaTrasladar").checked?"1":"0")
+          +"&transferencia_folio="+encodeURIComponent(document.getElementById("mesaTransFolio").value.trim())
+          +"&transferencia_banco="+encodeURIComponent(document.getElementById("mesaTransBanco").value.trim())
+          +"&transferencia_ultimos="+encodeURIComponent(document.getElementById("mesaTransUltimos").value.trim())
+          +"&transferencia_validada="+(document.getElementById("mesaTransValidada").checked?"1":"0");
+        if(document.getElementById("mesaFactura").checked){
+          q+="&factura_rfc="+encodeURIComponent(document.getElementById("mesaFacRfc").value.trim())
+            +"&factura_razon="+encodeURIComponent(document.getElementById("mesaFacRazon").value.trim())
+            +"&factura_cp="+encodeURIComponent(document.getElementById("mesaFacCp").value.trim())
+            +"&factura_regimen="+encodeURIComponent(document.getElementById("mesaFacReg").value.trim())
+            +"&factura_uso="+encodeURIComponent(document.getElementById("mesaFacUso").value.trim());
+        }
+        btn.disabled=true;btn.textContent="Cobrando…";
+        fetch(urlExec()+"?action=cobrar_mesa&origen=pos"+q+"&token="+tok())
+         .then(function(r){return r.json();}).then(function(r){
+          btn.disabled=false;btn.dataset.arm="";btn.textContent="💵 Cobrar en caja y liberar mesa";
+          if(!r||!r.ok){msg.textContent="No se pudo cobrar: "+((r&&r.error)||"sin respuesta");return;}
+          if(r.ya_cobrado){msg.textContent="✅ Esa parte ya estaba cobrada; no se duplicó en caja.";cargarMesas();verCuenta();return;}
+          if(window.POS_REGISTRAR_COBRO_MESA)window.POS_REGISTRAR_COBRO_MESA(r,m);
+          msg.innerHTML="✅ Mesa "+esc2(m)+" cobrada "+money2(r.total_cobrado)+" · "+esc2(r.metodo)
+            +(r.recibido?" · Recibido "+money2(r.recibido)+" · Cambio "+money2(r.cambio):"")
+            +(r.parcial?" · Quedan "+money2(r.restante)+" sin cobrar":" · Mesa libre");
+          cargarMesas();
+          // Lealtad: sello SOLO con cuenta ya pagada y validada en POS.
+          var montoSello=r.lealtad?Number(r.lealtad.monto||0)
+            :Math.round((Number(r.subtotal||0)-Number(r.descuento||0))*100)/100;
+          var refSello=(r.lealtad&&r.lealtad.referencia)
+            ||("MESA-"+m+"-"+(r.folios||[]).join("-"));
+          if(montoSello>=LEALTAD_POS.MINIMO){
+            var telSello=tel10Pos(document.getElementById("mesaLealtadTel").value);
+            var pinSello=String(document.getElementById("mesaLealtadPin").value||"").trim();
+            var sucSello=String((cuentaActual&&cuentaActual.pedidos[0]&&cuentaActual.pedidos[0].sucursal)||"");
+            var cajaSello=document.createElement("div");
+            cajaSello.style.cssText="margin-top:10px;background:#f3e5f5;border:2px solid #6a1b9a;border-radius:12px;padding:12px";
+            cajaSello.innerHTML="<b>🎟️ Cuenta pagada: registrar sello de lealtad</b> por "+money2(montoSello)
+              +'<div style="margin-top:8px">WhatsApp <input id="selloTel" type="tel" maxlength="13" style="width:130px;padding:8px" value="'+esc2(telSello)+'"> '
+              +'PIN cajero <input id="selloPin" type="password" inputmode="numeric" style="width:90px;padding:8px" value="'+esc2(pinSello)+'"></div>'
+              +'<button type="button" id="btnSelloPos" style="width:100%;margin-top:8px;padding:12px;font-weight:900;background:#6a1b9a;color:#fff;border:0;border-radius:10px">Registrar sello ahora (ya pagó)</button>'
+              +'<div id="selloMsg" style="font-weight:900;margin-top:8px"></div>';
+            msg.appendChild(cajaSello);
+            var btnSello=document.getElementById("btnSelloPos");
+            btnSello.onclick=function(){
+              var tel=tel10Pos(document.getElementById("selloTel").value);
+              var pin=String(document.getElementById("selloPin").value||"").trim();
+              var sm=document.getElementById("selloMsg");
+              if(!tel){sm.textContent="Escribe el WhatsApp registrado del cliente, 10 dígitos.";return;}
+              if(!pin){sm.textContent="Escribe el PIN de lealtad del cajero.";return;}
+              btnSello.disabled=true;btnSello.textContent="Registrando sello…";
+              fetch(LEALTAD_POS.EXEC,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+                body:JSON.stringify({tipo:"sello",pin:pin,telefono:tel,monto:montoSello,
+                  sucursal:sucSello,referencia:refSello,mesa:m,folios:r.folios||[]})})
+               .then(function(x){return x.json();}).then(function(d2){
+                if(d2&&d2.ok){sm.textContent="✅ Sello reflejado: lleva "+d2.sellos+" de "+LEALTAD_POS.SELLOS
+                  +" sellos. El cliente ya lo puede ver al consultar su tarjeta.";btnSello.textContent="✅ Sello registrado";return;}
+                btnSello.disabled=false;btnSello.textContent="Registrar sello ahora (ya pagó)";
+                if(d2&&d2.error==="cliente_no_encontrado")sm.textContent="⚠️ Ese número NO está registrado: no se agregó ningún sello. Que escanee el QR del ticket y se registre para futuras visitas; la cuenta pagada queda con trazabilidad "+refSello+".";
+                else if(d2&&d2.error==="ya_registrada"){sm.textContent="✅ Esta cuenta ya tenía su sello registrado; no se duplicó.";btnSello.disabled=true;}
+                else if(d2&&d2.error==="clave_incorrecta")sm.textContent="PIN de lealtad incorrecto.";
+                else sm.textContent="No se pudo registrar el sello: "+((d2&&d2.error)||"sin respuesta")+". La cuenta ya quedó pagada; reintenta aquí.";
+               }).catch(function(){btnSello.disabled=false;btnSello.textContent="Registrar sello ahora (ya pagó)";
+                sm.textContent="Sin conexión con lealtad; la cuenta ya quedó pagada, reintenta el sello aquí.";});
+            };
+            if(telSello&&pinSello)btnSello.onclick();
+          }else{
+            msg.innerHTML+='<div style="margin-top:8px">🎟️ Sin sello: la parte pagada ('+money2(montoSello)
+              +') no llega al mínimo de $'+LEALTAD_POS.MINIMO+'.</div>';
+            setTimeout(verCuenta,1200);
+          }
+         }).catch(function(){btn.disabled=false;msg.textContent="Sin conexión, reintenta.";});
+      };
+     }).catch(function(){out.textContent="Sin conexión, inténtalo de nuevo.";});
+  }
+  document.getElementById("btnVerCuentaMesa").onclick=verCuenta;
+  document.getElementById("btnMesasHoy").onclick=cargarMesas;
+  var arranque=setInterval(function(){
+    if(window.SESION_POS){clearInterval(arranque);cargarMesas();setInterval(cargarMesas,20000);}
+  },1000);
+})();
+</script>
+
+<script>
+/* ===== POS v4 propinas · PIN empleado · arqueo (2026-12-19): escáner como teclado, imprimir 80mm, cajón RJ11, config hardware. Degrada sin hardware. ===== */
+(function(){
+  function byId2(id){return document.getElementById(id);}
+  function print80(text){
+    var w=window.open("","_blank","width=420,height=640");
+    if(!w){alert("El navegador bloqueó la ventana de impresión. Usa Descargar ticket.");return;}
+    w.document.write("<html><head><title>Ticket 80mm</title><style>@page{size:80mm auto;margin:4mm}body{font-family:monospace;font-size:13px;white-space:pre-wrap;margin:0}</style></head><body></body></html>");
+    w.document.body.textContent=text; w.document.close(); w.focus();
+    setTimeout(function(){w.print();},250);
+  }
+  var pb=byId2("printTicketBtn");
+  if(pb) pb.addEventListener("click",function(){var t=byId2("ticketPre");print80(t?t.textContent:"");});
+  var hw=byId2("hwBtn"), ov=byId2("hwOverlay");
+  if(hw&&ov) hw.addEventListener("click",function(){ov.classList.add("open");});
+  var hc=byId2("hwCloseBtn"); if(hc) hc.addEventListener("click",function(){ov.classList.remove("open");});
+  var tp=byId2("hwTestPrintBtn");
+  if(tp) tp.addEventListener("click",function(){
+    var line="----------------------------------------";
+    print80("        PRUEBA DE IMPRESORA 80 MM\n"+line+"\nPOS TorreSZStore v4 hardware-ready\n48 caracteres por linea\n123456789012345678901234567890123456789012345678\n"+line+"\nSi lees esto completo, la impresora\nesta lista para tickets.\n");
+  });
+  var dr=byId2("hwDrawerBtn");
+  if(dr) dr.addEventListener("click",function(){
+    /* ESC p 0 25 250 = pulso apertura cajón RJ11 (ESC/POS). Se manda por app ESC/POS/RawBT; el navegador no lo envía directo. */
+    var bytes=new Uint8Array([0x1B,0x40,0x1B,0x70,0x00,0x19,0xFA]);
+    var head=new TextEncoder().encode("PRUEBA ABRIR CAJON - TorreSZStore\n");
+    var blob=new Blob([head,bytes],{type:"application/octet-stream"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="prueba-abrir-cajon.bin";a.click();
+    var m=byId2("hwMsg"); if(m) m.textContent="Archivo descargado. Mándalo a la impresora con tu app ESC/POS (ej. RawBT) y el cajón debe abrir.";
+  });
+  /* Escáner: Enter en buscador busca código exacto (id/codigo) o nombre y agrega */
+  var si=byId2("searchInput");
+  if(si) si.addEventListener("keydown",function(e){
+    if(e.key!=="Enter") return;
+    var q=si.value.trim().toLowerCase(); if(!q) return;
+    e.preventDefault();
+    var msg=byId2("scanMsg");
+    var list=(typeof PRODUCTS!=="undefined")?PRODUCTS:[];
+    var found=null;
+    for(var i=0;i<list.length;i++){var p=list[i];
+      if(String(p.id||"").toLowerCase()===q||String(p.codigo||p.code||"").toLowerCase()===q){found=p;break;}}
+    if(!found){for(var j=0;j<list.length;j++){if(String(list[j].name||"").toLowerCase()===q){found=list[j];break;}}}
+    if(found && typeof addToCart==="function"){addToCart(found.id);si.value="";si.dispatchEvent(new Event("input",{bubbles:true}));
+      if(msg)msg.textContent="✅ Escaneado: "+found.name+" agregado a la cuenta.";}
+    else if(msg) msg.textContent="⚠️ Código «"+q+"» sin producto. Revisa el código en el menú o búscalo a mano.";
+  });
+})();
+</script>
+</body>
+</html>
