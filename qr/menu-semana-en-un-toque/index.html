@@ -12,7 +12,7 @@ h1{margin:0;font-size:clamp(24px,5vw,40px)}h1 span{color:#d4af37}.sub{color:#cfc
 .card{background:#151515;border:1px solid #333;border-radius:16px;padding:16px;margin-top:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 label{font-size:13px;color:#cfc7ae;display:block;margin-bottom:5px}
-input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#0d0d0d;color:#fff;font-size:16px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#0d0d0d;color:#fff;font-size:16px}textarea{min-height:74px;resize:vertical}
 fieldset{border:1px solid #333;border-radius:12px;margin:12px 0}legend{color:#d4af37;font-weight:700;padding:0 6px}
 .checks{display:flex;flex-wrap:wrap;gap:8px}.checks label{display:flex;gap:6px;align-items:center;background:#0d0d0d;border:1px solid #333;padding:8px 10px;border-radius:999px;color:#f5efe0}
 .checks input{width:auto}
@@ -28,6 +28,7 @@ a{color:#d4af37}footer{text-align:center;color:#bfb69d;padding:24px 8px}
 @media print{body{background:#fff;color:#000}.card,header{border-color:#999;background:#fff}button,.no-print{display:none}.day{background:#fff}}
 .timeline{position:relative;margin:14px 0 4px;padding-left:26px}.timeline:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:3px;background:linear-gradient(#d4af37,#6b5510);border-radius:99px}.evento{position:relative;background:#101010;border:1px solid #333;border-radius:14px;padding:12px;margin:10px 0}.evento:before{content:"";position:absolute;left:-24px;top:16px;width:13px;height:13px;border-radius:50%;background:#d4af37;border:3px solid #0b0b0d}.evento .hora{color:#d4af37;font-weight:900;font-size:18px}.evento h4{margin:2px 0 4px;font-size:17px}.alerta{border-color:#8a4b2a;background:#1d120b}.sup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.sup{border:1px solid #3a3320;border-radius:14px;padding:12px;background:#0d0d0d}.sup h4{margin:0 0 6px;color:#d4af37}
 @media print{.evento,.sup{background:#fff}}
+.pasos-consulta{display:grid;gap:12px}.paso{border:1px solid #3a3320;border-radius:16px;padding:14px;background:#101010}.paso h3{margin:0 0 10px;color:#d4af37}.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#d4af37;color:#000;font-weight:900;margin-right:8px}.metricas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.metrica{border:1px solid #3a3320;border-radius:14px;padding:12px;background:#0d0d0d}.metrica b{display:block;font-size:24px;color:#d4af37}.privacidad{border:1px dashed #d4af37;border-radius:12px;padding:12px;background:#17130a}.alerta-fuerte{border-left:5px solid #ff8a65;background:#241109;padding:12px;border-radius:10px;color:#ffe1d6}@media print{.paso,.metrica{background:#fff}}
 </style></head><body><div class="wrap">
 <header><div class="shield">SZS</div><div>
 <span class="badge">EJEMPLO · EXTRA · PRECIO POR DEFINIR</span>
@@ -36,7 +37,7 @@ a{color:#d4af37}footer{text-align:center;color:#bfb69d;padding:24px 8px}
 </div></header>
 <section class="card no-print"><h2>1. Cuéntanos cómo comen</h2>
 <div class="grid">
-<div><label>¿Para quién?</label><select id="tipo"><option>Cafetería escolar</option><option>Restaurante</option><option>Familia / casa</option><option>Gimnasio</option></select></div>
+<div><label>¿Para quién?</label><select id="tipo"><option>Cafetería escolar</option><option>Restaurante</option><option>Familia / casa</option><option>Gimnasio</option><option>Régimen personalizado Ejemplo</option></select></div>
 <div><label>Personas / porciones por comida</label><input id="personas" type="number" min="1" max="500" value="30"></div>
 <div><label>Presupuesto semana (MXN, Ejemplo)</label><input id="presupuesto" type="number" min="0" step="50" value="3500"></div>
 <div><label>Comidas al día</label><select id="comidas"><option value="1">1 comida</option><option value="2" selected>2 comidas</option><option value="3">3 comidas</option></select></div>
@@ -58,14 +59,43 @@ a{color:#d4af37}footer{text-align:center;color:#bfb69d;padding:24px 8px}
 <div><label>Primera comida (si ayunas)</label><input id="primeraComida" type="time" value="12:00"></div>
 </div>
 <fieldset id="supField" hidden><legend>Suplementos que quieres ver (solo información general)</legend><div class="checks" id="suplementos"></div><p class="small">Sin dosis ni recomendación personal. Quemagrasas y desinflamatorios no se recomiendan aquí: se consultan con profesional de salud.</p></fieldset>
-<div></div>
+
+<div id="nutriBox" hidden>
+<p class="privacidad"><b>Consulta de datos Ejemplo, no nutriólogo:</b> esta herramienta no tiene credencial profesional ni sustituye valoración médica/nutricional. Tus respuestas se procesan solo en este celular/navegador; no se envían ni se guardan en servidor. No escribas datos que no quieras compartir al imprimir o mandar el resumen.</p>
+<div class="pasos-consulta">
+<div class="paso"><h3><span class="num">1</span>Datos básicos</h3><div class="grid">
+<div><label>Edad (años)</label><input id="edad" type="number" min="10" max="100" placeholder="Ej. 32"></div>
+<div><label>Estatura (cm)</label><input id="estatura" type="number" min="120" max="230" placeholder="Ej. 170"></div>
+<div><label>Cintura (cm, opcional)</label><input id="cintura" type="number" min="40" max="200" placeholder="Ej. 86"></div>
+<div><label>Meta de peso (kg, opcional)</label><input id="pesoMeta" type="number" min="30" max="250" placeholder="Ej. 72"></div>
+</div><p class="small">Sexo, peso, actividad, objetivo, horarios y entrenamiento se toman de los campos de arriba.</p></div>
+<div class="paso"><h3><span class="num">2</span>Salud y medicamentos</h3>
+<fieldset><legend>Condiciones a considerar</legend><div class="checks" id="condiciones"></div></fieldset>
+<div class="grid">
+<div><label>Medicamentos / tratamientos (texto libre)</label><textarea id="medicamentos" placeholder="Ej. ninguno / metformina / levotiroxina"></textarea></div>
+<div><label>Intolerancias o síntomas con alimentos</label><textarea id="intolerancias" placeholder="Ej. lactosa, picante, reflujo con café"></textarea></div>
+<div><label>Digestión habitual</label><select id="digestion"><option>Normal</option><option>Estreñimiento frecuente</option><option>Reflujo / acidez</option><option>Gases / inflamación</option><option>Diarrea frecuente</option><option>Otra / no sé</option></select></div>
+<div><label>Historial de dietas</label><textarea id="historialDietas" placeholder="Ej. keto 2 meses, ayuno, rebote, ninguna"></textarea></div>
+</div></div>
+<div class="paso"><h3><span class="num">3</span>Hábitos, cocina y gustos</h3><div class="grid">
+<div><label>Agua al día (vasos aprox.)</label><input id="aguaVasos" type="number" min="0" max="30" value="6"></div>
+<div><label>Sueño promedio (horas)</label><input id="suenoHoras" type="number" min="3" max="14" step="0.5" value="7"></div>
+<div><label>Calidad de sueño</label><select id="suenoCalidad"><option>Buena</option><option>Regular</option><option>Mala / despierto mucho</option><option>Ronquido fuerte</option></select></div>
+<div><label>Tiempo para cocinar</label><select id="tiempoCocina"><option>10-20 min</option><option selected>20-40 min</option><option>40-60 min</option><option>Más de 60 min / meal prep</option></select></div>
+<div><label>Comidas fuera por semana</label><input id="comidasFuera" type="number" min="0" max="21" value="2"></div>
+<div><label>Alimentos que NO te gustan</label><textarea id="noGustos" placeholder="Ej. atún, lentejas, brócoli"></textarea></div>
+</div><p class="small">Presupuesto, equipo de cocina, alergias y gustos se toman de los campos generales. El régimen evita alergias marcadas y procura excluir tus “no gustos”.</p></div>
+</div>
+<button type="button" class="alt" id="borrarDatos" style="margin-top:12px">🧹 Borrar mis respuestas de esta pantalla</button>
+</div>
 <fieldset><legend>Alergias / evitar</legend><div class="checks" id="alergias"></div></fieldset>
 <fieldset><legend>Gustos</legend><div class="checks" id="gustos"></div></fieldset>
 <button id="generar">🍽️ Generar menú de la semana</button>
 <p class="small">Datos Ejemplo. No es nutrición médica ni precios en tiempo real de tienda.</p>
 </section>
 <section class="card" id="resultado" hidden>
-<h2>2. Tu menú de la semana <span class="badge">EJEMPLO</span></h2>
+<div id="consultaBox" hidden><h2>2. Resumen de consulta Ejemplo</h2><div id="alertasConsulta"></div><div class="metricas" id="metricas"></div><p class="note" id="formulaNota"></p><div id="notasConsulta"></div></div>
+<h2>Tu menú de la semana <span class="badge">EJEMPLO</span></h2>
 <p id="resumen" class="note"></p>
 <div class="grid" id="dias"></div>
 <div id="diaBox" hidden><h2>3. Tu día en orden <span class="badge">EJEMPLO</span></h2><p class="note" id="diaNota"></p><div class="timeline" id="timeline"></div><h3>Suplementos: información general, sin dosis</h3><div class="sup-grid" id="supInfo"></div></div>
@@ -105,8 +135,9 @@ const RECETAS=[
 const DIAS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
 const $=id=>document.getElementById(id);
 function checks(id,items){$(id).innerHTML=items.map(x=>`<label><input type="checkbox" value="${x}"> ${x}</label>`).join("")}
-checks("alergias",ALERGIAS);checks("gustos",GUSTOS);checks("suplementos",["Preentreno / cafeína","Creatina","Té","Proteína en polvo","Desinflamatorios","Quemagrasas"]);
-$("tipo").onchange=()=>{const g=$("tipo").value==="Gimnasio";$("gymBox").hidden=!g;$("supField").hidden=!g;};
+checks("alergias",ALERGIAS);checks("gustos",GUSTOS);checks("condiciones",["Ninguna conocida","Embarazo / lactancia","Diabetes / prediabetes","Enfermedad renal","Tiroides","Trastorno alimentario (TCA)","Hipertensión","Hígado graso / hígado","Colesterol / triglicéridos altos"]);checks("suplementos",["Preentreno / cafeína","Creatina","Té","Proteína en polvo","Desinflamatorios","Quemagrasas"]);
+$("tipo").onchange=()=>{const t=$("tipo").value,g=t==="Gimnasio"||t==="Régimen personalizado Ejemplo";$("gymBox").hidden=!g;$("supField").hidden=!g;$("nutriBox").hidden=t!=="Régimen personalizado Ejemplo";if(t==="Régimen personalizado Ejemplo"){$("personas").value=1;$("comidas").value="3";if(!$("presupuesto").value||+$("presupuesto").value>3000)$("presupuesto").value=1800;}};
+$("borrarDatos").onclick=()=>{document.querySelectorAll("#nutriBox input,#nutriBox textarea").forEach(x=>x.value="");document.querySelectorAll("#condiciones input").forEach(x=>x.checked=false);$("resultado").hidden=true;alert("Respuestas borradas de esta pantalla. No se enviaron a ningún servidor.");};
 function elegidos(id){return [...document.querySelectorAll("#"+id+" input:checked")].map(x=>x.value)}
 let textoLista="";
 function fmtCant(total,unidad){
@@ -224,10 +255,56 @@ function generarDia(){
  let txt=`\n\nTU DÍA EN ORDEN (Ejemplo)\n`+eventos.map(e=>`${horaFmt(e.m)} - ${e.titulo}: ${e.detalle}`).join("\n")+`\n\nSUPLEMENTOS INFORMACIÓN GENERAL (sin dosis ni recomendación)\n`+elegidosInfo.map(x=>`- ${x}: ${info[x]}`).join("\n")+`\nAdvertencia: cafeína, riñón, embarazo/lactancia, presión, diabetes y medicamentos: consultar profesional.`;
  return txt;
 }
+
+function esc(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function calculoConsulta(){
+ const edad=+$("edad").value||0, est=+$("estatura").value||0, peso=+$("peso").value||0, sexo=$("sexo").value, act=+$("actividad").value||1.6, obj=$("objetivo").value;
+ const condiciones=elegidos("condiciones").filter(x=>x!=="Ninguna conocida"), meds=$("medicamentos").value.trim(), intolerancias=$("intolerancias").value.trim(), digestion=$("digestion").value, historial=$("historialDietas").value.trim(), noGustos=$("noGustos").value.trim();
+ const agua=+$("aguaVasos").value||0, sueno=+$("suenoHoras").value||0, calidad=$("suenoCalidad").value, cintura=+$("cintura").value||0, pesoMeta=+$("pesoMeta").value||0;
+ const alertas=[];
+ if(!edad||!est||!peso)alertas.push("Faltan edad, estatura o peso: los cálculos quedan incompletos y solo sirven como Ejemplo general.");
+ if(edad&&edad<18)alertas.push("Menor de 18 años: régimen solo con profesional de salud/nutrición y adulto responsable.");
+ const derivar=condiciones.filter(x=>/Embarazo|Diabetes|renal|Tiroides|TCA|Hipertensión|Hígado/.test(x));
+ if(derivar.length)alertas.push("Derivar a profesional antes de aplicar déficit, ayuno o suplementos: "+derivar.join(", ")+".");
+ if(meds && !/^(ninguno|ninguna|no|n\/a)$/i.test(meds))alertas.push("Hay medicamentos/tratamientos registrados: revisar interacciones, horarios y ayuno con profesional; no ajustar dosis por esta demo.");
+ if(calidad==="Ronquido fuerte")alertas.push("Ronquido fuerte: valorar sueño/apnea con profesional, sobre todo si hay cansancio diurno.");
+ if(digestion==="Diarrea frecuente")alertas.push("Diarrea frecuente: no normalizarla con dieta; valoración médica si persiste, hay sangre, fiebre o pérdida de peso.");
+ let imc=0,tmb=0,tdee=0,kcal=0,prot=0,grasa=0,carbs=0,fibra=0,aguaMeta=0;
+ if(est&&peso)imc=peso/Math.pow(est/100,2);
+ if(edad&&est&&peso){tmb=Math.round(10*peso+6.25*est-5*edad+(sexo==="Hombre"?5:-161));tdee=Math.round(tmb*act);
+  let ajuste=obj==="Volumen"?250:obj==="Definición"?-400:0;
+  if(derivar.length||edad<18)ajuste=0;
+  kcal=Math.max(1200,Math.round((tdee+ajuste)/50)*50);
+  prot=Math.round(peso*(obj==="Definición"?2.0:obj==="Volumen"?1.8:1.6));
+  grasa=Math.round(kcal*0.27/9); carbs=Math.max(0,Math.round((kcal-prot*4-grasa*9)/4)); fibra=Math.round(kcal/1000*14); aguaMeta=Math.round(peso*35/250)*250;
+ }
+ if(imc&&(imc<18.5||imc>=35))alertas.push("IMC fuera de rango habitual: interpretación y meta deben individualizarse con profesional; el IMC no mide grasa ni salud completa.");
+ const notas=[];
+ notas.push(`Objetivo ${obj} Ejemplo · ${sexo} · actividad factor ${act} · entreno ${$("horaEntreno").value} · dormir ${$("dormir").value}.`);
+ if(pesoMeta&&peso)notas.push(`Meta de peso registrada: ${pesoMeta} kg (diferencia ${Math.abs(peso-pesoMeta).toFixed(1)} kg). Ritmo seguro y necesidad real se definen con profesional; aquí no se promete fecha.`);
+ if(cintura)notas.push(`Cintura registrada: ${cintura} cm. Úsala como seguimiento junto con peso, fotos, fuerza y cómo te queda la ropa.`);
+ notas.push(agua<6?`Agua registrada baja (${agua} vasos): sube gradual y reparte en el día; meta orientativa ${aguaMeta||"—"} ml/día Ejemplo, ajusta por calor/entreno y condición médica.`:`Agua registrada ${agua} vasos; meta orientativa ${aguaMeta||"—"} ml/día Ejemplo.`);
+ notas.push(sueno<7?`Sueño ${sueno} h (${calidad}): prioriza dormir; poco sueño aumenta hambre y baja rendimiento.`:`Sueño ${sueno} h (${calidad}): mantener horario estable ayuda al régimen.`);
+ if(digestion!=="Normal")notas.push(`Digestión: ${digestion}. Empieza con porciones moderadas, fibra gradual y registra qué alimento coincide con síntomas.`);
+ if(intolerancias)notas.push(`Intolerancias/síntomas a evitar o vigilar: ${intolerancias}.`);
+ if(noGustos)notas.push(`No gustos procurados fuera del menú: ${noGustos}.`);
+ if(historial)notas.push(`Historial de dietas: ${historial}. Evitar repetir restricciones que terminaron en rebote o malestar.`);
+ notas.push(`Cocina: ${$("tiempoCocina").value}; comidas fuera/semana: ${$("comidasFuera").value||0}; presupuesto y equipo según campos generales.`);
+ const metricas=[["IMC Ejemplo",imc?imc.toFixed(1):"—","peso ÷ estatura²"],["TMB Ejemplo",tmb?tmb+" kcal":"—","Mifflin-St Jeor"],["Gasto total TDEE",tdee?tdee+" kcal":"—","TMB × actividad"],["Meta energía",kcal?kcal+" kcal/día":"—",derivar.length||edad<18?"sin déficit por alerta":"ajuste según objetivo"],["Proteína",prot?prot+" g/día":"—","según peso/objetivo"],["Grasa",grasa?grasa+" g/día":"—","27% energía Ejemplo"],["Carbohidratos",carbs?carbs+" g/día":"—","resto de energía"],["Fibra / agua",fibra?fibra+" g · "+aguaMeta+" ml":"—","orientativo Ejemplo"]];
+ $("metricas").innerHTML=metricas.map(([a,b,c])=>`<div class="metrica"><span class="small">${a}</span><b>${b}</b><span class="small">${c}</span></div>`).join("");
+ $("alertasConsulta").innerHTML=alertas.length?`<p class="alerta-fuerte"><b>⚠️ Alertas / derivación:</b><br>${alertas.map(esc).join("<br>")}</p>`:`<p class="note">Sin alertas mayores registradas en este cuestionario. Aun así es Ejemplo educativo, no diagnóstico ni prescripción.</p>`;
+ $("formulaNota").textContent=`Cálculos transparentes Ejemplo: IMC = peso kg ÷ (estatura m)². TMB Mifflin-St Jeor = 10×peso + 6.25×estatura cm − 5×edad ${sexo==="Hombre"?"+ 5":"− 161"}. TDEE = TMB × ${act}. Meta = TDEE ${obj==="Volumen"?"+ 250":obj==="Definición"?"− 400":"sin ajuste"} kcal${derivar.length||edad<18?", anulado a mantenimiento por alerta":""}, redondeada. Macros Ejemplo: proteína por kg, grasa 27%, carbohidratos resto. Privacidad: respuestas solo en este navegador; no se enviaron ni guardaron en servidor.`;
+ $("notasConsulta").innerHTML="<h3>Notas del régimen personalizado Ejemplo</h3><ul>"+notas.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
+ $("consultaBox").hidden=false;
+ let txt=`\n\nRESUMEN CONSULTA EJEMPLO (sin credencial, no consejo médico)\nEdad ${edad||"—"} · Sexo ${sexo} · Estatura ${est||"—"} cm · Peso ${peso||"—"} kg · Cintura ${cintura||"—"} cm · Objetivo ${obj}\nIMC ${imc?imc.toFixed(1):"—"} · TMB ${tmb||"—"} kcal · TDEE ${tdee||"—"} kcal · Meta ${kcal||"—"} kcal/día · Proteína ${prot||"—"} g · Grasa ${grasa||"—"} g · Carbohidratos ${carbs||"—"} g · Fibra ${fibra||"—"} g · Agua orientativa ${aguaMeta||"—"} ml\nCondiciones: ${condiciones.join(", ")||"ninguna registrada"} · Medicamentos: ${meds||"no registrado"} · Intolerancias: ${intolerancias||"no registrado"} · Digestión: ${digestion} · Historial dietas: ${historial||"no registrado"}\nAgua ${agua} vasos · Sueño ${sueno} h (${calidad}) · Cocina ${$("tiempoCocina").value} · Comidas fuera/semana ${$("comidasFuera").value||0} · No gustos: ${noGustos||"ninguno"}\nAlertas: ${alertas.join(" | ")||"sin alertas mayores registradas"}\nNotas: ${notas.join(" ")}\nPrivacidad: datos procesados localmente en el navegador; no enviados ni guardados en servidor.`;
+ return {txt,kcal,prot,alertas};
+}
 $("generar").onclick=()=>{
  const personas=Math.max(1,+$("personas").value||1), presupuesto=+$("presupuesto").value||0,
  comidas=+$("comidas").value, alergias=elegidos("alergias"), gustos=elegidos("gustos"), equipo=$("equipo").value;
  let pool=RECETAS.filter(r=>!r.a.some(a=>alergias.includes(a)) && (equipo!=="basico"||r.e==="basico"));
+ const noGustosTxt=($("noGustos")?.value||"").toLowerCase().split(/[,;]/).map(x=>x.trim()).filter(x=>x.length>2);
+ if(noGustosTxt.length){const filtrado=pool.filter(r=>{const txt=(r.n+" "+r.ing.map(i=>i[0]).join(" ")).toLowerCase();return !noGustosTxt.some(x=>txt.includes(x));});if(filtrado.length>=3)pool=filtrado;}
  if(gustos.length){const pref=pool.filter(r=>r.g.some(g=>gustos.includes(g))); if(pref.length>=5)pool=pref;}
  const objetivo=presupuesto? presupuesto/(personas*comidas*7):999;
  let ordenadas=[...pool].sort((a,b)=>Math.abs(a.costo-objetivo)-Math.abs(b.costo-objetivo));
@@ -244,15 +321,17 @@ $("generar").onclick=()=>{
  $("lista").innerHTML=Object.keys(compras).sort().map(k=>{const [n,u]=k.split("|");
    return `<tr><td>${n}</td><td>${fmtCant(compras[k],u)}</td><td class="small">${[...uso[k]].slice(0,3).join(", ")}</td></tr>`}).join("");
  const dentro=presupuesto&&costoTotal<=presupuesto;
- let gymTxt="", rutinaTxt="", diaTxt="";
- if($("tipo").value==="Gimnasio"){const peso=+$("peso").value||75,act=+$("actividad").value,obj=$("objetivo").value;
+ let gymTxt="", rutinaTxt="", diaTxt="", consultaTxt="";
+ const esPersonal=$("tipo").value==="Gimnasio"||$("tipo").value==="Régimen personalizado Ejemplo";
+ if(esPersonal){const peso=+$("peso").value||75,act=+$("actividad").value,obj=$("objetivo").value;
   let kcalDia=Math.round(peso*24*act/50)*50; if(obj==="Volumen")kcalDia+=300; if(obj==="Definición")kcalDia-=400;
-  const protDia=Math.round(peso*(obj==="Definición"?2.0:1.8));
-  diaTxt=generarDia(); $("diaBox").hidden=false; rutinaTxt=generarRutina(); $("rutinaBox").hidden=false; gymTxt=` · Gimnasio ${obj} Ejemplo: meta aprox. ${kcalDia} kcal/día y ${protDia} g proteína/día (estimado Ejemplo, no consejo médico; consulta profesional de nutrición/salud)`;}
- if($("tipo").value!=="Gimnasio"){$("rutinaBox").hidden=true;$("diaBox").hidden=true;} $("resumen").textContent=`${$("tipo").value} · ${personas} porciones · ${comidas} comida(s)/día · 7 días`+(alergias.length?` · Sin: ${alergias.join(", ")}`:"")+(gustos.length?` · Gustos: ${gustos.join(", ")}`:"")+gymTxt;
+  let protDia=Math.round(peso*(obj==="Definición"?2.0:1.8));
+  if($("tipo").value==="Régimen personalizado Ejemplo"){const c=calculoConsulta();consultaTxt=c.txt;if(c.kcal)kcalDia=c.kcal;if(c.prot)protDia=c.prot;}else{$("consultaBox").hidden=true;}
+  diaTxt=generarDia(); $("diaBox").hidden=false; rutinaTxt=generarRutina(); $("rutinaBox").hidden=false; gymTxt=` · ${$("tipo").value} ${obj} Ejemplo: meta aprox. ${kcalDia} kcal/día y ${protDia} g proteína/día (estimado Ejemplo, no consejo médico; consulta profesional de nutrición/salud)`;}
+ if(!esPersonal){$("rutinaBox").hidden=true;$("diaBox").hidden=true;$("consultaBox").hidden=true;} $("resumen").textContent=`${$("tipo").value} · ${personas} porciones · ${comidas} comida(s)/día · 7 días`+(alergias.length?` · Sin: ${alergias.join(", ")}`:"")+(gustos.length?` · Gustos: ${gustos.join(", ")}`:"")+gymTxt;
  $("listaNota").textContent=`Lista para ${$("tienda").value}. Cantidades estimadas Ejemplo, redondea a empaques de tienda.`;
  $("costo").textContent=`Costo estimado Ejemplo: $${costoTotal.toLocaleString("es-MX")} MXN/semana`+(presupuesto?` · Presupuesto $${presupuesto.toLocaleString("es-MX")} · ${dentro?"dentro del presupuesto Ejemplo ✅":"arriba del presupuesto Ejemplo ⚠️ baja porciones o sube presupuesto"}`:"")+`. No es precio en tiempo real ni ahorro garantizado.`;
- textoLista=`MENÚ SEMANA EN UN TOQUE (Ejemplo)\n${$("resumen").textContent}`+diaTxt+rutinaTxt+`\nTienda: ${$("tienda").value}\n\nLISTA DE COMPRAS ESTIMADA\n`+Object.keys(compras).sort().map(k=>{const[n,u]=k.split("|");return `- ${n}: ${fmtCant(compras[k],u)}`}).join("\n")+`\n\n${$("costo").textContent}\nhttps://lnk.bio/torreSZStore`;
+ textoLista=`MENÚ SEMANA EN UN TOQUE (Ejemplo)\n${$("resumen").textContent}`+consultaTxt+diaTxt+rutinaTxt+`\nTienda: ${$("tienda").value}\n\nLISTA DE COMPRAS ESTIMADA\n`+Object.keys(compras).sort().map(k=>{const[n,u]=k.split("|");return `- ${n}: ${fmtCant(compras[k],u)}`}).join("\n")+`\n\n${$("costo").textContent}\nhttps://lnk.bio/torreSZStore`;
  $("resultado").hidden=false; $("resultado").scrollIntoView({behavior:"smooth"});
 };
 $("copiar").onclick=async()=>{await navigator.clipboard.writeText(textoLista);$("copiar").textContent="✅ Lista copiada";};
