@@ -26,6 +26,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px so
 a{color:#d4af37}footer{text-align:center;color:#bfb69d;padding:24px 8px}
 .ejercicio{border:1px solid #3a3320;border-radius:14px;padding:10px;margin-top:10px;background:#0d0d0d}.ejercicio svg{width:100%;height:auto;display:block;border-radius:10px;background:#17130a}.ejercicio h4{margin:8px 0 4px;color:#fff;font-size:17px}.pasos{margin:6px 0;padding-left:20px;color:#e8dfc4}.pasos li{margin:3px 0}.musculos{color:#d4af37;font-weight:700}.errores{color:#ffb3a7}.etiqueta{display:inline-block;border:1px solid #d4af37;color:#d4af37;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800}
 @media print{body{background:#fff;color:#000}.card,header{border-color:#999;background:#fff}button,.no-print{display:none}.day{background:#fff}}
+.timeline{position:relative;margin:14px 0 4px;padding-left:26px}.timeline:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:3px;background:linear-gradient(#d4af37,#6b5510);border-radius:99px}.evento{position:relative;background:#101010;border:1px solid #333;border-radius:14px;padding:12px;margin:10px 0}.evento:before{content:"";position:absolute;left:-24px;top:16px;width:13px;height:13px;border-radius:50%;background:#d4af37;border:3px solid #0b0b0d}.evento .hora{color:#d4af37;font-weight:900;font-size:18px}.evento h4{margin:2px 0 4px;font-size:17px}.alerta{border-color:#8a4b2a;background:#1d120b}.sup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.sup{border:1px solid #3a3320;border-radius:14px;padding:12px;background:#0d0d0d}.sup h4{margin:0 0 6px;color:#d4af37}
+@media print{.evento,.sup{background:#fff}}
 </style></head><body><div class="wrap">
 <header><div class="shield">SZS</div><div>
 <span class="badge">EJEMPLO · EXTRA · PRECIO POR DEFINIR</span>
@@ -47,7 +49,16 @@ a{color:#d4af37}footer{text-align:center;color:#bfb69d;padding:24px 8px}
 <div><label>Objetivo gimnasio (Ejemplo)</label><select id="objetivo"><option>Volumen</option><option>Definición</option><option>Mantenimiento</option></select></div>
 <div><label>Peso kg (opcional)</label><input id="peso" type="number" min="30" max="250" placeholder="Ej. 75"></div>
 <div><label>Actividad</label><select id="actividad"><option value="1.4">Ligera</option><option value="1.6" selected>Moderada</option><option value="1.8">Intensa</option></select></div>
-</div></div>
+<div><label>Hora despertar</label><input id="despertar" type="time" value="06:00"></div>
+<div><label>Hora dormir</label><input id="dormir" type="time" value="22:30"></div>
+<div><label>Hora entrenamiento</label><input id="horaEntreno" type="time" value="18:00"></div>
+<div><label>Cardio</label><select id="cardio"><option value="ninguno">Sin cardio ese día</option><option value="caminar">Caminar suave</option><option value="trotar" selected>Trotar suave</option><option value="correr">Correr</option></select></div>
+<div><label>Hora cardio</label><input id="horaCardio" type="time" value="06:30"></div>
+<div><label>Ayuno (opcional, Ejemplo)</label><select id="ayuno"><option value="no">Sin ayuno</option><option value="12">Ayuno 12 h Ejemplo</option><option value="14">Ayuno 14 h Ejemplo</option><option value="16">Ayuno 16 h Ejemplo</option></select></div>
+<div><label>Primera comida (si ayunas)</label><input id="primeraComida" type="time" value="12:00"></div>
+</div>
+<fieldset id="supField" hidden><legend>Suplementos que quieres ver (solo información general)</legend><div class="checks" id="suplementos"></div><p class="small">Sin dosis ni recomendación personal. Quemagrasas y desinflamatorios no se recomiendan aquí: se consultan con profesional de salud.</p></fieldset>
+<div></div>
 <fieldset><legend>Alergias / evitar</legend><div class="checks" id="alergias"></div></fieldset>
 <fieldset><legend>Gustos</legend><div class="checks" id="gustos"></div></fieldset>
 <button id="generar">🍽️ Generar menú de la semana</button>
@@ -57,8 +68,9 @@ a{color:#d4af37}footer{text-align:center;color:#bfb69d;padding:24px 8px}
 <h2>2. Tu menú de la semana <span class="badge">EJEMPLO</span></h2>
 <p id="resumen" class="note"></p>
 <div class="grid" id="dias"></div>
-<div id="rutinaBox" hidden><h2>3. Rutina lunes a viernes <span class="badge">EJEMPLO</span></h2><p class="note" id="rutinaNota"></p><div class="grid" id="rutina"></div></div>
-<h2>4. Lista de compras estimada</h2>
+<div id="diaBox" hidden><h2>3. Tu día en orden <span class="badge">EJEMPLO</span></h2><p class="note" id="diaNota"></p><div class="timeline" id="timeline"></div><h3>Suplementos: información general, sin dosis</h3><div class="sup-grid" id="supInfo"></div></div>
+<div id="rutinaBox" hidden><h2>4. Rutina lunes a viernes <span class="badge">EJEMPLO</span></h2><p class="note" id="rutinaNota"></p><div class="grid" id="rutina"></div></div>
+<h2>5. Lista de compras estimada</h2>
 <p class="small" id="listaNota"></p>
 <table><thead><tr><th>Producto</th><th>Cantidad estimada</th><th>Uso</th></tr></thead><tbody id="lista"></tbody></table>
 <p id="costo" class="note"></p>
@@ -93,8 +105,8 @@ const RECETAS=[
 const DIAS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
 const $=id=>document.getElementById(id);
 function checks(id,items){$(id).innerHTML=items.map(x=>`<label><input type="checkbox" value="${x}"> ${x}</label>`).join("")}
-checks("alergias",ALERGIAS);checks("gustos",GUSTOS);
-$("tipo").onchange=()=>{$("gymBox").hidden=$("tipo").value!=="Gimnasio";};
+checks("alergias",ALERGIAS);checks("gustos",GUSTOS);checks("suplementos",["Preentreno / cafeína","Creatina","Té","Proteína en polvo","Desinflamatorios","Quemagrasas"]);
+$("tipo").onchange=()=>{const g=$("tipo").value==="Gimnasio";$("gymBox").hidden=!g;$("supField").hidden=!g;};
 function elegidos(id){return [...document.querySelectorAll("#"+id+" input:checked")].map(x=>x.value)}
 let textoLista="";
 function fmtCant(total,unidad){
@@ -168,6 +180,50 @@ function generarRutina(){
  txt+=`\nSábado/domingo: descanso o caminata suave. No es consejo médico ni de entrenador.`;
  return txt;
 }
+
+function mins(h){const[a,b]=(h||"00:00").split(":").map(Number);return a*60+b}
+function horaFmt(m){m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}
+function generarDia(){
+ const desp=mins($("despertar").value), dorm=mins($("dormir").value), ent=mins($("horaEntreno").value), cardio=$("cardio").value, hCardio=mins($("horaCardio").value), ayuno=$("ayuno").value, primera=mins($("primeraComida").value), sup=elegidos("suplementos"), obj=$("objetivo").value;
+ const eventos=[];
+ const add=(m,icono,titulo,detalle,alerta=false)=>eventos.push({m,icono,titulo,detalle,alerta});
+ add(desp,"🌅","Despertar + agua","Luz del día si puedes y un vaso de agua. Si tomas té o café, que no reemplace desayuno si no ayunas.");
+ if(ayuno!=="no"){
+   add(desp+15,"⏳",`Ayuno ${ayuno} h Ejemplo en curso`,`Sin calorías hasta tu primera comida (${horaFmt(primera)}). Agua sí. Si te mareas, te duele la cabeza o tomas medicamentos, rompe el ayuno y consulta profesional.`,true);
+   if(sup.includes("Té"))add(desp+30,"🍵","Té sin azúcar (opcional)","Información general: puede caer mal en ayunas o con reflujo; cafeína cerca de dormir afecta el sueño.");
+   add(primera,"🍽️","Primera comida + bebida","Rompe ayuno con comida completa del menú: proteína + verdura + carbohidrato, y agua. Evita empezar solo con azúcar o quemagrasas.");
+ }else{
+   add(desp+45,"🍳","Primera comida / desayuno","Comida del menú con proteína y agua. Si incluyes té, tómalo como bebida, no como sustituto de comida.");
+   if(sup.includes("Té"))add(desp+60,"🍵","Té (opcional)","Información general: vigila cafeína total del día y reflujo; evita tarde/noche si duermes mal.");
+ }
+ if(cardio!=="ninguno"){
+   const detalle=cardio==="caminar"?"Caminata suave Ejemplo 20-40 min, ritmo que te deje hablar.":cardio==="trotar"?"Trote suave Ejemplo 15-30 min, empieza caminando. Si ayunas y te sientes mal, paras.":"Correr Ejemplo solo si ya tienes condición; calienta caminando y no lo pongas pegado a pierna pesada.";
+   add(hCardio,"🏃",cardio==="caminar"?"Caminar":cardio==="trotar"?"Trotar":"Correr",detalle+" Agua antes/después según sed y calor.");
+ }
+ add(Math.max(desp+180,ent-240),"💧","Agua durante el día","Toma agua repartida, no de golpe. En calor o entreno largo, electrolitos pueden ser tema a consultar; no se indica dosis aquí.");
+ add(ent-120,"🥗","Comida previa al entreno","Comida del menú 1-3 h antes según tu digestión: proteína + carbohidrato, grasa/fibra moderada si te cae pesado.");
+ if(sup.includes("Preentreno / cafeína"))add(ent-40,"⚡","Preentreno / cafeína: solo información","No se recomienda ni se da dosis. Puede subir presión, ansiedad, reflujo e insomnio; evita si hay embarazo, hipertensión, arritmia, ansiedad o medicamentos estimulantes. Consulta profesional.",true);
+ add(ent,"🏋️","Entrenamiento",`${$("lugar").value==="casa"?"En casa":"En gimnasio"} · rutina del día. Calentamiento 5-8 min y agua a la mano.`);
+ add(ent+75,"🍗","Comida después de entrenar","Comida completa del menú con proteína. La proteína en polvo, si la usas, es solo una forma práctica de completar proteína; no es obligatoria.");
+ if(sup.includes("Proteína en polvo"))add(ent+80,"🥤","Proteína en polvo: información general","Útil si no llegas a tu proteína con comida. Revisa alergias (leche/soya), azúcar añadida y riñón: si hay enfermedad renal, consulta profesional antes.");
+ if(sup.includes("Creatina"))add(ent+85,"🧪","Creatina: información general","No se da dosis. Suele tomarse a cualquier hora con agua/comida según etiqueta y criterio profesional. Precaución especial si hay enfermedad renal, embarazo o medicamentos; no mezclar por moda.");
+ add(dorm-120,"🌙","Bajar revoluciones","Última comida ligera si te falta, pantallas con menos brillo y nada de cafeína/preentreno. Prepara ropa y lista de mañana.");
+ add(dorm,"😴","Dormir","Meta Ejemplo 7-9 h. El sueño manda en hambre, rendimiento y recuperación; si roncas fuerte o despiertas ahogado, consulta profesional.");
+ eventos.sort((a,b)=>a.m-b.m);
+ $("timeline").innerHTML=eventos.map(e=>`<div class="evento${e.alerta?" alerta":""}"><div class="hora">${horaFmt(e.m)}</div><h4>${e.icono} ${e.titulo}</h4><div class="small">${e.detalle}</div></div>`).join("");
+ const info={
+  "Preentreno / cafeína":"Información general: estimulante. Riesgos: presión, palpitaciones, ansiedad, reflujo e insomnio. No se recomienda aquí ni se da dosis.",
+  "Creatina":"Información general: suplemento estudiado para fuerza, pero sin dosis en esta demo. Precaución renal, embarazo y medicamentos; etiqueta y profesional mandan.",
+  "Té":"Bebida con cafeína variable. Puede afectar sueño/reflujo y absorción de hierro si va pegado a comidas; no es quemagrasa milagroso.",
+  "Proteína en polvo":"Alimento práctico para completar proteína. No obligatoria si comes suficiente; revisa alergias, azúcar y salud renal.",
+  "Desinflamatorios":"NO se recomiendan en esta demo. Pueden dañar estómago, riñón, presión y chocar con medicamentos; dolor/inflamación se valora con profesional de salud.",
+  "Quemagrasas":"NO se recomiendan en esta demo. Muchos traen estimulantes y riesgos cardiovasculares; el déficit, sueño, proteína y actividad mandan. Consulta profesional."};
+ const elegidosInfo=sup.length?sup:["Té","Proteína en polvo"];
+ $("supInfo").innerHTML=elegidosInfo.map(x=>`<div class="sup"><h4>${x}</h4><div class="small">${info[x]}</div></div>`).join("")+`<div class="sup"><h4>⚠️ Advertencias</h4><div class="small">Cafeína, riñón, embarazo/lactancia, presión, diabetes y medicamentos cambian todo. Esta línea de tiempo es Ejemplo educativo, no consejo médico, nutricional ni de entrenador.</div></div>`;
+ $("diaNota").textContent=`${obj} Ejemplo · despiertas ${horaFmt(desp)}, entrenas ${horaFmt(ent)}, duermes ${horaFmt(dorm)}${ayuno!=="no"?` · ayuno ${ayuno} h Ejemplo, primera comida ${horaFmt(primera)}`:" · sin ayuno"}. Ajusta horas a tu vida real; suplementos solo información general, sin dosis.`;
+ let txt=`\n\nTU DÍA EN ORDEN (Ejemplo)\n`+eventos.map(e=>`${horaFmt(e.m)} - ${e.titulo}: ${e.detalle}`).join("\n")+`\n\nSUPLEMENTOS INFORMACIÓN GENERAL (sin dosis ni recomendación)\n`+elegidosInfo.map(x=>`- ${x}: ${info[x]}`).join("\n")+`\nAdvertencia: cafeína, riñón, embarazo/lactancia, presión, diabetes y medicamentos: consultar profesional.`;
+ return txt;
+}
 $("generar").onclick=()=>{
  const personas=Math.max(1,+$("personas").value||1), presupuesto=+$("presupuesto").value||0,
  comidas=+$("comidas").value, alergias=elegidos("alergias"), gustos=elegidos("gustos"), equipo=$("equipo").value;
@@ -188,15 +244,15 @@ $("generar").onclick=()=>{
  $("lista").innerHTML=Object.keys(compras).sort().map(k=>{const [n,u]=k.split("|");
    return `<tr><td>${n}</td><td>${fmtCant(compras[k],u)}</td><td class="small">${[...uso[k]].slice(0,3).join(", ")}</td></tr>`}).join("");
  const dentro=presupuesto&&costoTotal<=presupuesto;
- let gymTxt="", rutinaTxt="";
+ let gymTxt="", rutinaTxt="", diaTxt="";
  if($("tipo").value==="Gimnasio"){const peso=+$("peso").value||75,act=+$("actividad").value,obj=$("objetivo").value;
   let kcalDia=Math.round(peso*24*act/50)*50; if(obj==="Volumen")kcalDia+=300; if(obj==="Definición")kcalDia-=400;
   const protDia=Math.round(peso*(obj==="Definición"?2.0:1.8));
-  rutinaTxt=generarRutina(); $("rutinaBox").hidden=false; gymTxt=` · Gimnasio ${obj} Ejemplo: meta aprox. ${kcalDia} kcal/día y ${protDia} g proteína/día (estimado Ejemplo, no consejo médico; consulta profesional de nutrición/salud)`;}
- if($("tipo").value!=="Gimnasio"){$("rutinaBox").hidden=true;} $("resumen").textContent=`${$("tipo").value} · ${personas} porciones · ${comidas} comida(s)/día · 7 días`+(alergias.length?` · Sin: ${alergias.join(", ")}`:"")+(gustos.length?` · Gustos: ${gustos.join(", ")}`:"")+gymTxt;
+  diaTxt=generarDia(); $("diaBox").hidden=false; rutinaTxt=generarRutina(); $("rutinaBox").hidden=false; gymTxt=` · Gimnasio ${obj} Ejemplo: meta aprox. ${kcalDia} kcal/día y ${protDia} g proteína/día (estimado Ejemplo, no consejo médico; consulta profesional de nutrición/salud)`;}
+ if($("tipo").value!=="Gimnasio"){$("rutinaBox").hidden=true;$("diaBox").hidden=true;} $("resumen").textContent=`${$("tipo").value} · ${personas} porciones · ${comidas} comida(s)/día · 7 días`+(alergias.length?` · Sin: ${alergias.join(", ")}`:"")+(gustos.length?` · Gustos: ${gustos.join(", ")}`:"")+gymTxt;
  $("listaNota").textContent=`Lista para ${$("tienda").value}. Cantidades estimadas Ejemplo, redondea a empaques de tienda.`;
  $("costo").textContent=`Costo estimado Ejemplo: $${costoTotal.toLocaleString("es-MX")} MXN/semana`+(presupuesto?` · Presupuesto $${presupuesto.toLocaleString("es-MX")} · ${dentro?"dentro del presupuesto Ejemplo ✅":"arriba del presupuesto Ejemplo ⚠️ baja porciones o sube presupuesto"}`:"")+`. No es precio en tiempo real ni ahorro garantizado.`;
- textoLista=`MENÚ SEMANA EN UN TOQUE (Ejemplo)\n${$("resumen").textContent}`+rutinaTxt+`\nTienda: ${$("tienda").value}\n\nLISTA DE COMPRAS ESTIMADA\n`+Object.keys(compras).sort().map(k=>{const[n,u]=k.split("|");return `- ${n}: ${fmtCant(compras[k],u)}`}).join("\n")+`\n\n${$("costo").textContent}\nhttps://lnk.bio/torreSZStore`;
+ textoLista=`MENÚ SEMANA EN UN TOQUE (Ejemplo)\n${$("resumen").textContent}`+diaTxt+rutinaTxt+`\nTienda: ${$("tienda").value}\n\nLISTA DE COMPRAS ESTIMADA\n`+Object.keys(compras).sort().map(k=>{const[n,u]=k.split("|");return `- ${n}: ${fmtCant(compras[k],u)}`}).join("\n")+`\n\n${$("costo").textContent}\nhttps://lnk.bio/torreSZStore`;
  $("resultado").hidden=false; $("resultado").scrollIntoView({behavior:"smooth"});
 };
 $("copiar").onclick=async()=>{await navigator.clipboard.writeText(textoLista);$("copiar").textContent="✅ Lista copiada";};
