@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menú Semana en un Toque · TorreSZStore</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0b0d;color:#f5efe0}
+.wrap{max-width:980px;margin:auto;padding:18px}
+header{display:flex;gap:14px;align-items:center;padding:18px;border:1px solid #c9a227;border-radius:18px;background:linear-gradient(135deg,#17130a,#050505)}
+.shield{width:58px;height:58px;flex:0 0 58px;border:3px solid #d4af37;border-radius:12px 12px 26px 26px;display:grid;place-items:center;color:#d4af37;font-weight:900;font-size:20px;background:#000}
+h1{margin:0;font-size:clamp(24px,5vw,40px)}h1 span{color:#d4af37}.sub{color:#cfc7ae;margin-top:4px}
+.badge{display:inline-block;background:#d4af37;color:#000;font-weight:800;border-radius:999px;padding:3px 10px;font-size:12px}
+.card{background:#151515;border:1px solid #333;border-radius:16px;padding:16px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{font-size:13px;color:#cfc7ae;display:block;margin-bottom:5px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#0d0d0d;color:#fff;font-size:16px}
+fieldset{border:1px solid #333;border-radius:12px;margin:12px 0}legend{color:#d4af37;font-weight:700;padding:0 6px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}.checks label{display:flex;gap:6px;align-items:center;background:#0d0d0d;border:1px solid #333;padding:8px 10px;border-radius:999px;color:#f5efe0}
+.checks input{width:auto}
+button{background:#d4af37;color:#000;border:0;border-radius:12px;padding:14px 18px;font-weight:900;font-size:16px;cursor:pointer;width:100%}
+button.alt{background:#222;color:#f5efe0;border:1px solid #d4af37}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.day{border:1px solid #333;border-radius:14px;padding:14px;background:#101010}.day h3{margin:0 0 8px;color:#d4af37}
+.meal{padding:8px 0;border-top:1px dashed #333}.meal b{display:block}.small{color:#bfb69d;font-size:13px}
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #2c2c2c;text-align:left}th{color:#d4af37}
+.note{background:#1d180b;border-left:4px solid #d4af37;padding:12px;border-radius:8px;color:#e8dfc4}
+a{color:#d4af37}footer{text-align:center;color:#bfb69d;padding:24px 8px}
+@media print{body{background:#fff;color:#000}.card,header{border-color:#999;background:#fff}button,.no-print{display:none}.day{background:#fff}}
+</style></head><body><div class="wrap">
+<header><div class="shield">SZS</div><div>
+<span class="badge">EJEMPLO · EXTRA · PRECIO POR DEFINIR</span>
+<h1>Menú Semana <span>en un Toque</span></h1>
+<div class="sub">TorreSZStore · Para cafetería escolar o restaurante: menú de la semana + lista de compras en minutos.</div>
+</div></header>
+<section class="card no-print"><h2>1. Cuéntanos cómo comen</h2>
+<div class="grid">
+<div><label>¿Para quién?</label><select id="tipo"><option>Cafetería escolar</option><option>Restaurante</option><option>Familia / casa</option><option>Gimnasio</option></select></div>
+<div><label>Personas / porciones por comida</label><input id="personas" type="number" min="1" max="500" value="30"></div>
+<div><label>Presupuesto semana (MXN, Ejemplo)</label><input id="presupuesto" type="number" min="0" step="50" value="3500"></div>
+<div><label>Comidas al día</label><select id="comidas"><option value="1">1 comida</option><option value="2" selected>2 comidas</option><option value="3">3 comidas</option></select></div>
+<div><label>Tienda para lista (Ejemplo)</label><select id="tienda"><option>Soriana Ejemplo</option><option>Mercado local Ejemplo</option><option>Mayoreo Ejemplo</option></select></div>
+<div><label>Equipo en cocina</label><select id="equipo"><option value="basico">Básico: estufa y sartén</option><option value="horno">Con horno</option><option value="completa">Cocina completa</option></select></div>
+<div id="gymBox" hidden>
+<div><label>Objetivo gimnasio (Ejemplo)</label><select id="objetivo"><option>Volumen</option><option>Definición</option><option>Mantenimiento</option></select></div>
+<div><label>Peso kg (opcional)</label><input id="peso" type="number" min="30" max="250" placeholder="Ej. 75"></div>
+<div><label>Actividad</label><select id="actividad"><option value="1.4">Ligera</option><option value="1.6" selected>Moderada</option><option value="1.8">Intensa</option></select></div>
+</div></div>
+<fieldset><legend>Alergias / evitar</legend><div class="checks" id="alergias"></div></fieldset>
+<fieldset><legend>Gustos</legend><div class="checks" id="gustos"></div></fieldset>
+<button id="generar">🍽️ Generar menú de la semana</button>
+<p class="small">Datos Ejemplo. No es nutrición médica ni precios en tiempo real de tienda.</p>
+</section>
+<section class="card" id="resultado" hidden>
+<h2>2. Tu menú de la semana <span class="badge">EJEMPLO</span></h2>
+<p id="resumen" class="note"></p>
+<div class="grid" id="dias"></div>
+<h2>3. Lista de compras estimada</h2>
+<p class="small" id="listaNota"></p>
+<table><thead><tr><th>Producto</th><th>Cantidad estimada</th><th>Uso</th></tr></thead><tbody id="lista"></tbody></table>
+<p id="costo" class="note"></p>
+<div class="row no-print" style="margin-top:12px">
+<button class="alt" id="copiar">📋 Copiar lista</button>
+<button class="alt" id="whats">🟢 Mandar por WhatsApp</button>
+<button class="alt" id="descargar">⬇️ Descargar .txt</button>
+<button class="alt" onclick="window.print()">🖨️ Imprimir</button>
+</div></section>
+<footer>TorreSZStore · Tu Negocio en un Toque<br><a href="https://lnk.bio/torreSZStore">https://lnk.bio/torreSZStore</a></footer>
+</div>
+<script>
+const ALERGIAS=["Leche","Huevo","Gluten/trigo","Nuez/cacahuate","Mariscos","Soya"];
+const GUSTOS=["Mexicano","Pollo","Res","Vegetariano","Sopas","Tacos","Pasta","Ensaladas"];
+const RECETAS=[
+{n:"Sopa de lentejas con verduras",g:["Sopas","Vegetariano","Mexicano"],a:[],e:"basico",prot:14,kcal:420,costo:18,ing:[["Lenteja",60,"g"],["Zanahoria",50,"g"],["Cebolla",30,"g"],["Jitomate",80,"g"]],pasos:"Cocer lenteja, sofreír verdura, juntar y sazonar."},
+{n:"Tacos de pollo guisado",g:["Mexicano","Tacos","Pollo"],a:[],e:"basico",prot:32,kcal:520,costo:32,ing:[["Pollo",110,"g"],["Tortilla maíz",3,"pza"],["Cebolla",25,"g"],["Lechuga",40,"g"]],pasos:"Guisar pollo deshebrado, calentar tortillas y servir con lechuga."},
+{n:"Arroz con pollo y verduras",g:["Pollo","Mexicano"],a:[],e:"basico",prot:30,kcal:560,costo:30,ing:[["Pollo",100,"g"],["Arroz",70,"g"],["Zanahoria",40,"g"],["Chícharo",30,"g"]],pasos:"Dorar pollo, agregar arroz y agua, cocer tapado."},
+{n:"Pasta con salsa de jitomate",g:["Pasta","Vegetariano"],a:["Gluten/trigo","Leche"],e:"basico",prot:12,kcal:540,costo:22,ing:[["Pasta",90,"g"],["Jitomate",120,"g"],["Cebolla",25,"g"],["Queso rallado",15,"g"]],pasos:"Cocer pasta, licuar salsa, hervir y mezclar."},
+{n:"Ensalada de atún con verduras",g:["Ensaladas"],a:["Huevo"],e:"basico",prot:28,kcal:430,costo:34,ing:[["Atún lata",60,"g"],["Papa",90,"g"],["Zanahoria",40,"g"],["Lechuga",50,"g"]],pasos:"Cocer papa y zanahoria, mezclar con atún y servir frío."},
+{n:"Picadillo de res con papa",g:["Res","Mexicano"],a:[],e:"basico",prot:30,kcal:580,costo:38,ing:[["Carne molida res",100,"g"],["Papa",100,"g"],["Jitomate",80,"g"],["Cebolla",25,"g"]],pasos:"Dorar carne, agregar papa y salsa, cocer hasta suavizar."},
+{n:"Frijoles charros con arroz",g:["Mexicano","Vegetariano","Sopas"],a:[],e:"basico",prot:16,kcal:520,costo:20,ing:[["Frijol",70,"g"],["Arroz",60,"g"],["Jitomate",70,"g"],["Cebolla",25,"g"]],pasos:"Cocer frijol, guisar con jitomate y servir con arroz."},
+{n:"Quesadillas de queso con ensalada",g:["Mexicano","Vegetariano","Ensaladas"],a:["Leche","Gluten/trigo"],e:"basico",prot:18,kcal:560,costo:26,ing:[["Tortilla harina",2,"pza"],["Queso",60,"g"],["Lechuga",50,"g"],["Jitomate",50,"g"]],pasos:"Derretir queso en tortilla y acompañar con ensalada."},
+{n:"Pollo al horno con papas",g:["Pollo"],a:[],e:"horno",prot:38,kcal:620,costo:36,ing:[["Pollo",140,"g"],["Papa",120,"g"],["Cebolla",30,"g"]],pasos:"Sazonar, hornear con papas hasta dorar."},
+{n:"Sopa de verduras con pasta",g:["Sopas","Vegetariano","Pasta"],a:["Gluten/trigo"],e:"basico",prot:10,kcal:410,costo:19,ing:[["Pasta",50,"g"],["Zanahoria",50,"g"],["Papa",70,"g"],["Calabaza",60,"g"]],pasos:"Hervir verduras, agregar pasta y sazonar."},
+{n:"Tinga de pollo",g:["Mexicano","Tacos","Pollo"],a:[],e:"basico",prot:31,kcal:510,costo:31,ing:[["Pollo",110,"g"],["Cebolla",60,"g"],["Jitomate",90,"g"],["Tostada",2,"pza"]],pasos:"Guisar cebolla con salsa, agregar pollo deshebrado, servir en tostada."},
+{n:"Ensalada de pollo",g:["Ensaladas","Pollo"],a:["Huevo"],e:"basico",prot:30,kcal:420,costo:33,ing:[["Pollo",90,"g"],["Lechuga",70,"g"],["Jitomate",60,"g"],["Zanahoria",40,"g"]],pasos:"Cocer y deshebrar pollo, mezclar con verdura fresca."},
+{n:"Albóndigas en salsa",g:["Res","Mexicano"],a:["Huevo","Gluten/trigo"],e:"basico",prot:32,kcal:590,costo:39,ing:[["Carne molida res",110,"g"],["Jitomate",100,"g"],["Arroz",40,"g"],["Cebolla",25,"g"]],pasos:"Formar albóndigas, cocer en salsa de jitomate."},
+{n:"Chilaquiles con pollo",g:["Mexicano","Pollo"],a:["Leche"],e:"basico",prot:26,kcal:570,costo:29,ing:[["Totopos",70,"g"],["Pollo",70,"g"],["Jitomate",90,"g"],["Queso",20,"g"]],pasos:"Hervir salsa, bañar totopos, coronar con pollo y queso."},
+{n:"Crema de calabaza",g:["Sopas","Vegetariano"],a:["Leche"],e:"basico",prot:8,kcal:330,costo:21,ing:[["Calabaza",150,"g"],["Leche",80,"ml"],["Cebolla",25,"g"]],pasos:"Cocer calabaza, licuar con leche y calentar sin hervir fuerte."}
+];
+const DIAS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+const $=id=>document.getElementById(id);
+function checks(id,items){$(id).innerHTML=items.map(x=>`<label><input type="checkbox" value="${x}"> ${x}</label>`).join("")}
+checks("alergias",ALERGIAS);checks("gustos",GUSTOS);
+$("tipo").onchange=()=>{$("gymBox").hidden=$("tipo").value!=="Gimnasio";};
+function elegidos(id){return [...document.querySelectorAll("#"+id+" input:checked")].map(x=>x.value)}
+let textoLista="";
+function fmtCant(total,unidad){
+ if(unidad==="pza")return Math.ceil(total)+" pza";
+ if(total>=1000)return (total/1000).toFixed(2).replace(/\.?0+$/,"")+" "+(unidad==="ml"?"L":"kg");
+ return Math.round(total)+" "+unidad;
+}
+$("generar").onclick=()=>{
+ const personas=Math.max(1,+$("personas").value||1), presupuesto=+$("presupuesto").value||0,
+ comidas=+$("comidas").value, alergias=elegidos("alergias"), gustos=elegidos("gustos"), equipo=$("equipo").value;
+ let pool=RECETAS.filter(r=>!r.a.some(a=>alergias.includes(a)) && (equipo!=="basico"||r.e==="basico"));
+ if(gustos.length){const pref=pool.filter(r=>r.g.some(g=>gustos.includes(g))); if(pref.length>=5)pool=pref;}
+ const objetivo=presupuesto? presupuesto/(personas*comidas*7):999;
+ let ordenadas=[...pool].sort((a,b)=>Math.abs(a.costo-objetivo)-Math.abs(b.costo-objetivo));
+ if(ordenadas.length<3)ordenadas=pool;
+ const compras={}, uso={}; let costoTotal=0, idx=0, html="";
+ for(const dia of DIAS){ html+=`<div class="day"><h3>${dia}</h3>`;
+  for(let c=0;c<comidas;c++){ const r=ordenadas[idx++%ordenadas.length];
+   costoTotal+=r.costo*personas;
+   const ing=r.ing.map(([n,cant,u])=>`${n} ${fmtCant(cant*personas,u)}`).join(" · ");
+   html+=`<div class="meal"><b>${["Comida","Segunda comida","Tercera comida"][c]}: ${r.n}</b><span class="small">${personas} porciones · costo Ejemplo $${r.costo}/porción · proteína est. ${r.prot} g · ${r.kcal} kcal Ejemplo<br>${ing}<br>${r.pasos}</span></div>`;
+   for(const [n,cant,u] of r.ing){ const k=n+"|"+u; compras[k]=(compras[k]||0)+cant*personas; uso[k]=uso[k]||new Set(); uso[k].add(r.n); }
+  } html+="</div>"; }
+ $("dias").innerHTML=html;
+ $("lista").innerHTML=Object.keys(compras).sort().map(k=>{const [n,u]=k.split("|");
+   return `<tr><td>${n}</td><td>${fmtCant(compras[k],u)}</td><td class="small">${[...uso[k]].slice(0,3).join(", ")}</td></tr>`}).join("");
+ const dentro=presupuesto&&costoTotal<=presupuesto;
+ let gymTxt="";
+ if($("tipo").value==="Gimnasio"){const peso=+$("peso").value||75,act=+$("actividad").value,obj=$("objetivo").value;
+  let kcalDia=Math.round(peso*24*act/50)*50; if(obj==="Volumen")kcalDia+=300; if(obj==="Definición")kcalDia-=400;
+  const protDia=Math.round(peso*(obj==="Definición"?2.0:1.8));
+  gymTxt=` · Gimnasio ${obj} Ejemplo: meta aprox. ${kcalDia} kcal/día y ${protDia} g proteína/día (estimado Ejemplo, no consejo médico; consulta profesional de nutrición/salud)`;}
+ $("resumen").textContent=`${$("tipo").value} · ${personas} porciones · ${comidas} comida(s)/día · 7 días`+(alergias.length?` · Sin: ${alergias.join(", ")}`:"")+(gustos.length?` · Gustos: ${gustos.join(", ")}`:"")+gymTxt;
+ $("listaNota").textContent=`Lista para ${$("tienda").value}. Cantidades estimadas Ejemplo, redondea a empaques de tienda.`;
+ $("costo").textContent=`Costo estimado Ejemplo: $${costoTotal.toLocaleString("es-MX")} MXN/semana`+(presupuesto?` · Presupuesto $${presupuesto.toLocaleString("es-MX")} · ${dentro?"dentro del presupuesto Ejemplo ✅":"arriba del presupuesto Ejemplo ⚠️ baja porciones o sube presupuesto"}`:"")+`. No es precio en tiempo real ni ahorro garantizado.`;
+ textoLista=`MENÚ SEMANA EN UN TOQUE (Ejemplo)\n${$("resumen").textContent}\nTienda: ${$("tienda").value}\n\nLISTA DE COMPRAS ESTIMADA\n`+Object.keys(compras).sort().map(k=>{const[n,u]=k.split("|");return `- ${n}: ${fmtCant(compras[k],u)}`}).join("\n")+`\n\n${$("costo").textContent}\nhttps://lnk.bio/torreSZStore`;
+ $("resultado").hidden=false; $("resultado").scrollIntoView({behavior:"smooth"});
+};
+$("copiar").onclick=async()=>{await navigator.clipboard.writeText(textoLista);$("copiar").textContent="✅ Lista copiada";};
+$("whats").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(textoLista),"_blank");
+$("descargar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([textoLista],{type:"text/plain"}));a.download="lista-compras-menu-semana.txt";a.click();};
+</script></body></html>
