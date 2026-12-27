@@ -29,19 +29,92 @@ a{color:#d4af37}footer{text-align:center;color:#bfb69d;padding:24px 8px}
 .timeline{position:relative;margin:14px 0 4px;padding-left:26px}.timeline:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:3px;background:linear-gradient(#d4af37,#6b5510);border-radius:99px}.evento{position:relative;background:#101010;border:1px solid #333;border-radius:14px;padding:12px;margin:10px 0}.evento:before{content:"";position:absolute;left:-24px;top:16px;width:13px;height:13px;border-radius:50%;background:#d4af37;border:3px solid #0b0b0d}.evento .hora{color:#d4af37;font-weight:900;font-size:18px}.evento h4{margin:2px 0 4px;font-size:17px}.alerta{border-color:#8a4b2a;background:#1d120b}.sup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.sup{border:1px solid #3a3320;border-radius:14px;padding:12px;background:#0d0d0d}.sup h4{margin:0 0 6px;color:#d4af37}
 @media print{.evento,.sup{background:#fff}}
 .pasos-consulta{display:grid;gap:12px}.paso{border:1px solid #3a3320;border-radius:16px;padding:14px;background:#101010}.paso h3{margin:0 0 10px;color:#d4af37}.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#d4af37;color:#000;font-weight:900;margin-right:8px}.metricas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.metrica{border:1px solid #3a3320;border-radius:14px;padding:12px;background:#0d0d0d}.metrica b{display:block;font-size:24px;color:#d4af37}.privacidad{border:1px dashed #d4af37;border-radius:12px;padding:12px;background:#17130a}.alerta-fuerte{border-left:5px solid #ff8a65;background:#241109;padding:12px;border-radius:10px;color:#ffe1d6}@media print{.paso,.metrica{background:#fff}}
+
+.wiz{background:linear-gradient(160deg,#1d180b,#0d0d0d 55%);border:2px solid #d4af37}
+.wiz h2{margin:0 0 4px;font-size:clamp(22px,5vw,32px)} .wiz h2 span{color:#d4af37}
+.wiz-bar{height:10px;background:#2a2415;border-radius:99px;overflow:hidden;margin:12px 0}.wiz-bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#ffe082);border-radius:99px;transition:width .35s}
+.wiz-step{display:none;animation:wizIn .35s ease}.wiz-step.activa{display:block}@keyframes wizIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wiz-q{font-size:clamp(20px,4.5vw,28px);font-weight:900;margin:8px 0 4px}.wiz-hint{color:#cfc7ae;margin:0 0 14px}
+.opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.opcion{background:#151515;border:2px solid #3a3320;border-radius:18px;padding:18px 12px;text-align:center;cursor:pointer;color:#f5efe0;font-size:17px;font-weight:800;width:100%}
+.opcion .ico{font-size:44px;display:block;margin-bottom:8px}.opcion small{display:block;color:#bfb69d;font-weight:600;margin-top:4px}
+.opcion.sel{border-color:#d4af37;background:#2a2108;box-shadow:0 0 0 3px #d4af3755;transform:scale(1.02)}
+.stepper{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0}.stepper button{width:64px;height:64px;border-radius:50%;font-size:30px;padding:0}.stepper b{font-size:54px;color:#d4af37;min-width:90px;text-align:center}
+.wiz-nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:18px}
+.comida-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#151515;border:1px solid #3a3320;border-radius:16px;padding:14px;margin:10px 0}.comida-row b{font-size:19px}
+.tri{display:flex;gap:6px;flex-wrap:wrap}.tri button{width:auto;padding:10px 12px;font-size:14px;background:#222;color:#f5efe0;border:1px solid #444}.tri button.sel{background:#d4af37;color:#000;border-color:#d4af37}
+.swipe-wrap{position:relative;max-width:420px;margin:10px auto}
+.swipe-card{background:linear-gradient(160deg,#2a2108,#151515);border:2px solid #d4af37;border-radius:24px;padding:34px 20px;text-align:center;touch-action:pan-y;user-select:none;cursor:grab;transition:transform .25s,opacity .25s}
+.swipe-card .ico{font-size:84px;display:block}.swipe-card h3{font-size:30px;margin:10px 0 4px}.swipe-card p{color:#cfc7ae;margin:0}
+.swipe-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:14px auto 0}.swipe-btns .no{background:#3a1512;color:#ffb3a7;border:2px solid #8a4b2a}.swipe-btns .si{background:#14301a;color:#a7f3b8;border:2px solid #2e7d32}
+.resumen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.resumen-grid .opcion{cursor:default}.resumen-grid .opcion b{color:#d4af37;font-size:22px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{width:auto;padding:10px 14px;border-radius:999px;background:#151515;color:#f5efe0;border:2px solid #3a3320;font-size:15px}.chip.sel{border-color:#ff8a65;background:#2a1508}
 </style></head><body><div class="wrap">
 <header><div class="shield">SZS</div><div>
 <span class="badge">EJEMPLO · EXTRA · PRECIO POR DEFINIR</span>
 <h1>Menú Semana <span>en un Toque</span></h1>
 <div class="sub">TorreSZStore · Cafetería, restaurante, familia o gimnasio: menú de la semana, lista de compras y rutina lunes a viernes en minutos.</div>
 </div></header>
+
+<section class="card no-print wiz" id="wizard">
+<span class="badge">NUEVO · INTERACTIVO · GIMNASIO</span>
+<h2>Arma tu semana <span>en un toque</span> 💪</h2>
+<p class="wiz-hint">Como en el video: tocas, deslizas y al final sale tu régimen + rutina + lista. Sin escribir casi nada.</p>
+<div class="wiz-bar"><i id="wizBar" style="width:14%"></i></div>
+<div class="small" id="wizPasoTxt">Paso 1 de 7</div>
+
+<div class="wiz-step activa" data-paso="1">
+<div class="wiz-q">🛒 ¿Dónde compras?</div><p class="wiz-hint">Elige tu tienda para la lista (precios Ejemplo, no tiempo real).</p>
+<div class="opciones" id="wizTiendas"></div>
+</div>
+
+<div class="wiz-step" data-paso="2">
+<div class="wiz-q">👥 ¿Quién come?</div><p class="wiz-hint">Personas del plan y presupuesto de la semana.</p>
+<div class="stepper"><button type="button" id="wizMenos">−</button><b id="wizPersonas">1</b><button type="button" id="wizMas">+</button></div>
+<label>Presupuesto semana (MXN, Ejemplo): <b id="wizPresTxt" style="color:#d4af37">$1,800</b></label>
+<input id="wizPresupuesto" type="range" min="500" max="6000" step="100" value="1800">
+<div class="opciones" style="margin-top:14px" id="wizObjetivos"></div>
+</div>
+
+<div class="wiz-step" data-paso="3">
+<div class="wiz-q">🍽️ ¿Qué comidas te armo?</div><p class="wiz-hint">Marca cada una: sí, no la como, o me encargo yo.</p>
+<div id="wizComidas"></div>
+</div>
+
+<div class="wiz-step" data-paso="4">
+<div class="wiz-q">👆 Desliza tus gustos</div><p class="wiz-hint">Arrastra la tarjeta o toca ❌ / ✅. Así aprende qué te gusta.</p>
+<div class="swipe-wrap"><div class="swipe-card" id="swipeCard"></div></div>
+<div class="small" id="swipeCount" style="text-align:center"></div>
+<div class="swipe-btns"><button type="button" class="no" id="swipeNo">❌ No me late</button><button type="button" class="si" id="swipeSi">✅ Sí, me gusta</button></div>
+<button type="button" class="alt" id="swipeUndo" style="margin-top:10px">↩️ Deshacer último</button>
+</div>
+
+<div class="wiz-step" data-paso="5">
+<div class="wiz-q">🚫 ¿Algo que NO quieras?</div><p class="wiz-hint">Toca lo que quieras evitar. Se excluye del menú.</p>
+<div class="chips" id="wizEvitar"></div>
+</div>
+
+<div class="wiz-step" data-paso="6">
+<div class="wiz-q">🍳 ¿Con qué cocinas?</div><p class="wiz-hint">Tu equipo en cocina.</p>
+<div class="opciones" id="wizEquipo"></div>
+</div>
+
+<div class="wiz-step" data-paso="7">
+<div class="wiz-q">✨ Preparando tu semana</div><p class="wiz-hint">Revisa tu resumen y genera. Sale régimen, tu día en orden, rutina L-V y lista de compras.</p>
+<div class="resumen-grid" id="wizResumen"></div>
+<button type="button" id="wizGenerar" style="margin-top:16px;font-size:19px;padding:18px">💪 Generar mi semana</button>
+</div>
+
+<div class="wiz-nav"><button type="button" class="alt" id="wizAtras">← Atrás</button><button type="button" id="wizSiguiente">Siguiente →</button></div>
+<p class="small">¿Prefieres el formulario completo? Está justo abajo, sigue funcionando igual.</p>
+</section>
 <section class="card no-print"><h2>1. Cuéntanos cómo comen</h2>
 <div class="grid">
 <div><label>¿Para quién?</label><select id="tipo"><option>Cafetería escolar</option><option>Restaurante</option><option>Familia / casa</option><option>Gimnasio</option><option>Régimen personalizado Ejemplo</option></select></div>
 <div><label>Personas / porciones por comida</label><input id="personas" type="number" min="1" max="500" value="30"></div>
 <div><label>Presupuesto semana (MXN, Ejemplo)</label><input id="presupuesto" type="number" min="0" step="50" value="3500"></div>
 <div><label>Comidas al día</label><select id="comidas"><option value="1">1 comida</option><option value="2" selected>2 comidas</option><option value="3">3 comidas</option></select></div>
-<div><label>Tienda para lista (Ejemplo)</label><select id="tienda"><option>Soriana Ejemplo</option><option>Mercado local Ejemplo</option><option>Mayoreo Ejemplo</option></select></div>
+<div><label>Tienda para lista (Ejemplo)</label><select id="tienda"><option>Bodega Aurrera Ejemplo</option><option>Soriana Ejemplo</option><option>Walmart Ejemplo</option><option>Mercado local Ejemplo</option><option>Mayoreo Ejemplo</option></select></div>
 <div><label>Equipo en cocina</label><select id="equipo"><option value="basico">Básico: estufa y sartén</option><option value="horno">Con horno</option><option value="completa">Cocina completa</option></select></div>
 <div id="gymBox" hidden>
 <div><label>Sexo</label><select id="sexo"><option>Hombre</option><option>Mujer</option></select></div>
@@ -337,4 +410,87 @@ $("generar").onclick=()=>{
 $("copiar").onclick=async()=>{await navigator.clipboard.writeText(textoLista);$("copiar").textContent="✅ Lista copiada";};
 $("whats").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(textoLista),"_blank");
 $("descargar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([textoLista],{type:"text/plain"}));a.download="lista-compras-menu-semana.txt";a.click();};
+
+/* ===== Wizard interactivo gimnasio (versión propia) ===== */
+const wiz={paso:1,total:7,tienda:"Bodega Aurrera Ejemplo",personas:1,presupuesto:1800,objetivo:"Volumen",
+tocado:false,comidas:{Desayuno:"si",Almuerzo:"yo",Cena:"si"},gustosSi:[],gustosNo:[],evitar:[],equipo:"basico",swipeIdx:0};
+const W_TIENDAS=[["🛒","Bodega Aurrera Ejemplo","súper económico"],["🏬","Soriana Ejemplo","súper"],["🏪","Walmart Ejemplo","súper"],["🥬","Mercado local Ejemplo","mercado"],["📦","Mayoreo Ejemplo","mayoreo"]];
+const W_OBJ=[["💪","Volumen","ganar músculo"],["🔥","Definición","bajar grasa"],["⚖️","Mantenimiento","mantenerte"]];
+const W_SWIPE=[["🌮","Mexicano","tacos, tinga, chilaquiles","Mexicano"],["🍗","Pollo alto en proteína","para el músculo","Pollo"],["🥩","Res","picadillo, albóndigas","Res"],["🥗","Vegetariano","sin carne","Vegetariano"],["🍲","Sopas y caldos","ligero y rendidor","Sopas"],["🌯","Tacos","de todo tipo","Tacos"],["🍝","Pasta","rápida y llenadora","Pasta"],["🥙","Ensaladas","fresco y ligero","Ensaladas"],["⚡","Rápido y fácil","poco tiempo en cocina",null],["🍱","Cocinar en tandas","meal prep de la semana",null],["👨‍👩‍👧","Para toda la familia","que le guste a todos",null]];
+const W_EVITAR=["Cerdo","Atún","Brócoli","Picante","Lentejas","Huevo","Leche","Mariscos"];
+const W_EQUIPO=[["🍳","Básico","estufa y sartén","basico"],["🔥","Con horno","horno incluido","horno"],["👨‍🍳","Cocina completa","de todo","completa"]];
+function wizSync(){ if(!wiz.tocado)return;
+ $("tienda").value=wiz.tienda; $("personas").value=wiz.personas; $("presupuesto").value=wiz.presupuesto;
+ $("objetivo").value=wiz.objetivo; $("equipo").value=wiz.equipo;
+ const n=Object.values(wiz.comidas).filter(x=>x==="si").length;
+ $("comidas").value=String(Math.min(3,Math.max(1,n)));
+ document.querySelectorAll("#gustos input").forEach(c=>{c.checked=wiz.gustosSi.includes(c.value)});
+ if($("noGustos"))$("noGustos").value=wiz.evitar.join(", ");
+}
+function wizRender(){
+ document.querySelectorAll(".wiz-step").forEach(el=>el.classList.toggle("activa",+el.dataset.paso===wiz.paso));
+ $("wizBar").style.width=(wiz.paso/wiz.total*100)+"%";
+ $("wizPasoTxt").textContent="Paso "+wiz.paso+" de "+wiz.total;
+ $("wizAtras").style.visibility=wiz.paso===1?"hidden":"visible";
+ $("wizSiguiente").style.display=wiz.paso===wiz.total?"none":"block";
+ if(wiz.paso===7)wizResumen();
+ wizSync();
+}
+function wizCards(id,items,sel,fn){$(id).innerHTML=items.map((x,i)=>`<button type="button" class="opcion${sel(x)?" sel":""}" data-i="${i}"><span class="ico">${x[0]}</span>${x[1]}<small>${x[2]}</small></button>`).join("");
+ $(id).querySelectorAll(".opcion").forEach(b=>b.onclick=()=>{fn(items[+b.dataset.i]);wizRender()});}
+function wizPintar(){
+ wizCards("wizTiendas",W_TIENDAS,x=>wiz.tienda===x[1],x=>wiz.tienda=x[1]);
+ wizCards("wizObjetivos",W_OBJ,x=>wiz.objetivo===x[1],x=>wiz.objetivo=x[1]);
+ wizCards("wizEquipo",W_EQUIPO,x=>wiz.equipo===x[3],x=>wiz.equipo=x[3]);
+ $("wizPersonas").textContent=wiz.personas;
+ $("wizPresTxt").textContent="$"+wiz.presupuesto.toLocaleString("es-MX");
+ $("wizComidas").innerHTML=Object.keys(wiz.comidas).map(m=>`<div class="comida-row"><b>${m==="Desayuno"?"🌅":m==="Almuerzo"?"☀️":"🌙"} ${m}</b><div class="tri">${[["si","✅ Sí"],["no","🚫 No lo como"],["yo","🙋 Me encargo yo"]].map(([v,t])=>`<button type="button" data-m="${m}" data-v="${v}" class="${wiz.comidas[m]===v?"sel":""}">${t}</button>`).join("")}</div></div>`).join("");
+ $("wizComidas").querySelectorAll("button").forEach(b=>b.onclick=()=>{wiz.comidas[b.dataset.m]=b.dataset.v;wizPintar();wizSync()});
+ $("wizEvitar").innerHTML=W_EVITAR.map(x=>`<button type="button" class="chip${wiz.evitar.includes(x)?" sel":""}" data-x="${x}">${wiz.evitar.includes(x)?"🚫 ":""}${x}</button>`).join("");
+ $("wizEvitar").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const x=b.dataset.x;wiz.evitar=wiz.evitar.includes(x)?wiz.evitar.filter(y=>y!==x):[...wiz.evitar,x];wizPintar();wizSync()});
+ swipePintar();
+}
+function swipePintar(){
+ const c=$("swipeCard");
+ if(wiz.swipeIdx>=W_SWIPE.length){c.innerHTML=`<span class="ico">🎉</span><h3>¡Listo!</h3><p>Te gustó: ${wiz.gustosSi.join(", ")||"de todo un poco"}</p>`;$("swipeCount").textContent="Toca Siguiente →";return;}
+ const [ico,nombre,desc]=W_SWIPE[wiz.swipeIdx];
+ c.style.transform="";c.style.opacity="1";
+ c.innerHTML=`<span class="ico">${ico}</span><h3>${nombre}</h3><p>${desc}</p><p style="margin-top:12px">👈 no &nbsp;·&nbsp; sí 👉</p>`;
+ $("swipeCount").textContent=(wiz.swipeIdx+1)+" de "+W_SWIPE.length;
+}
+function swipeElegir(si){
+ if(wiz.swipeIdx>=W_SWIPE.length)return;
+ const [,nombre,,gusto]=W_SWIPE[wiz.swipeIdx];
+ const c=$("swipeCard");c.style.transform=`translateX(${si?220:-220}px) rotate(${si?10:-10}deg)`;c.style.opacity="0";
+ if(si){if(gusto&&!wiz.gustosSi.includes(gusto))wiz.gustosSi.push(gusto);wiz.gustosNo=wiz.gustosNo.filter(x=>x!==nombre);}
+ else{if(!wiz.gustosNo.includes(nombre))wiz.gustosNo.push(nombre);if(gusto)wiz.gustosSi=wiz.gustosSi.filter(x=>x!==gusto);}
+ wiz.swipeIdx++;setTimeout(()=>{swipePintar();wizSync()},240);
+}
+$("swipeSi").onclick=()=>swipeElegir(true);
+$("swipeNo").onclick=()=>swipeElegir(false);
+$("swipeUndo").onclick=()=>{if(wiz.swipeIdx>0){wiz.swipeIdx--;const g=W_SWIPE[wiz.swipeIdx][3];if(g)wiz.gustosSi=wiz.gustosSi.filter(x=>x!==g);swipePintar();wizSync()}};
+(function(){const c=$("swipeCard");let x0=null;
+ c.addEventListener("pointerdown",e=>{x0=e.clientX;c.setPointerCapture(e.pointerId)});
+ c.addEventListener("pointermove",e=>{if(x0===null)return;const dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`});
+ c.addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(dx>70)swipeElegir(true);else if(dx<-70)swipeElegir(false);else{c.style.transform=""}});
+})();
+$("wizMas").onclick=()=>{wiz.personas=Math.min(50,wiz.personas+1);wizPintar();wizSync()};
+$("wizMenos").onclick=()=>{wiz.personas=Math.max(1,wiz.personas-1);wizPintar();wizSync()};
+$("wizPresupuesto").oninput=e=>{wiz.presupuesto=+e.target.value;$("wizPresTxt").textContent="$"+wiz.presupuesto.toLocaleString("es-MX");wizSync()};
+function wizResumen(){
+ const comidasSi=Object.keys(wiz.comidas).filter(m=>wiz.comidas[m]==="si");
+ const peso=+$("peso").value||75;
+ const prot=Math.round(peso*(wiz.objetivo==="Definición"?2.0:1.8));
+ $("wizResumen").innerHTML=[
+  ["🎯 Objetivo",wiz.objetivo],["👥 Personas",wiz.personas],["💰 Presupuesto","$"+wiz.presupuesto.toLocaleString("es-MX")+" Ejemplo"],
+  ["🛒 Tienda",wiz.tienda.replace(" Ejemplo","")],["🍽️ Comidas",comidasSi.join(" + ")||"Cena"],
+  ["❤️ Gustos",wiz.gustosSi.join(", ")||"De todo"],["🚫 Evitar",wiz.evitar.join(", ")||"Nada"],
+  ["🥩 Proteína meta",prot+" g/día Ejemplo"],["🍳 Cocina",W_EQUIPO.find(x=>x[3]===wiz.equipo)[1]]
+ ].map(([a,b])=>`<div class="opcion"><small>${a}</small><b>${b}</b></div>`).join("");
+}
+$("wizSiguiente").onclick=()=>{if(wiz.paso<wiz.total){wiz.paso++;wizPintar();wizRender();$("wizard").scrollIntoView({behavior:"smooth"})}};
+$("wizAtras").onclick=()=>{if(wiz.paso>1){wiz.paso--;wizPintar();wizRender()}};
+$("wizGenerar").onclick=()=>{wiz.tocado=true;wizSync();$("tipo").value="Gimnasio";$("tipo").onchange();wizSync();$("generar").click();};
+document.querySelectorAll("#wizard button,#wizard input").forEach(el=>{el.addEventListener("click",()=>wiz.tocado=true,true);el.addEventListener("input",()=>wiz.tocado=true,true)});
+wizPintar();wizRender();
 </script></body></html>
