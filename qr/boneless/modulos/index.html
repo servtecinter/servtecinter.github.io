@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Módulos EXTRA · Los Boneless de la Granja</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#111;color:#f7f7f7}
+header{position:sticky;top:0;background:#000;border-bottom:3px solid #f5c518;padding:14px 18px;z-index:5}
+h1{margin:0;font-size:24px}h2{margin:8px 0}h3{margin:14px 0 8px}.sub{color:#ddd}.gold{color:#f5c518}
+main{max-width:1180px;margin:auto;padding:16px}.card{background:#1d1d1d;border:1px solid #444;border-radius:16px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.kpi{background:#262626;border-radius:14px;padding:14px}
+.kpi b{font-size:30px;display:block}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button,.btn{background:#f5c518;color:#111;border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+button.sec,.btn.sec{background:#333;color:#fff}button.green,.btn.green{background:#1a7f37;color:#fff}button:disabled{opacity:.45}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #666;background:#fff;color:#111;margin:5px 0 10px}
+table{width:100%;border-collapse:collapse;background:#fff;color:#111;border-radius:12px;overflow:hidden}
+th,td{padding:9px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}th{background:#111;color:#f5c518}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#444;color:#fff;font-size:12px;font-weight:800}
+.badge.ok{background:#1a7f37}.badge.alert{background:#b42318}.badge.warn{background:#b54708}.badge.extra{background:#7a4b00}
+details{background:#1d1d1d;border:2px solid #f5c518;border-radius:16px;padding:14px;margin:14px 0}summary{font-size:21px;font-weight:900;cursor:pointer}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.err{color:#ff9b94;font-weight:700}.oktxt{color:#7ee2a0;font-weight:700}
+.switch{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#262626;padding:13px;border-radius:13px}
+.switch input{width:26px;height:26px}.small{font-size:13px;color:#ddd}.hidden{display:none!important}
+@media(max-width:640px){h1{font-size:20px}.kpi b{font-size:24px}table{font-size:13px}}
+</style></head><body>
+<header><h1>☀️ Módulos <span class="gold">EXTRA</span> · Los Boneless de la Granja</h1>
+<div class="sub">Pantalla de la mañana · Margen y costos · Borradores de reseñas · Recordatorios manuales</div></header>
+<main>
+<section id="login" class="card">
+<h2>Entrar con tu rol</h2>
+<p>Usa el mismo nombre y PIN de comandera/POS. Cocina no ve plata ni costos.</p>
+<label>Nombre<input id="nombre" autocomplete="username"></label>
+<label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="current-password"></label>
+<button id="entrar">Entrar</button>
+<button id="demo" class="sec">Ver demo simulada sin pegar nada</button>
+<p id="loginErr" class="err"></p>
+<p class="small">Demo = datos Ejemplo en este aparato. Real = requiere pegar primero seguridad v11.10 y luego script v11.11.</p>
+</section>
+
+<section id="app" class="hidden">
+<div class="card"><b id="quien"></b> <span class="badge extra">EXTRA · precio por definir</span>
+<button id="salir" class="sec" style="float:right">Salir</button>
+<div id="switches" class="grid" style="margin-top:14px"></div>
+<p class="small">Solo el dueño prende/apaga. Apagado no toca pedidos, comandera ni POS.</p>
+<button id="guardarSwitches" class="green">Guardar interruptores</button> <span id="switchMsg"></span></div>
+
+<nav class="tabs">
+<button data-tab="manana">☀️ Pantalla de la mañana</button>
+<button data-tab="margen">💰 Margen y costos</button>
+<button data-tab="resenas">⭐ Borradores reseñas</button>
+<button data-tab="recordatorios">🔔 Recordatorios</button>
+</nav>
+<div id="contenido"></div>
+</section>
+<footer class="small" style="text-align:center;padding:20px">Panel Módulos EXTRA v1 · TorreSZStore · https://lnk.bio/torreSZStore</footer>
+</main>
+<script>
+var CONFIG={EXEC:"https://script.google.com/macros/s/AKfycbyC0Nh-7wIa-LubSyjLsSdVisbqgKLWF2EclwJXEthqZc2GA8gTiKkvlSMAVUm2pT8Z/exec"};
+var SESION=null,DEMO=false,MOD={},TAB="manana",DATOS={};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return "$"+Number(n||0).toFixed(2)}
+function puede(roles){return SESION&&roles.indexOf(SESION.rol)>=0}
+function apiGet(accion){return fetch(CONFIG.EXEC+"?action="+accion+"&token="+encodeURIComponent(SESION.token)+"&_="+Date.now()).then(function(r){return r.json()})}
+function apiPost(d){d.token=SESION.token;return fetch(CONFIG.EXEC,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).then(function(r){return r.json()})}
+var DEMO_MOD={pantalla_manana:true,margen_costos:true,borradores_resenas:true,recordatorios:true,margen_minimo_pct:30};
+var DEMO_DATOS={
+manana:{ok:true,pantalla:{fecha:"27/12/2026",ventas_ayer:{pedidos:18,total:3420,ticket_promedio:190},ventas_hoy:{pedidos:3,total:570,ticket_promedio:190},hoy_por_canal:{mostrador:190,recoger:95,domicilio:190,en_mesa:95},pendientes:{por_confirmar:1,pendiente_pago_caja:1,en_preparacion:2,listos:1},programados_hoy:[{folio:"#271226-1300",cliente:"Cliente Ejemplo",telefono:"8120000000",productos:"1 x Kilo + 2 Pepsi",total:315,hora:"13:00",nota:"Cumpleaños Ejemplo"}],programados_proximos:[],inventario_bajo:[{producto:"Salsa Tóxica Ejemplo",existencias:2,minimo:5}],resenas_pendientes:2,avisos_pendientes:1,cortes_hoy:{cortes:0,total:0,diferencia:0},productos_top_ayer:[{producto:"Personales Ejemplo",cantidad:12}],alertas:["1 cuenta pendiente por validar pago en caja","Datos Ejemplo de demo simulada"]}},
+margen:{ok:true,margen_minimo_pct:30,insumos:[{insumo:"Pollo Ejemplo",unidad:"kg",costo_unitario:90,proveedor:"Ejemplo",activo:true},{insumo:"Empaque Ejemplo",unidad:"pieza",costo_unitario:6,proveedor:"Ejemplo",activo:true}],productos:[{producto:"Personales Ejemplo",precio:95,disponible:true,receta:[{insumo:"Pollo Ejemplo",cantidad:.25,unidad:"kg",merma_pct:10,costo_unitario:90,costo_linea:24.75},{insumo:"Empaque Ejemplo",cantidad:1,unidad:"pieza",merma_pct:0,costo_unitario:6,costo_linea:6}],costo_total:30.75,margen:64.25,margen_pct:67.6,estado:"ok",precio_sugerido_minimo:43.93},{producto:"Producto sin receta Ejemplo",precio:155,disponible:true,receta:[],costo_total:null,margen:null,margen_pct:null,estado:"sin_receta",precio_sugerido_minimo:null}],nota:"Opcional: sin costos, todo sigue igual."},
+resenas:{ok:true,borradores:[{fila_resena:2,nombre:"Cliente Ejemplo",estrellas:2,comentario:"Tardó mucho Ejemplo",categoria:"tiempo",borrador:"Gracias por decirnos. Lamentamos la espera; ya lo revisamos con el equipo para que no se repita.",estado:"Pendiente",estado_resena:"Pendiente"}],nota:"Humano aprueba y pega en Google."},
+recordatorios:{ok:true,recordatorios:[{fila:2,id:"REC-EJEMPLO",tipo:"programado",cliente:"Cliente Ejemplo",telefono:"8120000000",mensaje:"Hola, te recordamos tu pedido programado Ejemplo. ¿Sigue en pie?",estado:"Pendiente"}],sugerencias:[{tipo:"inventario",mensaje:"Inventario bajo Ejemplo: revisar compra.",telefono:""}],nota:"Un toque manual; sin API oficial no se manda solo."}};
+function entrarDemo(){DEMO=true;SESION={nombre:"Dueño demo",rol:"dueno",token:"demo"};MOD=Object.assign({},DEMO_MOD);mostrarApp()}
+$("demo").onclick=entrarDemo;
+$("entrar").onclick=function(){
+ var nombre=$("nombre").value.trim(),pin=$("pin").value.trim();
+ if(!nombre||!pin){$("loginErr").textContent="Escribe nombre y PIN.";return}
+ $("entrar").disabled=true;$("loginErr").textContent="Entrando…";
+ fetch(CONFIG.EXEC,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tipo:"login_equipo",nombre:nombre,pin:pin,origen:"modulos_extra"})})
+ .then(function(r){return r.json()}).then(function(d){
+  $("entrar").disabled=false;
+  if(!d||!d.ok){$("loginErr").textContent="No entró. Revisa nombre/PIN o que v11.11 ya esté pegado.";return}
+  SESION={nombre:d.nombre,rol:d.rol,token:d.token};DEMO=false;
+  return apiGet("modulos_config").then(function(c){
+   if(!c||!c.ok){$("loginErr").textContent="Entró el rol, pero faltan módulos v11.11 en el script.";return}
+   MOD=c.modulos;mostrarApp();
+  });
+ }).catch(function(){$("entrar").disabled=false;$("loginErr").textContent="Sin conexión con el script."});
+};
+function mostrarApp(){$("login").classList.add("hidden");$("app").classList.remove("hidden");
+ $("quien").textContent=SESION.nombre+" · "+SESION.rol+(DEMO?" · DEMO SIMULADA":"");
+ pintarSwitches();cargar(TAB)}
+$("salir").onclick=function(){location.reload()};
+function pintarSwitches(){
+ var nombres={pantalla_manana:"☀️ Pantalla mañana",margen_costos:"💰 Margen/Costos",borradores_resenas:"⭐ Borradores reseñas",recordatorios:"🔔 Recordatorios"};
+ $("switches").innerHTML=Object.keys(nombres).map(function(k){
+  return '<label class="switch"><span>'+nombres[k]+'<br><span class="badge extra">EXTRA</span></span><input type="checkbox" id="sw-'+k+'" '+(MOD[k]?"checked":"")+(puede(["dueno"])?"":" disabled")+'></label>'}).join("");
+ $("guardarSwitches").disabled=!puede(["dueno"]);
+}
+$("guardarSwitches").onclick=function(){
+ var d={tipo:"modulos_guardar_config"};
+ ["pantalla_manana","margen_costos","borradores_resenas","recordatorios"].forEach(function(k){d[k]=$("sw-"+k).checked});
+ if(DEMO){Object.assign(MOD,d);$("switchMsg").textContent="Guardado en demo.";cargar(TAB);return}
+ apiPost(d).then(function(r){$("switchMsg").textContent=r.ok?"Guardado.":"No se guardó: "+(r.error||"");if(r.ok){MOD=r.modulos;pintarSwitches();cargar(TAB)}});
+};
+document.querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function(){TAB=b.dataset.tab;cargar(TAB)}});
+function apagado(nombre){return '<div class="card"><h2>'+esc(nombre)+' apagado</h2><p>Es EXTRA opcional. El dueño lo prende arriba cuando quiera; apagado no afecta pedidos/POS.</p></div>'}
+function cargar(tab){
+ TAB=tab;
+ if(!MOD[tab==="manana"?"pantalla_manana":tab==="margen"?"margen_costos":tab==="resenas"?"borradores_resenas":"recordatorios"]){
+  $("contenido").innerHTML=apagado(tab);return}
+ if(DEMO){DATOS[tab]=JSON.parse(JSON.stringify(DEMO_DATOS[tab]));pintar();return}
+ $("contenido").innerHTML='<div class="card">Cargando…</div>';
+ var accion={manana:"pantalla_manana",margen:"margen_costos",resenas:"borradores_resenas",recordatorios:"recordatorios"}[tab];
+ apiGet(accion).then(function(d){DATOS[tab]=d;pintar()}).catch(function(){$("contenido").innerHTML='<div class="card err">No cargó. Revisa conexión/script v11.11.</div>'});
+}
+function pintar(){({manana:pintarManana,margen:pintarMargen,resenas:pintarResenas,recordatorios:pintarRecordatorios}[TAB])()}
+function pintarManana(){
+ var d=DATOS.manana;if(!d.ok){$("contenido").innerHTML=apagado("Pantalla mañana");return}var p=d.pantalla;
+ $("contenido").innerHTML='<section class="card"><h2>☀️ Pantalla de la mañana · '+esc(p.fecha)+'</h2>'+
+ '<p>Al abrir y entrar con tu PIN ves el parte del día. No asigna roles ni cobra: luego sigues a comandera/POS.</p><div class="grid">'+
+ kpi("Ventas ayer",money(p.ventas_ayer.total),p.ventas_ayer.pedidos+" pedidos · ticket "+money(p.ventas_ayer.ticket_promedio))+
+ kpi("Ventas hoy",money(p.ventas_hoy.total),p.ventas_hoy.pedidos+" pedidos")+
+ kpi("Programados hoy",p.programados_hoy.length,"pedidos")+
+ kpi("Pendiente pago caja",p.pendientes.pendiente_pago_caja,"cuentas")+
+ kpi("Inventario bajo",p.inventario_bajo.length,"productos")+
+ kpi("Reseñas pendientes",p.resenas_pendientes,"por revisar")+'</div>'+
+ '<h3>Alertas</h3><ul>'+p.alertas.map(function(a){return "<li>"+esc(a)+"</li>"}).join("")+"</ul>"+
+ '<h3>Programados de hoy</h3>'+(p.programados_hoy.length?tabla(["Hora","Cliente","Productos","Total"],p.programados_hoy.map(function(x){return[x.hora,x.cliente,x.productos,money(x.total)]})):"<p>Sin programados hoy.</p>")+
+ '<h3>Top ayer</h3><p>'+(p.productos_top_ayer.map(function(x){return esc(x.producto)+" × "+x.cantidad}).join(" · ")||"Sin ventas ayer")+"</p></section>";
+}
+function kpi(t,v,s){return '<div class="kpi"><span>'+esc(t)+'</span><b>'+esc(v)+'</b><span class="small">'+esc(s)+'</span></div>'}
+function tabla(head,rows){return "<div style='overflow:auto'><table><tr>"+head.map(function(h){return "<th>"+esc(h)+"</th>"}).join("")+"</tr>"+
+ rows.map(function(r){return "<tr>"+r.map(function(c){return "<td>"+esc(c)+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function pintarMargen(){
+ var d=DATOS.margen;if(!d.ok){$("contenido").innerHTML=apagado("Margen y costos");return}
+ var filas=d.productos.map(function(p){
+  var badge=p.estado==="ok"?'<span class="badge ok">OK</span>':p.estado==="alerta_margen"?'<span class="badge alert">ALERTA MARGEN</span>':
+   p.estado==="sin_receta"?'<span class="badge warn">SIN RECETA · OPCIONAL</span>':'<span class="badge warn">INCOMPLETA</span>';
+  return "<tr><td><b>"+esc(p.producto)+"</b><br>"+badge+"</td><td>"+money(p.precio)+"</td><td>"+
+   (p.costo_total==null?"—":money(p.costo_total))+"</td><td>"+(p.margen==null?"—":money(p.margen)+" ("+p.margen_pct+"%)")+
+   "</td><td>"+(p.precio_sugerido_minimo==null?"—":money(p.precio_sugerido_minimo))+"</td><td>"+
+   (p.receta.length?p.receta.map(function(l){return esc(l.insumo)+" "+l.cantidad+" "+esc(l.unidad)+" = "+(l.costo_linea==null?"falta costo":money(l.costo_linea))}).join("<br>"):"Sin capturar")+
+   '</td><td><button class="sec" onclick="editarReceta(\''+esc(p.producto).replace(/'/g,"\\'")+'\')">Receta</button></td></tr>'}).join("");
+ $("contenido").innerHTML='<details open><summary>💰 Margen y costos · botón desplegable opcional</summary>'+
+ '<p>'+esc(d.nota)+' Margen mínimo: <b>'+d.margen_minimo_pct+'%</b>. Empieza con 5–10 productos estrella; no es obligatorio meter todo.</p>'+
+ '<div style="overflow:auto"><table><tr><th>Producto</th><th>Precio menú</th><th>Costo receta</th><th>Margen</th><th>Precio sugerido mínimo</th><th>Receta consumibles</th><th></th></tr>'+filas+'</table></div>'+
+ '<h3>Agregar / actualizar insumo</h3><div class="row"><label>Insumo<input id="ins-nombre" placeholder="Pollo"></label>'+
+ '<label>Unidad<input id="ins-unidad" placeholder="kg / pieza / litro"></label><label>Costo unitario $<input id="ins-costo" type="number" step="0.01" min="0"></label>'+
+ '<label>Proveedor<input id="ins-prov"></label></div><button class="green" onclick="guardarInsumo()">Guardar insumo</button> <span id="margenMsg"></span>'+
+ '<div id="recetaBox"></div></details>';
+}
+function guardarInsumo(){
+ var d={tipo:"margen_guardar_insumo",insumo:$("ins-nombre").value,unidad:$("ins-unidad").value,costo_unitario:Number($("ins-costo").value),proveedor:$("ins-prov").value};
+ if(DEMO){DATOS.margen.insumos.push(d);$("margenMsg").textContent="Guardado en demo.";return}
+ apiPost(d).then(function(r){$("margenMsg").textContent=r.ok?"Guardado.":"Error: "+r.error;if(r.ok)cargar("margen")});
+}
+function editarReceta(producto){
+ var p=DATOS.margen.productos.filter(function(x){return x.producto===producto})[0];
+ var lineas=p&&p.receta.length?p.receta:[{insumo:"",cantidad:"",unidad:"",merma_pct:0}];
+ $("recetaBox").innerHTML="<h3>Receta: "+esc(producto)+"</h3>"+lineas.map(function(l,i){
+  return '<div class="row receta-linea"><label>Insumo<input class="r-ins" value="'+esc(l.insumo)+'"></label><label>Cantidad<input class="r-cant" type="number" step="0.001" value="'+esc(l.cantidad)+'"></label><label>Unidad<input class="r-uni" value="'+esc(l.unidad)+'"></label><label>Merma %<input class="r-merma" type="number" step="0.1" value="'+esc(l.merma_pct)+'"></label></div>'}).join("")+
+ '<button class="sec" onclick="agregarLinea()">+ Línea</button> <button class="green" onclick="guardarReceta(\''+esc(producto).replace(/'/g,"\\'")+'\')">Guardar receta</button> <span id="recetaMsg"></span>';
+}
+function agregarLinea(){var d=document.createElement("div");d.className="row receta-linea";
+ d.innerHTML='<label>Insumo<input class="r-ins"></label><label>Cantidad<input class="r-cant" type="number" step="0.001"></label><label>Unidad<input class="r-uni"></label><label>Merma %<input class="r-merma" type="number" value="0"></label>';
+ $("recetaBox").insertBefore(d,$("recetaBox").querySelector("button"))}
+function guardarReceta(producto){
+ var lineas=[].map.call(document.querySelectorAll(".receta-linea"),function(el){return{insumo:el.querySelector(".r-ins").value,cantidad:Number(el.querySelector(".r-cant").value),unidad:el.querySelector(".r-uni").value,merma_pct:Number(el.querySelector(".r-merma").value||0)}})
+ .filter(function(l){return l.insumo.trim()});
+ var d={tipo:"margen_guardar_receta",producto:producto,lineas:lineas};
+ if(DEMO){$("recetaMsg").textContent="Guardada en demo.";return}
+ apiPost(d).then(function(r){$("recetaMsg").textContent=r.ok?"Guardada.":"Error: "+r.error;if(r.ok)cargar("margen")});
+}
+function pintarResenas(){
+ var d=DATOS.resenas;if(!d.ok){$("contenido").innerHTML=apagado("Borradores");return}
+ $("contenido").innerHTML='<section class="card"><h2>⭐ Borradores de reseñas</h2><p>'+esc(d.nota)+'</p>'+
+ (d.borradores.length?d.borradores.map(function(r,i){
+  return '<div class="card"><b>'+esc(r.nombre)+' · '+r.estrellas+'★</b> <span class="badge warn">'+esc(r.categoria)+'</span> <span class="badge">'+esc(r.estado)+'</span>'+
+  '<p>“'+esc(r.comentario)+'”</p><label>Borrador listo para copiar<textarea id="bor-'+i+'" rows="4">'+esc(r.borrador)+'</textarea></label>'+
+  '<button onclick="copiar(\'bor-'+i+'\')">Copiar respuesta</button> '+
+  '<button class="green" onclick="guardarBorrador('+i+',\'Respondida\')">Marcar respondida</button> '+
+  '<button class="sec" onclick="guardarBorrador('+i+',\'Listo\')">Guardar listo</button> <span id="bor-msg-'+i+'"></span></div>'}).join(""):"<p>Sin reseñas todavía.</p>")+"</section>";
+}
+function copiar(id){var el=$(id);el.select();navigator.clipboard&&navigator.clipboard.writeText(el.value);document.execCommand&&document.execCommand("copy")}
+function guardarBorrador(i,estado){
+ var r=DATOS.resenas.borradores[i],txt=$("bor-"+i).value;
+ var d={tipo:"borrador_resena_guardar",fila_resena:r.fila_resena,nombre:r.nombre,estrellas:r.estrellas,comentario:r.comentario,categoria:r.categoria,borrador:txt,respuesta_final:txt,estado:estado};
+ if(DEMO){r.estado=estado;$("bor-msg-"+i).textContent="Guardado en demo.";return}
+ apiPost(d).then(function(x){$("bor-msg-"+i).textContent=x.ok?"Guardado.":"Error: "+x.error});
+}
+function waLink(tel,msg){var t=String(tel||"").replace(/\D/g,"");return t.length===10?"https://wa.me/521"+t+"?text="+encodeURIComponent(msg):""}
+function pintarRecordatorios(){
+ var d=DATOS.recordatorios;if(!d.ok){$("contenido").innerHTML=apagado("Recordatorios");return}
+ function tarjeta(r,i,esSug){
+  var link=waLink(r.telefono,r.mensaje);
+  return '<div class="card"><span class="badge warn">'+esc(r.tipo)+'</span> <b>'+esc(r.cliente||"Interno")+'</b> '+
+  (r.estado?'<span class="badge">'+esc(r.estado)+'</span>':"")+'<p>'+esc(r.mensaje)+'</p>'+
+  (link?'<a class="btn green" target="_blank" rel="noopener" href="'+link+'">Abrir WhatsApp · tú tocas Enviar</a> ':"")+
+  '<button class="sec" onclick="copiarTexto(\''+esc(r.mensaje).replace(/'/g,"\\'")+'\')">Copiar mensaje</button> '+
+  (!esSug&&r.fila?'<button onclick="estadoRecordatorio('+r.fila+',\'Atendido\')">Atendido</button>':"")+'</div>'}
+ $("contenido").innerHTML='<section class="card"><h2>🔔 Cola de recordatorios</h2><p>'+esc(d.nota)+'</p>'+
+ '<h3>Nuevo recordatorio manual</h3><div class="row"><label>Cliente<input id="rec-cliente"></label><label>WhatsApp 10 dígitos<input id="rec-tel" inputmode="numeric"></label>'+
+ '<label>Tipo<select id="rec-tipo"><option>manual</option><option>programado</option><option>lealtad</option><option>resena</option><option>inventario</option></select></label></div>'+
+ '<label>Mensaje<textarea id="rec-msg" rows="3"></textarea></label><button class="green" onclick="crearRecordatorio()">Agregar a la cola</button> <span id="recMsg"></span>'+
+ '<h3>En cola</h3>'+(d.recordatorios.map(function(r,i){return tarjeta(r,i,false)}).join("")||"<p>Cola vacía.</p>")+
+ '<h3>Sugerencias automáticas para revisar</h3>'+(d.sugerencias.map(function(r,i){return tarjeta(r,i,true)}).join("")||"<p>Sin sugerencias.</p>")+"</section>";
+}
+function copiarTexto(t){navigator.clipboard&&navigator.clipboard.writeText(t)}
+function crearRecordatorio(){
+ var d={tipo:"recordatorio_crear",cliente:$("rec-cliente").value,telefono:$("rec-tel").value,tipo_recordatorio:$("rec-tipo").value,mensaje:$("rec-msg").value};
+ d.tipo="recordatorio_crear";
+ if(DEMO){DATOS.recordatorios.recordatorios.unshift({fila:99,tipo:$("rec-tipo").value,cliente:d.cliente,telefono:d.telefono,mensaje:d.mensaje,estado:"Pendiente"});pintarRecordatorios();return}
+ apiPost({tipo:"recordatorio_crear",cliente:d.cliente,telefono:d.telefono,mensaje:d.mensaje,origen:"panel"}).then(function(r){
+  $("recMsg").textContent=r.ok?"Agregado.":"Error: "+r.error;if(r.ok)cargar("recordatorios")});
+}
+function estadoRecordatorio(fila,estado){
+ if(DEMO){DATOS.recordatorios.recordatorios.forEach(function(r){if(r.fila===fila)r.estado=estado});pintarRecordatorios();return}
+ apiPost({tipo:"recordatorio_estado",fila:fila,estado:estado}).then(function(){cargar("recordatorios")});
+}
+if(new URLSearchParams(location.search).get("demo")==="1")entrarDemo();
+</script></body></html>
