@@ -1,70 +1,435 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo en un Toque — TorreSZStore</title>
-<meta name="description" content="Prueba tu negocio antes de comprarlo: 4 preguntas, negocio espejo y demo solo de tu problema. https://lnk.bio/torreSZStore">
+<title>Demo en un Toque — Arma tu página ahorita · TorreSZStore</title>
+<meta name="description" content="Recabación rápida: datos, logo, fotos, productos y precios. Tu página espejo funcional al instante, con menú, carrito y pedido por WhatsApp. https://lnk.bio/torreSZStore">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0b0b0f;color:#fff}
-.wrap{max-width:520px;margin:auto;padding:18px}.badge{display:inline-block;background:#f5c542;color:#111;font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px}
-h1{font-size:34px;line-height:1.05;margin:14px 0 8px}h2{margin:8px 0}.sub{color:#cfcfd6;line-height:1.45}
-.card{background:#17171f;border:1px solid #2b2b38;border-radius:20px;padding:18px;margin:14px 0}
-.opt{display:block;width:100%;text-align:left;background:#22222e;color:#fff;border:2px solid #333344;border-radius:16px;padding:15px;margin:10px 0;font-size:17px;cursor:pointer}
-.cta{display:block;text-align:center;background:#25d366;color:#062b16;font-weight:900;text-decoration:none;border-radius:16px;padding:16px;font-size:18px;margin:12px 0;border:0;width:100%}
+.wrap{max-width:980px;margin:auto;padding:16px 14px 110px}
+.logos{display:flex;gap:10px;font-weight:900;flex-wrap:wrap}.logos span{border:1px solid #f5c542;color:#f5c542;border-radius:12px;padding:8px 10px}
+.badge{display:inline-block;background:#f5c542;color:#111;font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px;margin-top:14px}
+h1{font-size:32px;line-height:1.05;margin:12px 0 8px}h2{margin:6px 0 10px;font-size:22px}h3{margin:14px 0 6px}
+.sub{color:#cfcfd6;line-height:1.45}small{color:#a9a9b5;line-height:1.45;display:block}
+.card{max-width:700px;margin-left:auto;margin-right:auto;background:#17171f;border:1px solid #2b2b38;border-radius:20px;padding:16px;margin:14px 0}
+label{display:block;font-weight:700;margin:12px 0 5px;font-size:15px}
+input,select,textarea{width:100%;padding:13px;border-radius:13px;border:2px solid #333344;background:#101018;color:#fff;font-size:16px}
+textarea{min-height:74px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.steps{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+.steps button{flex:1;min-width:92px;background:#22222e;color:#cfcfd6;border:2px solid #333344;border-radius:13px;padding:10px 4px;font-weight:800;cursor:pointer;font-size:13px}
+.steps button.on{background:#f5c542;color:#111;border-color:#f5c542}
+.bar{height:8px;background:#2b2b38;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#f5c542;transition:.3s}
+.cta{display:block;text-align:center;background:#25d366;color:#062b16;font-weight:900;text-decoration:none;border-radius:16px;padding:16px;font-size:18px;margin:12px 0;border:0;width:100%;cursor:pointer}
 .gold{background:#f5c542;color:#111}.ghost{background:transparent;color:#f5c542;border:2px solid #f5c542}
-input{width:100%;padding:15px;border-radius:14px;border:2px solid #333344;background:#101018;color:#fff;font-size:17px}
-.step{color:#f5c542;font-weight:800}.bar{height:8px;background:#2b2b38;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#f5c542;transition:.3s}
-.phone{background:#fff;color:#111;border-radius:26px;padding:16px;margin:12px 0}.phone .row{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:10px 0}
-.pill{display:inline-block;background:#111;color:#f5c542;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}
-small{color:#a9a9b5;line-height:1.4;display:block}.logos{display:flex;gap:10px;font-weight:900;flex-wrap:wrap}.logos span{border:1px solid #f5c542;color:#f5c542;border-radius:12px;padding:8px 10px}
-.hidden{display:none}li{margin:8px 0;line-height:1.4}
+.mini{width:auto;display:inline-block;padding:10px 14px;font-size:15px;margin:6px 6px 6px 0}
+.chk{display:flex;gap:10px;align-items:center;background:#22222e;border:2px solid #333344;border-radius:14px;padding:13px;margin:8px 0;font-weight:700;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none}
+.hidden{display:none!important}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.thumbs figure{margin:0;width:104px;text-align:center}
+.thumbs img{width:104px;height:104px;object-fit:cover;border-radius:14px;border:2px solid #333344}
+.thumbs figcaption{font-size:12px;color:#a9a9b5;margin-top:3px}
+.thumbs button{background:#3a1420;color:#ff9db0;border:1px solid #7a2438;border-radius:9px;padding:4px 8px;cursor:pointer;margin-top:3px}
+.prod{background:#101018;border:1px solid #2b2b38;border-radius:16px;padding:12px;margin:10px 0}
+.prod .del{background:#3a1420;color:#ff9db0;border:1px solid #7a2438;border-radius:9px;padding:7px 10px;cursor:pointer;margin-top:8px}
+.warn{background:#3a2c07;border:1px solid #f5c542;color:#ffe9a8;border-radius:14px;padding:12px;margin:10px 0;line-height:1.45}
+.ok{background:#0d2b18;border:1px solid #25d366;color:#b9f4cf;border-radius:14px;padding:12px;margin:10px 0;line-height:1.45}
+/* Página espejo */
+.mirror{background:#fff;color:#14141a;border-radius:26px;overflow:hidden;margin:12px 0;box-shadow:0 10px 40px #0009}
+.mirror .hero{background:#111116;color:#fff;padding:20px 16px;text-align:center}
+.mirror .hero img.logo{width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid #f5c542;background:#222}
+.mirror .hero h2{font-size:27px;margin:10px 0 4px;color:#fff}
+.mirror .hero p{color:#d8d8e0;margin:3px 0;line-height:1.4}
+.pill{display:inline-block;background:#f5c542;color:#111;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:900;margin:3px}
+.pill.dark{background:#22222e;color:#f5c542}
+.mirror .body{padding:14px}
+.gallery{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.gallery img{width:150px;height:110px;object-fit:cover;border-radius:14px;flex:none}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+.dish details{margin:8px 0}.dish summary{cursor:pointer;font-weight:800;color:#0a7a3d}.dish .optg{margin:8px 0}.dish .optg b{font-size:14px}.dish .chk{padding:9px;margin:5px 0;font-size:15px}.addbtn{width:100%;background:#25d366;color:#062b16;border:0;border-radius:12px;padding:12px;font-weight:900;font-size:16px;cursor:pointer;margin-top:8px}
+.line{display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid #eee;padding:9px 0}.line .inf{flex:1}.line small{color:#666}
+.dish{border:1px solid #e6e6ec;border-radius:16px;overflow:hidden;background:#fff}
+.dish img{width:100%;height:104px;object-fit:cover;display:block;background:#f0ead8}
+.dish .noimg{height:104px;display:flex;align-items:center;justify-content:center;font-size:42px;background:#f7f0d8}
+.dish .in{padding:10px}.dish b{display:block;line-height:1.25}.dish small{color:#666}
+.dish .price{color:#0a7a3d;font-weight:900;font-size:18px;margin:5px 0}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:38px;height:38px;border-radius:11px;border:0;background:#111116;color:#f5c542;font-size:21px;font-weight:900;cursor:pointer}
+.qty output{font-weight:900;min-width:20px;text-align:center;font-size:17px}
+.mirror label{color:#14141a}
+.mirror input,.mirror select,.mirror textarea{background:#fff;color:#14141a;border-color:#d5d5de}
+.mirror .chk{background:#f6f6f9;border-color:#d5d5de;color:#14141a}
+.tot{font-size:19px;font-weight:900;text-align:right;margin:10px 0;line-height:1.5}
+.qrbox{text-align:center;padding:14px}.qrbox img{width:190px;height:190px;border:6px solid #111116;border-radius:14px;background:#fff}
+.foot{text-align:center;color:#555;font-size:13px;padding:12px;line-height:1.6}.foot a{color:#0a7a3d;font-weight:800}
+.cartbar{position:fixed;left:0;right:0;bottom:0;background:#111116;border-top:2px solid #f5c542;padding:10px 14px;display:none;z-index:9}
+.cartbar .in{max-width:980px;margin:auto;display:flex;gap:10px;align-items:center}
+.cartbar b{flex:1;font-size:17px}.cartbar button{background:#25d366;color:#062b16;border:0;border-radius:13px;padding:13px 16px;font-weight:900;font-size:16px;cursor:pointer}
+@media(max-width:420px){.menu{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr 1fr}}
 </style></head><body><div class="wrap">
 <div class="logos"><span>🛡️ TorreSZStore</span><span>🏍️ Red Repas</span></div>
-<span class="badge" style="margin-top:14px">DEMO EN UN TOQUE · EJEMPLO</span>
-<h1>Prueba tu negocio antes de comprarlo.</h1>
-<p class="sub">No te enseñamos todo. Contesta 4 preguntas, armamos un <b>negocio espejo</b> con tu problema y solo ves la solución que te sirve.</p>
+<span class="badge">DEMO EN UN TOQUE · RECABACIÓN RÁPIDA</span>
+<h1>Vamos a armar tu página ahorita.</h1>
+<p class="sub">Me pasas los datos básicos y <b>en este mismo instante</b> ves tu página espejo funcionando: menú con fotos y precios, carrito y pedido por WhatsApp. Si te gusta, la armamos bien como debe de ser.</p>
 <div class="bar"><i id="bar" style="width:20%"></i></div>
-<section id="quiz" class="card"></section>
-<section id="result" class="card hidden"></section>
-<p><small>BASE Tu Negocio en un Toque: $4,999 MXN pago único. EXTRAS precio por definir. Demo Ejemplo, sin resultados garantizados. https://lnk.bio/torreSZStore</small></p>
+<nav class="steps" id="steps"></nav>
+<div id="saved" class="ok hidden">💾 Guardado en este celular. Puedes cerrar y seguir donde ibas.</div>
+
+<!-- PASO 1 -->
+<section class="card stepsec" data-step="1">
+<h2>1 · Tu negocio</h2>
+<label>Nombre del negocio *</label><input id="f_nombre" maxlength="60" placeholder="Ej. Barbacoa y Menudo Don Pancho">
+<div class="row2"><div><label>Giro</label><select id="f_giro">
+<option>Taquería / comida rápida</option><option>Restaurante / boneless</option><option>Cafetería</option>
+<option>Barbería / uñas / peluquería</option><option>Cafetería escolar</option><option>Gimnasio</option>
+<option>Tienda / abarrotes</option><option>Otro negocio</option></select></div>
+<div><label>Responsable</label><input id="f_responsable" maxlength="50" placeholder="Tu nombre"></div></div>
+<label>WhatsApp de pedidos * (10 dígitos)</label><input id="f_whatsapp" inputmode="tel" maxlength="16" placeholder="Ej. 812 000 0000">
+<small>A ese número le llegará el pedido escrito. Tú tocas enviar; no es envío automático.</small>
+<label>Horarios</label><input id="f_horarios" maxlength="90" placeholder="Ej. Lun a Dom 8:00 a.m. – 10:00 p.m.">
+<label>Dirección / zona</label><input id="f_direccion" maxlength="110" placeholder="Calle, número, colonia, ciudad">
+<div class="row2"><div><label>Sucursales</label><input id="f_sucursales" maxlength="40" placeholder="Ej. 1 (Escobedo)"></div>
+<div><label>¿Qué te duele hoy?</label><select id="f_dolor">
+<option>Pedidos desordenados por WhatsApp</option><option>Cobro / cuentas / cortes</option>
+<option>Clientes no regresan</option><option>Reparto / comisiones de apps</option>
+<option>Citas / agenda</option><option>Inventario / costos</option></select></div></div>
+<button class="cta gold" onclick="go(2)">Siguiente: logo y fotos →</button>
+</section>
+
+<!-- PASO 2 -->
+<section class="card stepsec hidden" data-step="2">
+<h2>2 · Logo y fotos de tus platillos</h2>
+<label>📷 Logo del negocio</label>
+<input type="file" id="in_logo" accept="image/*">
+<div class="thumbs" id="logo_prev"></div>
+<label>🍽️ Fotos de platillos / productos (varias de una vez)</label>
+<input type="file" id="in_fotos" accept="image/*" multiple>
+<div class="thumbs" id="fotos_prev"></div>
+<small>Las fotos se quedan en este celular para la demo; no se suben a ningún servidor. En el paso 3 le asignas foto a cada producto.</small>
+<button class="cta ghost mini" onclick="go(1)">← Atrás</button>
+<button class="cta gold" onclick="go(3)">Siguiente: productos y precios →</button>
+</section>
+
+<!-- PASO 3 -->
+<section class="card stepsec hidden" data-step="3">
+<h2>3 · Productos y precios</h2>
+<div id="prods"></div>
+<button class="cta ghost mini" onclick="addProd()">＋ Agregar producto</button>
+<h3>⚡ Pegado rápido</h3>
+<small>Una línea por producto, precio al final. Ej.:<br>Tacos de pastor $25<br>Refresco 600 ml 25</small>
+<textarea id="paste" placeholder="Pega aquí tu lista…"></textarea>
+<button class="cta gold mini" onclick="pasteProds()">Convertir lista en productos</button>
+<button class="cta ghost mini" onclick="go(2)">← Atrás</button>
+<button class="cta gold" onclick="go(4)">Siguiente: servicio y redes →</button>
+</section>
+
+<!-- PASO 4 -->
+<section class="card stepsec hidden" data-step="4">
+<h2>4 · Servicio, redes y carpeta</h2>
+<label class="chk"><input type="checkbox" id="f_dom"> 🛵 A domicilio</label>
+<label class="chk"><input type="checkbox" id="f_rec"> 🥡 Para recoger</label>
+<label class="chk"><input type="checkbox" id="f_mesa"> 🍽️ En mesa (QR/NFC en mesa)</label>
+<label class="chk"><input type="checkbox" id="f_citas"> 📅 Con citas</label>
+<div class="row2"><div><label>Costo de envío $</label><input id="f_envio" inputmode="decimal" placeholder="40"></div>
+<div><label>Mínimo a domicilio $</label><input id="f_minimo" inputmode="decimal" placeholder="100"></div></div>
+<div class="row2"><div><label>¿Cuántas mesas?</label><input id="f_mesas" inputmode="numeric" placeholder="Ej. 8"></div>
+<div><label>Formas de pago</label><input id="f_pagos" maxlength="80" placeholder="Efectivo, transferencia, tarjeta"></div></div>
+<h3>Redes sociales</h3>
+<label>Facebook</label><input id="f_fb" placeholder="https://facebook.com/tunegocio">
+<label>Instagram</label><input id="f_ig" placeholder="https://instagram.com/tunegocio">
+<label>TikTok</label><input id="f_tk" placeholder="https://tiktok.com/@tunegocio">
+<label>Dominio / sitio actual (si tienes)</label><input id="f_dominio" placeholder="Ej. tunegocio.com">
+<h3>📁 Tu carpeta del negocio</h3>
+<div class="warn">Así trabajamos: creas un <b>Gmail normal gratuito</b> de tu negocio y una carpeta en Drive llamada <b>“Tu Negocio — TorreSZStore”</b>, la compartes con TorreSZStore como <b>Editor</b> y ahí quedan tu base de datos y respaldos. <b>Nunca nos des tu contraseña.</b></div>
+<label>Correo Gmail del negocio</label><input id="f_correo" inputmode="email" placeholder="Ej. tunegocioescobedo@gmail.com">
+<label>Enlace de la carpeta Drive compartida</label><input id="f_drive" placeholder="https://drive.google.com/drive/folders/…">
+<button class="cta ghost mini" onclick="go(3)">← Atrás</button>
+<button class="cta gold" onclick="go(5)">✨ Ver mi página funcionando →</button>
+</section>
+
+<!-- PASO 5 -->
+<section class="stepsec hidden" data-step="5">
+<div id="avisos"></div>
+<div class="mirror" id="mirror"></div>
+<div class="card">
+<h2>¿Te gustó cómo se ve?</h2>
+<p class="sub">Esto es la demo espejo con tus datos. La página formal lleva además tu base de ventas en tu carpeta Drive, reseñas, QR/NFC y manual. <b>BASE $4,999 MXN pago único</b>, sin mensualidad ni comisión. EXTRAS (en mesa, comandera/POS, lealtad, Red Repas) precio por definir.</p>
+<a class="cta" id="btn_cierre" href="#" target="_blank" rel="noopener">💬 Quiero que me la armen bien</a>
+<h3>Guardar / exportar tus datos</h3>
+<button class="cta ghost mini" onclick="exportJSON()">⬇️ Datos (JSON)</button>
+<button class="cta ghost mini" onclick="exportTXT()">⬇️ Resumen (TXT)</button>
+<button class="cta ghost mini" onclick="exportPage()">⬇️ Página espejo (HTML)</button>
+<a class="cta ghost mini" id="btn_datos_wa" href="#" target="_blank" rel="noopener" style="text-decoration:none">📲 Mandar datos a TorreSZStore</a>
+<small>La página espejo HTML se abre en cualquier celular o compu, sin internet para verla; el pedido sale por WhatsApp.</small>
+<button class="cta ghost mini" onclick="go(1)">← Corregir datos</button>
+<button class="cta ghost mini" onclick="resetAll()">↻ Empezar de cero</button>
 </div>
+</section>
+
+<p><small>BASE Tu Negocio en un Toque: $4,999 MXN pago único. Prueba 7 días si encaja: $2,500 + $2,499. EXTRAS precio por definir. Demo Ejemplo, sin resultados garantizados. Nunca pedimos contraseñas. https://lnk.bio/torreSZStore</small></p>
+<div class="logos" style="justify-content:center"><span>🛡️ TorreSZStore</span><span>🏍️ Red Repas</span></div>
+</div>
+<div class="cartbar" id="cartbar"><div class="in"><b id="cartinfo"></b><button onclick="document.getElementById('checkout').scrollIntoView({behavior:'smooth'})">Ver pedido ↓</button></div></div>
 <script>
-const Q=[
- {k:'giro',t:'1 · ¿Qué negocio tienes?',o:[['🍗 Restaurante / boneless','restaurante'],['🌮 Taquería / comida rápida','taqueria'],['☕ Cafetería','cafe'],['💈 Barbería / uñas / peluquería','citas'],['🏫 Cafetería escolar','escuela'],['🏋️ Gimnasio','gym']]},
- {k:'dolor',t:'2 · ¿Qué problema te duele hoy?',o:[['📱 Pedidos desordenados por WhatsApp','pedidos'],['🧾 Cobro / cuentas / cortes','cobro'],['🔁 Clientes no regresan','lealtad'],['🛵 Reparto / comisiones apps','reparto'],['📅 Citas / agenda','citas'],['📦 Inventario / costos','costos']]},
- {k:'volumen',t:'3 · ¿Cuánto movimiento tienes?',o:[['🌱 Voy empezando','inicio'],['🔥 Ya vendo diario','diario'],['🏢 Varias sucursales / equipo','equipo']]},
- {k:'cuando',t:'4 · ¿Cuándo quieres empezar?',o:[['⚡ Esta semana','semana'],['🗓️ Este mes','mes'],['👀 Solo estoy viendo','viendo']]}
-];
-const SOL={
- pedidos:['Menú QR/NFC + pedido WhatsApp ordenado','Cliente escanea, elige y te llega pedido listo. BASE.'],
- cobro:['Comandera + POS + roles','Cocina prepara, caja cobra, cuenta pendiente visible. EXTRA.'],
- lealtad:['Lealtad sellos + reseña Google','Sello tras pago validado y regreso medible. EXTRA.'],
- reparto:['Red Repas + pedido directo','Menos dependencia de apps, repartidor verificado. EXTRA.'],
- citas:['Agenda citas por giro','Horarios, servicio y recordatorio manual un toque. EXTRA por desarrollar.'],
- costos:['Pantalla mañana + margen/costos','Tablero dueño y alerta si un platillo gana poco. EXTRA armado por activar.']
-};
-let step=0,ans={};
-const quiz=document.getElementById('quiz'),res=document.getElementById('result'),bar=document.getElementById('bar');
-function render(){
- bar.style.width=((step+1)/5*100)+'%';
- if(step<Q.length){const q=Q[step];
-  quiz.innerHTML='<div class="step">Pregunta '+(step+1)+' de 4</div><h2>'+q.t+'</h2>'+q.o.map(o=>'<button class="opt" onclick="pick(\''+q.k+'\',\''+o[1]+'\')">'+o[0]+'</button>').join('')+(step?'<button class="opt ghost" onclick="step--;render()">← Atrás</button>':'');
- }else{
-  quiz.innerHTML='<div class="step">Tu negocio espejo</div><h2>¿Cómo se llama tu negocio?</h2><input id="biz" placeholder="Ej. Tacos El Ejemplo" maxlength="40" autofocus onkeydown="if(event.keyCode===13)finish()"><button class="cta gold" onclick="finish()">✨ Armar mi demo</button><small>Datos solo en este celular. No se envía nada solo.</small>';
- }
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:0,maximumFractionDigits:2});
+const FIELDS=['nombre','giro','responsable','whatsapp','horarios','direccion','sucursales','dolor','envio','minimo','mesas','pagos','fb','ig','tk','dominio','correo','drive'];
+const CHECKS=['dom','rec','mesa','citas'];
+let S={logo:'',fotos:[],prods:[],lineas:[]};
+function ejemplo(){return{logo:'',fotos:[],lineas:[],
+ nombre:'Barbacoa y Menudo Don Pancho',giro:'Taquería / comida rápida',responsable:'',whatsapp:'812 580 7165',
+ horarios:'Lun a Dom 8:00 a.m. – 3:00 p.m.',direccion:'Escobedo, Nuevo León',sucursales:'1',dolor:'Pedidos desordenados por WhatsApp',
+ envio:'40',minimo:'100',mesas:'8',pagos:'Efectivo, transferencia',fb:'',ig:'',tk:'',dominio:'',correo:'',drive:'',
+ dom:true,rec:true,mesa:true,citas:false,
+ prods:[
+ {n:'Barbacoa para llevar',p:0,c:'Barbacoa',d:'Precios Ejemplo, se cambian en el paso 3',foto:-1,
+  opts:'Presentación (elige una): Kilo $380, Medio kilo $200, $200 de barbacoa $200, $100 de barbacoa $100\nSalsa (elige una): Verde $0, Roja $0, Sin salsa $0\n¿Con pozole? (elige una): Sí pozole chico $85, No $0\nExtras: Tortillas extra $15, Consomé $25, Cebolla y cilantro extra $10'},
+ {n:'Tacos de barbacoa (orden)',p:95,c:'Tacos',d:'Con cebolla, cilantro y salsa',foto:-1,
+  opts:'Salsa (elige una): Verde $0, Roja $0, Sin salsa $0\nExtras: Tortillas extra $15, Queso $20'},
+ {n:'Tacos dorados (orden)',p:85,c:'Tacos',d:'Doraditos, con crema y queso',foto:-1,
+  opts:'Salsa (elige una): Verde $0, Roja $0, Sin salsa $0\nExtras: Crema extra $10, Queso extra $15, Lechuga extra $10'},
+ {n:'Pozole',p:0,c:'Caldos',d:'Con tostadas, lechuga y rábano',foto:-1,
+  opts:'Tamaño (elige una): Chico $85, Grande $120\nExtras: Tostadas extra $15, Chicharrón $20'},
+ {n:'Menudo',p:0,c:'Caldos',d:'Con pan o tortilla',foto:-1,
+  opts:'Tamaño (elige una): Chico $85, Grande $120\nExtras: Tortillas extra $15, Pata $30'},
+ {n:'Refresco 600 ml',p:25,c:'Bebidas',d:'Bien frío',foto:-1,opts:''},
+ {n:'Agua fresca 1 L',p:45,c:'Bebidas',d:'Del día',foto:-1,opts:''}]}}
+function collect(){FIELDS.forEach(k=>S[k]=$('f_'+k).value.trim());CHECKS.forEach(k=>S[k]=$('f_'+k).checked);
+ document.querySelectorAll('.prod').forEach((el,i)=>{if(!S.prods[i])return;
+  S.prods[i].n=el.querySelector('.pn').value.trim();S.prods[i].p=parseFloat(el.querySelector('.pp').value)||0;
+  S.prods[i].c=el.querySelector('.pc').value.trim();S.prods[i].d=el.querySelector('.pd').value.trim();
+  S.prods[i].foto=parseInt(el.querySelector('.pf').value);const ot=el.querySelector('.po');if(ot)S.prods[i].opts=ot.value;});}
+function fill(){FIELDS.forEach(k=>$('f_'+k).value=S[k]||'');CHECKS.forEach(k=>$('f_'+k).checked=!!S[k]);
+ renderFotos();renderProds();}
+let saveT;function save(){collect();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('demoEnUnToqueV2',JSON.stringify(S));$('saved').classList.remove('hidden')}catch(e){$('saved').textContent='⚠️ Las fotos pesan mucho para guardar en este celular; exporta tus datos en el paso 5.';$('saved').classList.remove('hidden')}},400)}
+document.addEventListener('input',e=>{if(e.target.closest('.stepsec'))save()});
+document.addEventListener('change',e=>{if(e.target.closest('.stepsec'))save()});
+/* Pasos */
+const NAMES=['1 Negocio','2 Logo y fotos','3 Productos','4 Servicio','5 Tu página'];
+$('steps').innerHTML=NAMES.map((n,i)=>'<button onclick="go('+(i+1)+')" id="st'+(i+1)+'">'+n+'</button>').join('');
+function go(n){collect();document.querySelectorAll('.stepsec').forEach(s=>s.classList.toggle('hidden',+s.dataset.step!==n));
+ NAMES.forEach((_,i)=>$('st'+(i+1)).classList.toggle('on',i+1===n));
+ $('bar').style.width=(n/5*100)+'%';$('cartbar').style.display=(n===5&&cartCount())?'block':'none';
+ if(n===5)renderMirror();window.scrollTo({top:0,behavior:'smooth'});save()}
+/* Imágenes locales comprimidas */
+function shrink(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+ const m=700,sc=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement('canvas');
+ cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);
+ cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);cb(cv.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(file)}
+$('in_logo').addEventListener('change',e=>{if(e.target.files[0])shrink(e.target.files[0],d=>{S.logo=d;renderFotos();save()})});
+$('in_fotos').addEventListener('change',e=>{[...e.target.files].forEach(f=>shrink(f,d=>{S.fotos.push(d);renderFotos();renderProds();save()}))});
+function renderFotos(){
+ $('logo_prev').innerHTML=S.logo?'<figure><img src="'+S.logo+'"><figcaption>Tu logo</figcaption><button onclick="S.logo=\'\';renderFotos();save()">Quitar</button></figure>':'';
+ $('fotos_prev').innerHTML=S.fotos.map((f,i)=>'<figure><img src="'+f+'"><figcaption>Foto '+(i+1)+'</figcaption><button onclick="delFoto('+i+')">Quitar</button></figure>').join('');}
+function delFoto(i){S.fotos.splice(i,1);S.prods.forEach(p=>{if(p.foto===i)p.foto=-1;else if(p.foto>i)p.foto--});renderFotos();renderProds();save()}
+/* Productos */
+function fotoOpts(sel){return '<option value="-1">Sin foto</option>'+S.fotos.map((_,i)=>'<option value="'+i+'"'+(sel===i?' selected':'')+'>Foto '+(i+1)+'</option>').join('')}
+function renderProds(){collectSilent();
+ $('prods').innerHTML=S.prods.map((p,i)=>'<div class="prod"><b>Producto '+(i+1)+'</b>'+
+ '<label>Nombre</label><input class="pn" value="'+esc(p.n)+'" maxlength="60">'+
+ '<div class="row2"><div><label>Precio $</label><input class="pp" inputmode="decimal" value="'+(p.p||'')+'"></div>'+
+ '<div><label>Categoría</label><input class="pc" value="'+esc(p.c)+'" maxlength="30"></div></div>'+
+ '<label>Descripción corta</label><input class="pd" value="'+esc(p.d)+'" maxlength="80">'+
+ '<label>Foto</label><select class="pf">'+fotoOpts(p.foto)+'</select>'+
+ '<label>Extras / opciones (una línea por grupo)</label><textarea class="po" placeholder="Salsa (elige una): Verde $0, Roja $0, Sin salsa $0\nExtras: Tortillas extra $15, Queso $20">'+esc(p.opts||'')+'</textarea>'+
+ '<small>Grupo con (elige una) = escoge 1. Sin eso = puede marcar varios. Precio al final de cada opción.</small>'+
+ '<button class="cta ghost mini" onclick="preset('+i+',\'barbacoa\')">🌮 Extras barbacoa</button>'+
+ '<button class="cta ghost mini" onclick="preset('+i+',\'presentacion\')">⚖️ Kilo / $100 / $200</button>'+
+ '<button class="del" onclick="delProd('+i+')">🗑 Quitar producto</button></div>').join('')||'<p class="sub">Sin productos todavía. Agrega el primero 👇</p>'}
+function collectSilent(){document.querySelectorAll('.prod').forEach((el,i)=>{if(!S.prods[i])return;
+ S.prods[i].n=el.querySelector('.pn').value.trim();S.prods[i].p=parseFloat(el.querySelector('.pp').value)||0;
+ S.prods[i].c=el.querySelector('.pc').value.trim();S.prods[i].d=el.querySelector('.pd').value.trim();
+ S.prods[i].foto=parseInt(el.querySelector('.pf').value);const ot=el.querySelector('.po');if(ot)S.prods[i].opts=ot.value})}
+function preset(i,tipo){collectSilent();const lineas=tipo==='barbacoa'
+ ?'Salsa (elige una): Verde $0, Roja $0, Sin salsa $0\n¿Con pozole? (elige una): Sí pozole chico $85, No $0\nExtras: Tortillas extra $15, Consomé $25'
+ :'Presentación (elige una): Kilo $380, Medio kilo $200, $200 de barbacoa $200, $100 de barbacoa $100';
+ S.prods[i].opts=((S.prods[i].opts||'').trim()?(S.prods[i].opts.trim()+'\n'):'')+lineas;renderProds();save()}
+function addProd(){collectSilent();S.prods.push({n:'',p:0,c:'',d:'',foto:-1,opts:''});renderProds();save();
+ const els=document.querySelectorAll('.prod .pn');if(els.length)els[els.length-1].focus()}
+function delProd(i){collectSilent();S.prods.splice(i,1);S.lineas=S.lineas.filter(l=>l.i!==i);S.lineas.forEach(l=>{if(l.i>i)l.i--});renderProds();save()}
+function pasteProds(){const lines=$('paste').value.split('\n').map(l=>l.trim()).filter(Boolean);let added=0;
+ lines.forEach(l=>{const m=l.match(/^(.*?)[\s$]*([\d]+(?:[.,]\d{1,2})?)\s*$/);
+  if(m&&m[1].trim()){S.prods.push({n:m[1].replace(/[-–—:]+$/,'').trim(),p:parseFloat(m[2].replace(',','.')),c:'',d:'',foto:-1,opts:''});added++}});
+ if(added){$('paste').value='';renderProds();save();alert('✅ '+added+' productos agregados. Revisa precios y ponles foto si quieres.')}
+ else alert('No encontré productos con precio al final. Ej.: Tacos de pastor $25')}
+/* Página espejo funcional */
+function waNum(){let d=(S.whatsapp||'').replace(/\D/g,'');if(d.length===10)d='521'+d;else if(d.length===12&&d.startsWith('52'))d='521'+d.slice(2);return d}
+function safeUrl(u){u=(u||'').trim();return /^https?:\/\//i.test(u)?u:''}
+function parseOpts(text){return (text||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+ const idx=l.indexOf(':');if(idx<0)return null;
+ let titulo=l.slice(0,idx).trim();const una=/\(elige una\)/i.test(titulo);
+ titulo=titulo.replace(/\(elige una\)/i,'').trim();
+ const opciones=l.slice(idx+1).split(',').map(o=>o.trim()).filter(Boolean).map(o=>{
+  const m=o.match(/^(.*?)\s*\$?([\d]+(?:[.,]\d{1,2})?)?$/);
+  return{n:(m?m[1]:o).trim(),p:m&&m[2]?parseFloat(m[2].replace(',','.')):0}}).filter(o=>o.n);
+ return opciones.length?{titulo,una,opciones}:null}).filter(Boolean)}
+function cartCount(){return S.lineas.reduce((a,l)=>a+l.q,0)}
+function cartSubtotal(){return S.lineas.reduce((a,l)=>a+l.unit*l.q,0)}
+function localQty(i,d){const o=document.getElementById('q'+i);o.textContent=Math.max(1,(parseInt(o.textContent)||1)+d)}
+function addLine(i){const p=S.prods[i],grupos=parseOpts(p.opts),sel=[];
+ grupos.forEach((g,gi)=>{
+  if(g.una){const r=document.querySelector('input[name="opt-'+i+'-'+gi+'"]:checked');
+   const oi=r?parseInt(r.value):0;sel.push({g:g.titulo,n:g.opciones[oi].n,p:g.opciones[oi].p})}
+  else document.querySelectorAll('input[name="opt-'+i+'-'+gi+'"]:checked').forEach(c=>{
+   const o=g.opciones[parseInt(c.value)];sel.push({g:g.titulo,n:o.n,p:o.p})})});
+ const unit=(p.p||0)+sel.reduce((a,o)=>a+o.p,0);
+ const q=parseInt((document.getElementById('q'+i)||{}).textContent)||1;
+ const firma=i+'|'+sel.map(o=>o.g+':'+o.n).join('|');
+ const ex=S.lineas.find(l=>l.firma===firma);
+ if(ex)ex.q+=q;else S.lineas.push({i,q,opts:sel,unit,firma});
+ renderMirror(true);save()}
+function lineQty(idx,d){S.lineas[idx].q+=d;if(S.lineas[idx].q<=0)S.lineas.splice(idx,1);renderMirror(true);save()}
+function tipoEntrega(){const r=document.querySelector('input[name=tipo]:checked');return r?r.value:'recoger'}
+function renderMirror(keep){
+ collect();const prev=keep?{tipo:tipoEntrega(),nombre:($('c_nombre')||{}).value||'',tel:($('c_tel')||{}).value||'',
+  dir:($('c_dir')||{}).value||'',mesa:($('c_mesa')||{}).value||'',pago:($('c_pago')||{}).value||'Efectivo',notas:($('c_notas')||{}).value||''}:null;
+ const avisos=[];
+ if(!S.nombre)avisos.push('Falta el <b>nombre del negocio</b> (paso 1).');
+ if(waNum().length<12)avisos.push('Falta un <b>WhatsApp de pedidos</b> válido de 10 dígitos (paso 1); sin eso el botón de pedido no jala.');
+ if(!S.prods.some(p=>p.n&&p.p>0))avisos.push('Faltan <b>productos con precio</b> (paso 3).');
+ if(!S.logo)avisos.push('Sin logo todavía (paso 2): se ve el escudo Ejemplo. Con su logo se convence más.');
+ if(S.drive&&!safeUrl(S.drive))avisos.push('El enlace de carpeta Drive no se ve válido; pégalo completo desde Drive → Compartir → Copiar enlace.');
+ $('avisos').innerHTML=avisos.length?'<div class="warn">⚠️ Para dejarla lista:<br>• '+avisos.join('<br>• ')+'</div>'
+  :'<div class="ok">✅ Datos completos. Así se vería su página; pruébala pidiendo algo 👇</div>';
+ const tipos=[];if(S.dom)tipos.push(['domicilio','🛵 A domicilio']);if(S.rec)tipos.push(['recoger','🥡 Para recoger']);
+ if(S.mesa)tipos.push(['mesa','🍽️ En mesa']);if(S.citas)tipos.push(['cita','📅 Cita']);
+ if(!tipos.length)tipos.push(['recoger','🥡 Para recoger']);
+ const tipoSel=prev&&tipos.some(t=>t[0]===prev.tipo)?prev.tipo:tipos[0][0];
+ const envio=tipoSel==='domicilio'?(parseFloat(S.envio)||0):0;
+ const sub=cartSubtotal(),total=sub+envio;
+ const cats=[...new Set(S.prods.filter(p=>p.n).map(p=>p.c||'Menú'))];
+ const menuHtml=cats.map(c=>'<h3>'+esc(c)+'</h3><div class="menu">'+S.prods.map((p,i)=>{
+  if(!p.n||(p.c||'Menú')!==c)return'';
+  const img=p.foto>=0&&S.fotos[p.foto]?'<img src="'+S.fotos[p.foto]+'" alt="">':'<div class="noimg">🍽️</div>';
+  const grupos=parseOpts(p.opts);
+  const optsHtml=grupos.length?'<details open><summary>👆 Personalizar</summary>'+grupos.map((g,gi)=>
+   '<div class="optg"><b>'+esc(g.titulo)+'</b>'+g.opciones.map((o,oi)=>
+   '<label class="chk"><input type="'+(g.una?'radio':'checkbox')+'" name="opt-'+i+'-'+gi+'" value="'+oi+'"'+(g.una&&oi===0?' checked':'')+'> '+esc(o.n)+(o.p?' · +'+money(o.p):'')+'</label>').join('')+'</div>').join('')+'</details>':'';
+  const precio=p.p>0?money(p.p):(grupos.length&&grupos[0].opciones.length?'desde '+money(Math.min(...grupos[0].opciones.map(o=>o.p))):money(0));
+  return '<div class="dish">'+img+'<div class="in"><b>'+esc(p.n)+'</b>'+(p.d?'<small>'+esc(p.d)+'</small>':'')+
+  '<div class="price">'+precio+'</div>'+optsHtml+
+  '<div class="qty"><button onclick="localQty('+i+',-1)">−</button><output id="q'+i+'">1</output><button onclick="localQty('+i+',1)">＋</button></div>'+
+  '<button class="addbtn" onclick="addLine('+i+')">🛒 Agregar al pedido</button></div></div>'}).join('')+'</div>').join('');
+ const redes=[['Facebook',safeUrl(S.fb)],['Instagram',safeUrl(S.ig)],['TikTok',safeUrl(S.tk)]].filter(r=>r[1]);
+ const qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=380x380&margin=10&data='+encodeURIComponent(location.href.split('#')[0]);
+ $('mirror').innerHTML=
+ '<div class="hero">'+(S.logo?'<img class="logo" src="'+S.logo+'" alt="">':'<div style="font-size:64px">🛡️</div>')+
+ '<h2>'+esc(S.nombre||'Tu Negocio')+'</h2><p>'+esc(S.giro||'')+'</p>'+
+ (S.horarios?'<p>🕐 '+esc(S.horarios)+'</p>':'')+(S.direccion?'<p>📍 '+esc(S.direccion)+'</p>':'')+
+ '<div>'+tipos.map(t=>'<span class="pill">'+t[1]+'</span>').join('')+'</div></div>'+
+ '<div class="body">'+
+ (S.fotos.length?'<div class="gallery">'+S.fotos.map(f=>'<img src="'+f+'" alt="">').join('')+'</div>':'')+
+ '<h2 style="color:#14141a">Menú · pide en un toque</h2>'+(menuHtml||'<p>Agrega productos en el paso 3.</p>')+
+ '<div id="checkout"><h3>Tu pedido</h3>'+
+ (S.lineas.length?S.lineas.map((l,idx)=>'<div class="line"><div class="inf"><b>'+l.q+' x '+esc(S.prods[l.i]?S.prods[l.i].n:'Producto')+'</b>'+
+  (l.opts.length?'<small>'+l.opts.map(o=>esc(o.g)+': '+esc(o.n)+(o.p?' (+'+money(o.p)+')':'')).join('<br>')+'</small>':'')+
+  '</div><b>'+money(l.unit*l.q)+'</b><div class="qty"><button onclick="lineQty('+idx+',-1)">−</button><button onclick="lineQty('+idx+',1)">＋</button></div></div>').join('')
+  :'<p style="color:#666">Todavía vacío: toca <b>Agregar al pedido</b> en un platillo 👆</p>')+
+ tipos.map(t=>'<label class="chk"><input type="radio" name="tipo" value="'+t[0]+'"'+(t[0]===tipoSel?' checked':'')+' onchange="renderMirror(true)"> '+t[1]+'</label>').join('')+
+ (tipoSel==='mesa'?'<label>Número de mesa</label><input id="c_mesa" inputmode="numeric" placeholder="Ej. 3" value="'+esc(prev?prev.mesa:'')+'">':'')+
+ '<label>Tu nombre</label><input id="c_nombre" placeholder="¿A nombre de quién?" value="'+esc(prev?prev.nombre:'')+'">'+
+ '<label>Tu WhatsApp</label><input id="c_tel" inputmode="tel" placeholder="10 dígitos" value="'+esc(prev?prev.tel:'')+'">'+
+ (tipoSel==='domicilio'?'<label>Dirección de entrega</label><input id="c_dir" placeholder="Calle, número, colonia, referencias" value="'+esc(prev?prev.dir:'')+'">':'')+
+ '<label>Forma de pago</label><select id="c_pago">'+['Efectivo','Transferencia','Tarjeta'].map(p=>'<option'+(prev&&prev.pago===p?' selected':'')+'>'+p+'</option>').join('')+'</select>'+
+ (S.pagos?'<small style="color:#666">Aceptamos: '+esc(S.pagos)+'</small>':'')+
+ '<label>Notas</label><textarea id="c_notas" placeholder="Sin cebolla, salsa aparte…">'+esc(prev?prev.notas:'')+'</textarea>'+
+ '<div class="tot">Subtotal '+money(sub)+(envio?'<br>Envío '+money(envio):'')+'<br>Total '+money(total)+'</div>'+
+ (tipoSel==='domicilio'&&parseFloat(S.minimo)>0&&sub<parseFloat(S.minimo)&&sub>0?'<div class="warn">Mínimo a domicilio: '+money(S.minimo)+' en productos.</div>':'')+
+ '<button class="cta" onclick="pedir()">💬 Pedir por WhatsApp</button>'+
+ '<small style="color:#666;text-align:center">Se abre WhatsApp con tu pedido ya escrito; tú tocas enviar.</small></div>'+
+ '<div class="qrbox"><h3>📷 Escanea y pide</h3><img src="'+qrUrl+'" alt="QR de esta demo"><p style="color:#555">Este QR abre esta demo. En la página formal, el QR/NFC de mesa y mostrador abre el menú de '+esc(S.nombre||'tu negocio')+'.</p></div>'+
+ '<div class="foot">'+(redes.length?redes.map(r=>'<a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+r[0]+'</a>').join(' · ')+'<br>':'')+
+ 'Página de pedidos por TorreSZStore · BASE $4,999 pago único<br><a href="https://lnk.bio/torreSZStore" target="_blank" rel="noopener">https://lnk.bio/torreSZStore</a></div>'+
+ '</div>';
+ $('cartbar').style.display=cartCount()?'block':'none';
+ $('cartinfo').textContent='🛒 '+cartCount()+' producto(s) · '+money(total);
+ const resumen=encodeURIComponent('Hola TorreSZStore, ya vi mi página espejo de '+ (S.nombre||'mi negocio') +' y quiero que me la armen bien. Giro: '+S.giro+'. Problema: '+S.dolor+'.');
+ $('btn_cierre').href='https://wa.me/5218125807165?text='+resumen;
+ $('btn_datos_wa').href='https://wa.me/5218125807165?text='+encodeURIComponent(resumenDatos());
 }
-function pick(k,v){ans[k]=v;step++;render()}
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function finish(){
- const name=(document.getElementById('biz').value||'Tu Negocio Ejemplo').trim();
- const sol=SOL[ans.dolor]||SOL.pedidos;
- const fit=ans.cuando==='viendo'?'Curioso: demo corta, sin presión.':(ans.volumen==='inicio'?'En arranque: BASE primero, extras después.':'Calificado: demo enfocada + prueba 7 días.');
- const msg=encodeURIComponent('Hola TorreSZStore, quiero mi Demo en un Toque. Negocio: '+name+'. Giro: '+ans.giro+'. Problema: '+ans.dolor+'.');
- quiz.classList.add('hidden');res.classList.remove('hidden');bar.style.width='100%';
- res.innerHTML='<span class="pill">NEGOCIO ESPEJO · EJEMPLO</span><h2>'+esc(name)+'</h2><p class="sub">'+fit+'<br>Giro: '+esc(ans.giro||'')+' · Problema: '+esc(ans.dolor||'')+'</p>'+
- '<div class="phone"><b>📱 Así lo vería tu cliente</b><div class="row"><span>Menú / servicio</span><b>QR · NFC</b></div><div class="row"><span>Pedido / cita</span><b>Un toque</b></div><div class="row"><span>Confirmación</span><b>WhatsApp escrito</b></div></div>'+
- '<h2>🎯 Solo te enseñamos esto</h2><p><b>'+sol[0]+'</b><br><span class="sub">'+sol[1]+'</span></p>'+
- '<ul><li>✅ Demo guiada de tu problema, no tour eterno</li><li>✅ Objeciones ensayadas con simulador interno</li><li>✅ Prueba 7 días si encaja: $2,500 + $2,499</li></ul>'+
- '<a class="cta" href="https://wa.me/5218125807165?text='+msg+'">💬 Pedir mi demo por WhatsApp</a>'+
- '<button class="opt ghost" onclick="location.reload()">↻ Probar otro negocio</button>'+
- '<small>Sin promesa de ventas. WhatsApp abre chat escrito; tú tocas enviar.</small>';
-}
-render();
-</script></body></html>
+function pedir(){collect();
+ if(!S.lineas.length)return alert('Agrega al menos un producto con el botón Agregar al pedido');
+ if(waNum().length<12)return alert('Falta el WhatsApp de pedidos del negocio (paso 1).');
+ const tipo=tipoEntrega(),sub=cartSubtotal(),envio=tipo==='domicilio'?(parseFloat(S.envio)||0):0;
+ if(tipo==='domicilio'&&parseFloat(S.minimo)>0&&sub<parseFloat(S.minimo))return alert('Mínimo a domicilio: '+money(S.minimo)+' en productos.');
+ const nombre=($('c_nombre')||{}).value||'';if(!nombre.trim())return alert('Pon tu nombre para el pedido.');
+ const folio='DEMO-'+new Date().toTimeString().slice(0,5).replace(':','');
+ let t='🧾 *Pedido '+folio+' — '+(S.nombre||'Negocio')+'*\n';
+ S.lineas.forEach(l=>{t+='• '+l.q+' x '+(S.prods[l.i]?S.prods[l.i].n:'Producto')+' — '+money(l.unit*l.q)+'\n';l.opts.forEach(o=>{t+='   - '+o.g+': '+o.n+(o.p?' (+'+money(o.p)+')':'')+'\n'})});
+ t+='Subtotal: '+money(sub)+'\n';if(envio)t+='Envío: '+money(envio)+'\n';t+='*Total: '+money(sub+envio)+'*\n';
+ t+='Tipo: '+({domicilio:'A domicilio',recoger:'Para recoger',mesa:'En mesa',cita:'Cita'}[tipo]||tipo)+'\n';
+ if(tipo==='mesa')t+='Mesa: '+((($('c_mesa')||{}).value)||'—')+'\n';
+ t+='Nombre: '+nombre+'\n';const tel=($('c_tel')||{}).value;if(tel)t+='WhatsApp cliente: '+tel+'\n';
+ if(tipo==='domicilio')t+='Dirección: '+((($('c_dir')||{}).value)||'—')+'\n';
+ t+='Pago: '+((($('c_pago')||{}).value)||'Efectivo')+'\n';
+ const notas=($('c_notas')||{}).value;if(notas)t+='Notas: '+notas+'\n';
+ t+='— Pedido desde Demo en un Toque · TorreSZStore';
+ window.open('https://wa.me/'+waNum()+'?text='+encodeURIComponent(t),'_blank')}
+/* Exportar */
+function resumenDatos(){collect();const L=['DEMO EN UN TOQUE — DATOS DEL NEGOCIO','Negocio: '+S.nombre,'Giro: '+S.giro,
+ 'Responsable: '+S.responsable,'WhatsApp pedidos: '+S.whatsapp,'Horarios: '+S.horarios,'Dirección: '+S.direccion,
+ 'Sucursales: '+S.sucursales,'Dolor: '+S.dolor,'Servicio: '+[S.dom?'domicilio':'',S.rec?'recoger':'',S.mesa?'en mesa ('+(S.mesas||'?')+' mesas)':'',S.citas?'citas':''].filter(Boolean).join(', '),
+ 'Envío: '+money(S.envio)+' · Mínimo domicilio: '+money(S.minimo),'Pagos: '+S.pagos,
+ 'Facebook: '+S.fb,'Instagram: '+S.ig,'TikTok: '+S.tk,'Dominio actual: '+S.dominio,
+ 'Correo Gmail negocio: '+S.correo,'Carpeta Drive compartida: '+S.drive,
+ 'Logo: '+(S.logo?'sí (en este celular)':'no'),'Fotos: '+S.fotos.length,'','PRODUCTOS:'];
+ S.prods.filter(p=>p.n).forEach(p=>{L.push('- '+p.n+' — '+money(p.p)+(p.c?' ('+p.c+')':'')+(p.d?' · '+p.d:''));if(p.opts)p.opts.split('\n').forEach(o=>L.push('    '+o))});
+ L.push('','BASE $4,999 MXN pago único. EXTRAS precio por definir. https://lnk.bio/torreSZStore');return L.join('\n')}
+function download(name,content,type){const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([content],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const slug=()=>(S.nombre||'negocio').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'negocio';
+function exportJSON(){collect();download('demo-'+slug()+'-datos.json',JSON.stringify(S,null,2),'application/json')}
+function exportTXT(){download('demo-'+slug()+'-resumen.txt',resumenDatos())}
+function exportPage(){collect();const data=JSON.stringify({nombre:S.nombre,giro:S.giro,horarios:S.horarios,direccion:S.direccion,
+ whatsapp:waNum(),envio:parseFloat(S.envio)||0,minimo:parseFloat(S.minimo)||0,dom:S.dom,rec:S.rec,mesa:S.mesa,
+ logo:S.logo,fotos:S.fotos,prods:S.prods.filter(p=>p.n).map(p=>({n:p.n,p:p.p,d:p.d,foto:p.foto,grupos:parseOpts(p.opts)}))}).replace(/</g,'\\u003c');
+ const html='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+ +'<title>'+esc(S.nombre||'Mi negocio')+' — Pide en un toque</title><style>body{margin:0;font-family:system-ui,Arial;background:#0b0b0f;color:#fff}'
+ +'.w{max-width:900px;margin:auto;padding:16px}.hero{text-align:center;padding:18px}.hero img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid #f5c542}'
+ +'.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}'
+ +'.dish{background:#17171f;border:1px solid #2b2b38;border-radius:16px;padding:12px}.dish img{width:100%;height:160px;object-fit:cover;border-radius:12px}'
+ +'.price{color:#25d366;font-weight:900;font-size:19px}button{background:#f5c542;border:0;border-radius:11px;width:40px;height:40px;font-size:20px;font-weight:900;cursor:pointer}'
+ +'.chk{display:flex;gap:9px;align-items:center;background:#22222e;border-radius:11px;padding:9px;margin:5px 0;cursor:pointer}.chk input{width:20px;height:20px;margin:0}'
+ +'input,select,textarea{width:100%;padding:13px;border-radius:12px;border:2px solid #333344;background:#101018;color:#fff;font-size:16px;margin:5px 0 12px}'
+ +'.cta{display:block;width:100%;background:#25d366;color:#062b16;font-weight:900;border-radius:15px;padding:16px;font-size:18px;height:auto}'
+ +'.add{width:100%;background:#25d366;color:#062b16;height:auto;padding:12px;font-size:16px;margin-top:8px}'
+ +'.qty{display:flex;gap:10px;align-items:center}output{font-weight:900;min-width:22px;text-align:center}small{color:#a9a9b5}'
+ +'.line{border-bottom:1px solid #2b2b38;padding:8px 0}</style></head><body><div class="w">'
+ +'<div class="hero" id="hero"></div><div class="menu" id="menu"></div><h3>Tu pedido</h3><div id="lineas"></div>'
+ +'<label>Tipo</label><select id="tipo"></select><label>Tu nombre</label><input id="nom">'
+ +'<label>Dirección (si es a domicilio)</label><input id="dir"><label>Notas</label><textarea id="not"></textarea>'
+ +'<h3 id="tot"></h3><button class="cta" onclick="pedir()">💬 Pedir por WhatsApp</button>'
+ +'<p><small>Página espejo Demo en un Toque · TorreSZStore · BASE $4,999 pago único · https://lnk.bio/torreSZStore</small></p></div>'
+ +'<script>const D='+data+';const lineas=[];const money=n=>"$"+n.toLocaleString("es-MX");'
+ +'const esc=s=>String(s||"").replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;","\'":"&#39;"}[c]));'
+ +'document.getElementById("hero").innerHTML=(D.logo?\'<img src="\'+D.logo+\'">\':"<div style=font-size:60px>🛡️</div>")+"<h1>"+esc(D.nombre)+"</h1><p>"+esc(D.giro)+"</p><p>"+esc(D.horarios)+"</p><p>"+esc(D.direccion)+"</p>";'
+ +'document.getElementById("menu").innerHTML=D.prods.map((p,i)=>\'<div class="dish">\'+(p.foto>=0&&D.fotos[p.foto]?\'<img src="\'+D.fotos[p.foto]+\'">\':"")+"<b>"+esc(p.n)+"</b><br><small>"+esc(p.d)+\'</small><div class="price">\'+(p.p>0?money(p.p):"desde "+money(Math.min(...p.grupos[0].opciones.map(o=>o.p))))+"</div>"'
+ +'+p.grupos.map((g,gi)=>"<b>"+esc(g.titulo)+"</b>"+g.opciones.map((o,oi)=>\'<label class="chk"><input type="\'+(g.una?"radio":"checkbox")+\'" name="opt-\'+i+"-"+gi+\'" value="\'+oi+\'"\'+(g.una&&oi===0?" checked":"")+"> "+esc(o.n)+(o.p?" · +"+money(o.p):"")+"</label>").join("")).join("")'
+ +'+\'<div class="qty"><button onclick="lq(\'+i+\',-1)">−</button><output id="q\'+i+\'">1</output><button onclick="lq(\'+i+\',1)">＋</button></div><button class="add" onclick="add(\'+i+\')">🛒 Agregar al pedido</button></div>\').join("");'
+ +'const tipos=[];if(D.dom)tipos.push(["domicilio","A domicilio"]);if(D.rec)tipos.push(["recoger","Para recoger"]);if(D.mesa)tipos.push(["mesa","En mesa"]);'
+ +'document.getElementById("tipo").innerHTML=tipos.map(t=>\'<option value="\'+t[0]+\'">\'+t[1]+"</option>").join("");'
+ +'function lq(i,d){const o=document.getElementById("q"+i);o.textContent=Math.max(1,(parseInt(o.textContent)||1)+d)}'
+ +'function add(i){const p=D.prods[i],sel=[];p.grupos.forEach((g,gi)=>{if(g.una){const r=document.querySelector(\'input[name="opt-\'+i+"-"+gi+\'"]:checked\');const o=g.opciones[r?parseInt(r.value):0];sel.push({g:g.titulo,n:o.n,p:o.p})}else document.querySelectorAll(\'input[name="opt-\'+i+"-"+gi+\'"]:checked\').forEach(c=>{const o=g.opciones[parseInt(c.value)];sel.push({g:g.titulo,n:o.n,p:o.p})})});'
+ +'const unit=(p.p||0)+sel.reduce((a,o)=>a+o.p,0),q=parseInt(document.getElementById("q"+i).textContent)||1;'
+ +'lineas.push({i,q,opts:sel,unit});render()}'
+ +'function sub(){return lineas.reduce((a,l)=>a+l.unit*l.q,0)}'
+ +'function render(){document.getElementById("lineas").innerHTML=lineas.map((l,idx)=>\'<div class="line"><b>\'+l.q+" x "+esc(D.prods[l.i].n)+" — "+money(l.unit*l.q)+"</b><br><small>"+l.opts.map(o=>esc(o.g)+": "+esc(o.n)).join("<br>")+\'</small> <button onclick="lineas.splice(\'+idx+\',1);render()">✕</button></div>\').join("")||"<small>Vacío: agrega un platillo 👆</small>";tot()}'
+ +'function tot(){const e=document.getElementById("tipo").value==="domicilio"?D.envio:0;'
+ +'document.getElementById("tot").textContent="Total "+money(sub()+e)+(e?" (incluye envío "+money(e)+")":"")}'
+ +'document.getElementById("tipo").onchange=tot;render();'
+ +'function pedir(){if(!lineas.length)return alert("Agrega un producto");'
+ +'const tipo=document.getElementById("tipo").value,e=tipo==="domicilio"?D.envio:0;'
+ +'if(tipo==="domicilio"&&D.minimo&&sub()<D.minimo)return alert("Mínimo a domicilio "+money(D.minimo));'
+ +'let t="🧾 *Pedido — "+D.nombre+"*\\n";lineas.forEach(l=>{t+="• "+l.q+" x "+D.prods[l.i].n+" — "+money(l.unit*l.q)+"\\n";l.opts.forEach(o=>{t+="   - "+o.g+": "+o.n+(o.p?" (+"+money(o.p)+")":"")+"\\n"})});'
+ +'t+="*Total: "+money(sub()+e)+"*\\nTipo: "+tipo+"\\nNombre: "+document.getElementById("nom").value+"\\n";'
+ +'const dir=document.getElementById("dir").value;if(dir)t+="Dirección: "+dir+"\\n";'
+ +'const not=document.getElementById("not").value;if(not)t+="Notas: "+not+"\\n";'
+ +'window.open("https://wa.me/"+D.whatsapp+"?text="+encodeURIComponent(t),"_blank")}<\/script></body></html>';
+ download('pagina-'+slug()+'.html',html,'text/html;charset=utf-8')}
+function resetAll(){if(!confirm('¿Borrar los datos guardados en este celular y empezar de cero?'))return;
+ localStorage.removeItem('demoEnUnToqueV2');S=ejemplo();S.nombre='';S.whatsapp='';S.prods=[{n:'',p:0,c:'',d:'',foto:-1,opts:''}];S.lineas=[];
+ fill();go(1)}
+/* Inicio: recupera guardado o ejemplo editable */
+try{const saved=JSON.parse(localStorage.getItem('demoEnUnToqueV2'));S=saved&&saved.prods?saved:ejemplo();if(!Array.isArray(S.lineas))S.lineas=[]}catch(e){S=ejemplo()}
+fill();go(1);
+</script>
+</body></html>
