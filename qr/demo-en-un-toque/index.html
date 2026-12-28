@@ -1,0 +1,69 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo en un Toque — TorreSZStore</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0b0b0f;color:#fff}
+.wrap{max-width:520px;margin:auto;padding:18px}.badge{display:inline-block;background:#f5c542;color:#111;font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px}
+h1{font-size:34px;line-height:1.05;margin:14px 0 8px}h2{margin:8px 0}.sub{color:#cfcfd6;line-height:1.45}
+.card{background:#17171f;border:1px solid #2b2b38;border-radius:20px;padding:18px;margin:14px 0}
+.opt{display:block;width:100%;text-align:left;background:#22222e;color:#fff;border:2px solid #333344;border-radius:16px;padding:15px;margin:10px 0;font-size:17px;cursor:pointer}
+.cta{display:block;text-align:center;background:#25d366;color:#062b16;font-weight:900;text-decoration:none;border-radius:16px;padding:16px;font-size:18px;margin:12px 0;border:0;width:100%}
+.gold{background:#f5c542;color:#111}.ghost{background:transparent;color:#f5c542;border:2px solid #f5c542}
+input{width:100%;padding:15px;border-radius:14px;border:2px solid #333344;background:#101018;color:#fff;font-size:17px}
+.step{color:#f5c542;font-weight:800}.bar{height:8px;background:#2b2b38;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#f5c542;transition:.3s}
+.phone{background:#fff;color:#111;border-radius:26px;padding:16px;margin:12px 0}.phone .row{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:10px 0}
+.pill{display:inline-block;background:#111;color:#f5c542;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}
+small{color:#a9a9b5;line-height:1.4;display:block}.logos{display:flex;gap:10px;font-weight:900;flex-wrap:wrap}.logos span{border:1px solid #f5c542;color:#f5c542;border-radius:12px;padding:8px 10px}
+.hidden{display:none}li{margin:8px 0;line-height:1.4}
+</style></head><body><div class="wrap">
+<div class="logos"><span>🛡️ TorreSZStore</span><span>🏍️ Red Repas</span></div>
+<span class="badge" style="margin-top:14px">DEMO EN UN TOQUE · EJEMPLO</span>
+<h1>Prueba tu negocio antes de comprarlo.</h1>
+<p class="sub">No te enseñamos todo. Contestan 4 preguntas, armamos un <b>negocio espejo</b> con tu problema y solo ves la solución que te sirve.</p>
+<div class="bar"><i id="bar" style="width:20%"></i></div>
+<section id="quiz" class="card"></section>
+<section id="result" class="card hidden"></section>
+<p><small>BASE Tu Negocio en un Toque: $4,999 MXN pago único. EXTRAS precio por definir. Demo Ejemplo, sin resultados garantizados. https://lnk.bio/torreSZStore</small></p>
+</div>
+<script>
+const Q=[
+ {k:'giro',t:'1 · ¿Qué negocio tienes?',o:[['🍗 Restaurante / boneless','restaurante'],['🌮 Taquería / comida rápida','taqueria'],['☕ Cafetería','cafe'],['💈 Barbería / uñas / peluquería','citas'],['🏫 Cafetería escolar','escuela'],['🏋️ Gimnasio','gym']]},
+ {k:'dolor',t:'2 · ¿Qué problema te duele hoy?',o:[['📱 Pedidos desordenados por WhatsApp','pedidos'],['🧾 Cobro / cuentas / cortes','cobro'],['🔁 Clientes no regresan','lealtad'],['🛵 Reparto / comisiones apps','reparto'],['📅 Citas / agenda','citas'],['📦 Inventario / costos','costos']]},
+ {k:'volumen',t:'3 · ¿Cuánto movimiento tienes?',o:[['🌱 Voy empezando','inicio'],['🔥 Ya vendo diario','diario'],['🏢 Varias sucursales / equipo','equipo']]},
+ {k:'cuando',t:'4 · ¿Cuándo quieres empezar?',o:[['⚡ Esta semana','semana'],['🗓️ Este mes','mes'],['👀 Solo estoy viendo','viendo']]}
+];
+const SOL={
+ pedidos:['Menú QR/NFC + pedido WhatsApp ordenado','Cliente escanea, elige y te llega pedido listo. BASE.'],
+ cobro:['Comandera + POS + roles','Cocina prepara, caja cobra, cuenta pendiente visible. EXTRA.'],
+ lealtad:['Lealtad sellos + reseña Google','Sello tras pago validado y regreso medible. EXTRA.'],
+ reparto:['Red Repas + pedido directo','Menos dependencia de apps, repartidor verificado. EXTRA.'],
+ citas:['Agenda citas por giro','Horarios, servicio y recordatorio manual un toque. EXTRA por desarrollar.'],
+ costos:['Pantalla mañana + margen/costos','Tablero dueño y alerta si un platillo gana poco. EXTRA armado por activar.']
+};
+let step=0,ans={};
+const quiz=document.getElementById('quiz'),res=document.getElementById('result'),bar=document.getElementById('bar');
+function render(){
+ bar.style.width=((step+1)/5*100)+'%';
+ if(step<Q.length){const q=Q[step];
+  quiz.innerHTML='<div class="step">Pregunta '+(step+1)+' de 4</div><h2>'+q.t+'</h2>'+q.o.map(o=>'<button class="opt" onclick="pick(\''+q.k+'\',\''+o[1]+'\')">'+o[0]+'</button>').join('')+(step?'<button class="opt ghost" onclick="step--;render()">← Atrás</button>':'');
+ }else{
+  quiz.innerHTML='<div class="step">Tu negocio espejo</div><h2>¿Cómo se llama tu negocio?</h2><input id="biz" placeholder="Ej. Tacos El Ejemplo" maxlength="40"><button class="cta gold" onclick="finish()">✨ Armar mi demo</button><small>Datos solo en este celular. No se envía nada solo.</small>';
+ }
+}
+function pick(k,v){ans[k]=v;step++;render()}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function finish(){
+ const name=(document.getElementById('biz').value||'Tu Negocio Ejemplo').trim();
+ const sol=SOL[ans.dolor]||SOL.pedidos;
+ const fit=ans.cuando==='viendo'?'Curioso: demo corta, sin presión.':(ans.volumen==='inicio'?'En arranque: BASE primero, extras después.':'Calificado: demo enfocada + prueba 7 días.');
+ const msg=encodeURIComponent('Hola TorreSZStore, quiero mi Demo en un Toque. Negocio: '+name+'. Giro: '+ans.giro+'. Problema: '+ans.dolor+'.');
+ quiz.classList.add('hidden');res.classList.remove('hidden');bar.style.width='100%';
+ res.innerHTML='<span class="pill">NEGOCIO ESPEJO · EJEMPLO</span><h2>'+esc(name)+'</h2><p class="sub">'+fit+'</p>'+
+ '<div class="phone"><b>📱 Así lo vería tu cliente</b><div class="row"><span>Menú / servicio</span><b>QR · NFC</b></div><div class="row"><span>Pedido / cita</span><b>Un toque</b></div><div class="row"><span>Confirmación</span><b>WhatsApp escrito</b></div></div>'+
+ '<h2>🎯 Solo te enseñamos esto</h2><p><b>'+sol[0]+'</b><br><span class="sub">'+sol[1]+'</span></p>'+
+ '<ul><li>✅ Demo guiada de tu problema, no tour eterno</li><li>✅ Objeciones ensayadas con simulador interno</li><li>✅ Prueba 7 días si encaja: $2,500 + $2,499</li></ul>'+
+ '<a class="cta" href="https://wa.me/5218125807165?text='+msg+'">💬 Pedir mi demo por WhatsApp</a>'+
+ '<button class="opt ghost" onclick="location.reload()">↻ Probar otro negocio</button>'+
+ '<small>Sin promesa de ventas. WhatsApp abre chat escrito; tú tocas enviar.</small>';
+}
+render();
+</script></body></html>
