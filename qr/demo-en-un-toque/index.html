@@ -1,5 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Demo en un Toque — TorreSZStore</title>
+<meta name="description" content="Prueba tu negocio antes de comprarlo: 4 preguntas, negocio espejo y demo solo de tu problema. https://lnk.bio/torreSZStore">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0b0b0f;color:#fff}
 .wrap{max-width:520px;margin:auto;padding:18px}.badge{display:inline-block;background:#f5c542;color:#111;font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px}
@@ -18,7 +19,7 @@ small{color:#a9a9b5;line-height:1.4;display:block}.logos{display:flex;gap:10px;f
 <div class="logos"><span>🛡️ TorreSZStore</span><span>🏍️ Red Repas</span></div>
 <span class="badge" style="margin-top:14px">DEMO EN UN TOQUE · EJEMPLO</span>
 <h1>Prueba tu negocio antes de comprarlo.</h1>
-<p class="sub">No te enseñamos todo. Contestan 4 preguntas, armamos un <b>negocio espejo</b> con tu problema y solo ves la solución que te sirve.</p>
+<p class="sub">No te enseñamos todo. Contesta 4 preguntas, armamos un <b>negocio espejo</b> con tu problema y solo ves la solución que te sirve.</p>
 <div class="bar"><i id="bar" style="width:20%"></i></div>
 <section id="quiz" class="card"></section>
 <section id="result" class="card hidden"></section>
@@ -46,7 +47,7 @@ function render(){
  if(step<Q.length){const q=Q[step];
   quiz.innerHTML='<div class="step">Pregunta '+(step+1)+' de 4</div><h2>'+q.t+'</h2>'+q.o.map(o=>'<button class="opt" onclick="pick(\''+q.k+'\',\''+o[1]+'\')">'+o[0]+'</button>').join('')+(step?'<button class="opt ghost" onclick="step--;render()">← Atrás</button>':'');
  }else{
-  quiz.innerHTML='<div class="step">Tu negocio espejo</div><h2>¿Cómo se llama tu negocio?</h2><input id="biz" placeholder="Ej. Tacos El Ejemplo" maxlength="40"><button class="cta gold" onclick="finish()">✨ Armar mi demo</button><small>Datos solo en este celular. No se envía nada solo.</small>';
+  quiz.innerHTML='<div class="step">Tu negocio espejo</div><h2>¿Cómo se llama tu negocio?</h2><input id="biz" placeholder="Ej. Tacos El Ejemplo" maxlength="40" autofocus onkeydown="if(event.keyCode===13)finish()"><button class="cta gold" onclick="finish()">✨ Armar mi demo</button><small>Datos solo en este celular. No se envía nada solo.</small>';
  }
 }
 function pick(k,v){ans[k]=v;step++;render()}
@@ -57,7 +58,7 @@ function finish(){
  const fit=ans.cuando==='viendo'?'Curioso: demo corta, sin presión.':(ans.volumen==='inicio'?'En arranque: BASE primero, extras después.':'Calificado: demo enfocada + prueba 7 días.');
  const msg=encodeURIComponent('Hola TorreSZStore, quiero mi Demo en un Toque. Negocio: '+name+'. Giro: '+ans.giro+'. Problema: '+ans.dolor+'.');
  quiz.classList.add('hidden');res.classList.remove('hidden');bar.style.width='100%';
- res.innerHTML='<span class="pill">NEGOCIO ESPEJO · EJEMPLO</span><h2>'+esc(name)+'</h2><p class="sub">'+fit+'</p>'+
+ res.innerHTML='<span class="pill">NEGOCIO ESPEJO · EJEMPLO</span><h2>'+esc(name)+'</h2><p class="sub">'+fit+'<br>Giro: '+esc(ans.giro||'')+' · Problema: '+esc(ans.dolor||'')+'</p>'+
  '<div class="phone"><b>📱 Así lo vería tu cliente</b><div class="row"><span>Menú / servicio</span><b>QR · NFC</b></div><div class="row"><span>Pedido / cita</span><b>Un toque</b></div><div class="row"><span>Confirmación</span><b>WhatsApp escrito</b></div></div>'+
  '<h2>🎯 Solo te enseñamos esto</h2><p><b>'+sol[0]+'</b><br><span class="sub">'+sol[1]+'</span></p>'+
  '<ul><li>✅ Demo guiada de tu problema, no tour eterno</li><li>✅ Objeciones ensayadas con simulador interno</li><li>✅ Prueba 7 días si encaja: $2,500 + $2,499</li></ul>'+
