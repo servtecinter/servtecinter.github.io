@@ -73,10 +73,13 @@ textarea{min-height:74px}
 .cartbar{position:fixed;left:0;right:0;bottom:0;background:#111116;border-top:2px solid #f5c542;padding:10px 14px;display:none;z-index:9}
 .cartbar .in{max-width:980px;margin:auto;display:flex;gap:10px;align-items:center}
 .cartbar b{flex:1;font-size:17px}.cartbar button{background:#25d366;color:#062b16;border:0;border-radius:13px;padding:13px 16px;font-weight:900;font-size:16px;cursor:pointer}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1;background:#22222e;color:#f5c542;border:2px solid #f5c542;border-radius:14px;padding:14px 6px;font-weight:900;font-size:16px;cursor:pointer}
+.linkbox{width:100%;padding:13px;border-radius:13px;border:2px solid #25d366;background:#0d2b18;color:#b9f4cf;font-size:14px;word-break:break-all}
+.estado{font-weight:900}.pend{color:#c00;font-weight:900}.oktxt{color:#0a7a3d;font-weight:900}
 @media(max-width:420px){.menu{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr 1fr}}
-</style></head><body><div class="wrap">
+</style></head><body><div id="clienteView" class="wrap hidden"></div><div class="wrap" id="editorWrap">
 <div class="logos"><span>🛡️ TorreSZStore</span><span>🏍️ Red Repas</span></div>
-<span class="badge">DEMO EN UN TOQUE · RECABACIÓN RÁPIDA</span>
+<span class="badge">DEMO EN UN TOQUE v2.2 · RECABACIÓN RÁPIDA + ENLACE VIVO</span>
 <h1>Vamos a armar tu página ahorita.</h1>
 <p class="sub">Me pasas los datos básicos y <b>en este mismo instante</b> ves tu página espejo funcionando: menú con fotos y precios, carrito y pedido por WhatsApp. Si te gusta, la armamos bien como debe de ser.</p>
 <div class="bar"><i id="bar" style="width:20%"></i></div>
@@ -166,6 +169,20 @@ textarea{min-height:74px}
 <h2>¿Te gustó cómo se ve?</h2>
 <p class="sub">Esto es la demo espejo con tus datos. La página formal lleva además tu base de ventas en tu carpeta Drive, reseñas, QR/NFC y manual. <b>BASE $4,999 MXN pago único</b>, sin mensualidad ni comisión. EXTRAS (en mesa, comandera/POS, lealtad, Red Repas) precio por definir.</p>
 <a class="cta" id="btn_cierre" href="#" target="_blank" rel="noopener">💬 Quiero que me la armen bien</a>
+<h3>🔗 Enlace vivo para el cliente</h3>
+<p class="sub">Genera el enlace y pásaselo: <b>él lo abre en su celular y mueve su página él mismo</b> — vista <b>Cliente compra</b> (menú, carrito, pedido WhatsApp) y vista <b>Dueño cobra</b> (comandera → pendiente pago en caja → POS cobra y libera mesa, simulado). Los datos viajan dentro del enlace; no se guarda copia en servidor.</p>
+<label>Vigencia del enlace</label><select id="link_dias"><option value="1">1 día</option><option value="7" selected>7 días</option><option value="30">30 días</option></select>
+<button class="cta gold" onclick="generarEnlace()">🔗 Generar enlace vivo</button>
+<div id="link_out" class="hidden">
+<textarea class="linkbox" id="link_txt" rows="3" readonly></textarea>
+<small id="link_info"></small>
+<button class="cta ghost mini" onclick="copiarEnlace()">📋 Copiar enlace</button>
+<a class="cta mini" id="link_wa" href="#" target="_blank" rel="noopener" style="text-decoration:none">📲 Compartir por WhatsApp</a>
+<a class="cta ghost mini" id="link_wa_cliente" href="#" target="_blank" rel="noopener" style="text-decoration:none">💬 WhatsApp directo al cliente</a>
+<button class="cta ghost mini" onclick="compartirEnlace()">↗️ Compartir…</button>
+<a class="cta ghost mini" id="link_abrir" href="#" target="_blank" rel="noopener" style="text-decoration:none">👀 Abrir vista cliente</a>
+</div>
+<div class="warn">🗑️ <b>Borrar / caducar:</b> como el enlace lleva los datos dentro, no hay copia en servidor que borrar y <b>no se puede apagar a distancia</b> el enlace ya enviado; deja de abrir solo al vencer la vigencia que elegiste. Si no cierra, elige vigencia corta (1 día) y no lo publiques en redes: quien tenga el enlace ve la demo (incluye el WhatsApp de pedidos del negocio). Generar uno nuevo no cancela el anterior hasta que venza.</div>
 <h3>Guardar / exportar tus datos</h3>
 <button class="cta ghost mini" onclick="exportJSON()">⬇️ Datos (JSON)</button>
 <button class="cta ghost mini" onclick="exportTXT()">⬇️ Resumen (TXT)</button>
@@ -188,7 +205,8 @@ const money=n=>'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:0,
 const FIELDS=['nombre','giro','responsable','whatsapp','horarios','direccion','sucursales','dolor','envio','minimo','mesas','pagos','fb','ig','tk','dominio','correo','drive'];
 const CHECKS=['dom','rec','mesa','citas'];
 let S={logo:'',fotos:[],prods:[],lineas:[],modulos:{},sellos:0,ordenDemo:'',pantallaFoto:''};
-function ejemplo(){return{logo:'',fotos:[],lineas:[],modulos:{},sellos:0,ordenDemo:'',pantallaFoto:'',
+let CLIENTE=false,lastLink='',linkExp=0,codigoMesa='';
+function ejemplo(){return{logo:'',fotos:[],lineas:[],modulos:{},sellos:0,ordenDemo:'',pantallaFoto:'',orden:null,
  nombre:'Barbacoa y Menudo Don Pancho',giro:'Taquería / comida rápida',responsable:'',whatsapp:'812 580 7165',
  horarios:'Lun a Dom 8:00 a.m. – 3:00 p.m.',direccion:'Escobedo, Nuevo León',sucursales:'1',dolor:'Pedidos desordenados por WhatsApp',
  envio:'40',minimo:'100',mesas:'8',pagos:'Efectivo, transferencia',fb:'',ig:'',tk:'',dominio:'',correo:'',drive:'',
@@ -213,7 +231,7 @@ function collect(){FIELDS.forEach(k=>S[k]=$('f_'+k).value.trim());CHECKS.forEach
   S.prods[i].foto=parseInt(el.querySelector('.pf').value);const ot=el.querySelector('.po');if(ot)S.prods[i].opts=ot.value;});}
 function fill(){FIELDS.forEach(k=>$('f_'+k).value=S[k]||'');CHECKS.forEach(k=>$('f_'+k).checked=!!S[k]);
  renderFotos();renderProds();}
-let saveT;function save(){collect();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('demoEnUnToqueV2',JSON.stringify(S));$('saved').classList.remove('hidden')}catch(e){$('saved').textContent='⚠️ Las fotos pesan mucho para guardar en este celular; exporta tus datos en el paso 5.';$('saved').classList.remove('hidden')}},400)}
+let saveT;function save(){if(CLIENTE)return;collect();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('demoEnUnToqueV2',JSON.stringify(S));$('saved').classList.remove('hidden')}catch(e){$('saved').textContent='⚠️ Las fotos pesan mucho para guardar en este celular; exporta tus datos en el paso 5.';$('saved').classList.remove('hidden')}},400)}
 document.addEventListener('input',e=>{if(e.target.closest('.stepsec'))save()});
 document.addEventListener('change',e=>{if(e.target.closest('.stepsec'))save()});
 /* Pasos */
@@ -339,16 +357,30 @@ function renderMirror(keep){
   '<div class="qty"><button onclick="localQty('+i+',-1)">−</button><output id="q'+i+'">1</output><button onclick="localQty('+i+',1)">＋</button></div>'+
   '<button class="addbtn" onclick="addLine('+i+')">🛒 Agregar al pedido</button></div></div>'}).join('')+'</div>').join('');
  const redes=[['Facebook',safeUrl(S.fb)],['Instagram',safeUrl(S.ig)],['TikTok',safeUrl(S.tk)]].filter(r=>r[1]);
- const qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=380x380&margin=10&data='+encodeURIComponent(location.href.split('#')[0]+(S.modulos.qrMesa?'?mesa=3':''));
+ const qrTarget=(CLIENTE?location.href:(lastLink||location.href.split('#')[0]+(S.modulos.qrMesa?'?mesa=3':'')));
+ const qrUrl=qrTarget.length<=1200?'https://api.qrserver.com/v1/create-qr-code/?size=380x380&margin=10&data='+encodeURIComponent(qrTarget):'';
  const M=S.modulos||{};let modHtml='';
  if(M.nfc)modHtml+='<div class="mcard"><h3>📲 Acerca tu celular</h3><p>Base o servilletero de acrílico con el logotipo de '+esc(S.nombre||'tu negocio')+', con tus redes sociales, enlaces y aparte tu menú. Tocas con el celular y el menú se abre. QR de respaldo para quien no traiga NFC.</p><div style="font-size:44px;text-align:center">📱))) 🍽️</div></div>';
  if(M.lealtad)modHtml+='<div class="mcard"><h3>⭐ Tu tarjeta de lealtad</h3><div class="stamps">'+'🟡'.repeat(S.sellos||0)+'⚪'.repeat(5-(S.sellos||0))+'</div><p>Ejemplo: 4 visitas de $300 o más → 50% en la quinta. El sello cae solo tras pago validado en caja, sin sellos fantasma.</p><button class="addbtn" onclick="selloDemo()">Simular sello</button></div>';
- if(M.comandera){const tk=S.lineas.length?S.lineas.map(l=>l.q+' x '+(S.prods[l.i]?S.prods[l.i].n:'Producto')+'  '+money(l.unit*l.q)+(l.opts.length?'\n   '+l.opts.map(o=>o.g+': '+o.n).join(' · '):'')).join('\n'):'(agrega productos arriba)';
-  modHtml+='<div class="mcard"><h3>🧾 Comandera + POS (demo)</h3><div class="ticket">'+esc(tk)+'\nTOTAL '+money(cartSubtotal())+'</div>'+
-  '<p>Estado: <b>'+esc(S.ordenDemo||'sin enviar')+'</b>'+(S.ordenDemo==='en cocina'?' · <span style="color:#c00;font-weight:900">Pendiente por validar pago en caja</span>':'')+(S.ordenDemo==='pagado'?' · ✅ Pago validado, mesa liberada':'')+'</p>'+
-  '<button class="addbtn" onclick="enviarComandera()">👨‍🍳 Enviar a comandera</button>'+
-  '<button class="addbtn" style="background:#f5c542;color:#111" onclick="cobrarPOS()">💵 Cobrar en POS</button>'+
-  '<p><small style="color:#666">Comandera = cocina, no cobra. Solo POS cobra, libera mesa y rota código.</small></p></div>'}
+ if(M.comandera||CLIENTE){const o=S.orden;
+  const tk=o?o.lineas.map(l=>l.q+' x '+l.n+'  '+money(l.unit*l.q)+(l.opts.length?'\n   '+l.opts.map(x=>x.g+': '+x.n).join(' · '):'')).join('\n')+'\nTOTAL '+money(o.total)+(o.tipo==='mesa'?'\nMesa '+o.mesa:'')+'\n'+o.nombre
+   :(S.lineas.length?S.lineas.map(l=>l.q+' x '+(S.prods[l.i]?S.prods[l.i].n:'Producto')+'  '+money(l.unit*l.q)).join('\n')+'\nTOTAL '+money(cartSubtotal()):'(todavía no cae pedido: en Cliente compra agrega productos y toca Enviar a comandera)');
+  const est=o?o.estado:'sin pedido';
+  const estTxt={'sin pedido':'Sin pedido todavía','recibida':'🧾 Recibida en comandera','preparando':'👨‍🍳 En preparación','lista':'✅ Lista — enviar a caja','pendiente pago':'🔴 Pendiente por validar pago en caja','pagado':'✅ Pago validado en POS · mesa liberada','repartidor asignado':'🏍️ Repartidor asignado'}[est]||est;
+  modHtml+='<div class="mcard" id="duenoPanel"><h3>🧾 Vista dueño cobra — comandera + POS (demo)</h3>'+
+  '<p><small style="color:#666">Simulación para que interactúen los dos en este mismo enlace. En la página formal el dueño/encargado entra con su PIN; el cliente nunca ve esta vista.</small></p>'+
+  '<div class="ticket">'+esc(tk)+'</div>'+
+  '<p>Estado: <span class="'+(est==='pendiente pago'?'pend':est==='pagado'?'oktxt':'estado')+'">'+estTxt+'</span>'+
+  (codigoMesa?' · Código candado mesa: <b>'+codigoMesa+'</b>':'')+'</p>'+
+  (est==='recibida'?'<button class="addbtn" onclick="estadoOrden(\'preparando\')">👨‍🍳 En preparación</button>':'')+
+  (est==='preparando'?'<button class="addbtn" onclick="estadoOrden(\'lista\')">✅ Listo</button>':'')+
+  (est==='lista'?'<button class="addbtn" style="background:#f5c542;color:#111" onclick="estadoOrden(\'pendiente pago\')">🧾 Enviar a caja</button>':'')+
+  (est==='pendiente pago'?'<label>Método de pago</label><select id="pos_metodo"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option></select>'+
+   '<label>Recibido $</label><input id="pos_recibido" inputmode="decimal" placeholder="'+(o?o.total:'')+'">'+
+   '<button class="addbtn" style="background:#f5c542;color:#111" onclick="cobrarPOS()">💵 Cobrar en POS y liberar mesa</button>':'')+
+  (est==='pagado'&&o&&o.cambio!=null?'<p class="oktxt">Cambio: '+money(o.cambio)+' · Método: '+esc(o.metodo||'Efectivo')+'</p>':'')+
+  (!o?'<button class="addbtn" onclick="enviarComandera()">👨‍🍳 Enviar carrito a comandera</button>':'')+
+  '<p><small style="color:#666">Comandera = cocina, no cobra ni desaparece la cuenta. Solo POS cobra, suma caja, libera mesa y rota el código candado. Sello de lealtad solo tras pago validado $300+.</small></p></div>'}
  if(M.resenas)modHtml+='<div class="mcard"><h3>🌟 ¿Te gustó? Déjanos tu reseña</h3><div style="font-size:34px">⭐⭐⭐⭐⭐</div><p>Botón directo a la reseña de Google de '+esc(S.nombre||'tu negocio')+' y respuesta lista para copiar, aprobada por una persona.</p><a class="addbtn" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent((S.nombre||'negocio')+' reseñas')+'">Dejar reseña en Google</a></div>';
  if(M.pantalla)modHtml+='<div class="mcard"><h3>📺 Pantalla Viva</h3><div class="tv"><b>'+esc(S.nombre||'Tu negocio')+' en vivo</b>'+
   (S.pantallaFoto?'<div class="gallery" style="justify-content:center;margin-top:10px"><img src="'+S.pantallaFoto+'"></div>':(S.fotos.length?'<div class="gallery" style="margin-top:10px">'+S.fotos.map(f=>'<img src="'+f+'">').join('')+'</div>':'<p>📸 Aquí salen las fotos aprobadas de tus clientes.</p>'))+
@@ -380,9 +412,11 @@ function renderMirror(keep){
  '<div class="tot">Subtotal '+money(sub)+(envio?'<br>Envío '+money(envio):'')+'<br>Total '+money(total)+'</div>'+
  (tipoSel==='domicilio'&&parseFloat(S.minimo)>0&&sub<parseFloat(S.minimo)&&sub>0?'<div class="warn">Mínimo a domicilio: '+money(S.minimo)+' en productos.</div>':'')+
  '<button class="cta" onclick="pedir()">💬 Pedir por WhatsApp</button>'+
+ ((CLIENTE||M.comandera)?'<button class="cta gold" onclick="enviarComandera()">🧾 Enviar pedido a comandera (demo dueño)</button><small style="color:#666;text-align:center">Simulación: el pedido cae en la vista Dueño cobra de abajo, como en cocina.</small>':'')+
  '<small style="color:#666;text-align:center">Se abre WhatsApp con tu pedido ya escrito; tú tocas enviar.</small></div>'+
  modHtml+
- '<div class="qrbox"><h3>'+(S.modulos.qrMesa?'📷 QR mesa 3 · escanea y pide':'📷 Escanea y pide')+'</h3><img src="'+qrUrl+'" alt="QR de esta demo"><p style="color:#555">'+(S.modulos.qrMesa?'QR de mesa: marca la mesa 3 y pide sin mesero, con código candado anti pedidos falsos.':'Este QR abre esta demo.')+' En la página formal abre el menú de '+esc(S.nombre||'tu negocio')+'.</p></div>'+
+ (qrUrl?'<div class="qrbox"><h3>'+(S.modulos.qrMesa?'📷 QR mesa 3 · escanea y pide':'📷 Escanea y pide')+'</h3><img src="'+qrUrl+'" alt="QR de esta demo"><p style="color:#555">'+(S.modulos.qrMesa?'QR de mesa: marca la mesa 3 y pide sin mesero, con código candado anti pedidos falsos.':'Este QR abre esta demo.')+' En la página formal abre el menú de '+esc(S.nombre||'tu negocio')+'.</p></div>'
+ :'<div class="qrbox"><h3>📷 Tu enlace es tu página</h3><p style="color:#555">Guarda este enlace en tu celular: es la demo viva de '+esc(S.nombre||'tu negocio')+'. En la página formal el QR de mesa/mostrador abre el menú directo.</p></div>')+
  '<div class="foot">'+(redes.length?redes.map(r=>'<a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+r[0]+'</a>').join(' · ')+'<br>':'')+
  'Página de pedidos por TorreSZStore · BASE $4,999 pago único<br><a href="https://lnk.bio/torreSZStore" target="_blank" rel="noopener">https://lnk.bio/torreSZStore</a></div>'+
  '</div>';
@@ -392,13 +426,29 @@ function renderMirror(keep){
  $('btn_cierre').href='https://wa.me/5218125807165?text='+resumen;
  $('btn_datos_wa').href='https://wa.me/5218125807165?text='+encodeURIComponent(resumenDatos());
 }
-function enviarComandera(){if(!S.lineas.length)return alert('Agrega un producto primero y luego mándalo a comandera.');
- S.ordenDemo='en cocina';renderMirror(true);save()}
-function cobrarPOS(){if(S.ordenDemo!=='en cocina')return alert('Primero manda el pedido a comandera.');
- S.ordenDemo='pagado';if(S.modulos.lealtad&&cartSubtotal()>=300)S.sellos=Math.min(5,(S.sellos||0)+1);
- renderMirror(true);save()}
+function enviarComandera(){collect();
+ if(!S.lineas.length)return alert('En Cliente compra agrega un producto primero y luego mándalo a comandera.');
+ const tipo=tipoEntrega(),sub=cartSubtotal(),envio=tipo==='domicilio'?(parseFloat(S.envio)||0):0;
+ S.orden={estado:'recibida',tipo,mesa:(($('c_mesa')||{}).value)||'3',nombre:(($('c_nombre')||{}).value)||'Cliente demo',
+  total:sub+envio,cambio:null,metodo:'',
+  lineas:S.lineas.map(l=>({q:l.q,n:S.prods[l.i]?S.prods[l.i].n:'Producto',unit:l.unit,opts:l.opts}))};
+ S.ordenDemo='recibida';if(!codigoMesa)codigoMesa=String(Math.floor(1000+Math.random()*9000));
+ renderMirror(true);save();
+ const el=document.getElementById('duenoPanel');if(el)el.scrollIntoView({behavior:'smooth'})}
+function estadoOrden(e){if(!S.orden)return;S.orden.estado=e;S.ordenDemo=e;renderMirror(true);save();
+ const el=document.getElementById('duenoPanel');if(el)el.scrollIntoView({behavior:'smooth'})}
+function cobrarPOS(){if(!S.orden||S.orden.estado!=='pendiente pago')return alert('Primero: comandera → listo → enviar a caja. La cuenta queda pendiente por validar pago.');
+ const rec=parseFloat((($('pos_recibido')||{}).value)||'');const total=S.orden.total;
+ if(!isNaN(rec)&&rec<total)return alert('Recibido menor al total '+money(total)+'. Falta '+money(total-rec)+'.');
+ S.orden.metodo=(($('pos_metodo')||{}).value)||'Efectivo';
+ S.orden.cambio=isNaN(rec)?0:Math.max(0,rec-total);
+ S.orden.estado='pagado';S.ordenDemo='pagado';
+ if((S.modulos.lealtad||CLIENTE)&&total>=300)S.sellos=Math.min(5,(S.sellos||0)+1);
+ codigoMesa=String(Math.floor(1000+Math.random()*9000)); /* rota código al validar pago */
+ S.lineas=[];renderMirror(true);save();
+ const el=document.getElementById('duenoPanel');if(el)el.scrollIntoView({behavior:'smooth'})}
 function selloDemo(){S.sellos=((S.sellos||0)+1)%6;renderMirror(true);save()}
-function asignarRed(){S.ordenDemo='repartidor asignado';renderMirror(true);save()}
+function asignarRed(){S.ordenDemo='repartidor asignado';if(S.orden)S.orden.estado='repartidor asignado';renderMirror(true);save()}
 function pantallaFotoIn(input){if(input.files[0])shrink(input.files[0],d=>{S.pantallaFoto=d;renderMirror(true);save()})}
 function pedir(){collect();
  if(!S.lineas.length)return alert('Agrega al menos un producto con el botón Agregar al pedido');
@@ -427,6 +477,7 @@ function resumenDatos(){collect();const L=['DEMO EN UN TOQUE — DATOS DEL NEGOC
  'Correo Gmail negocio: '+S.correo,'Carpeta Drive compartida: '+S.drive,
  'Logo: '+(S.logo?'sí (en este celular)':'no'),'Fotos: '+S.fotos.length,'Módulos prendidos: '+(extrasPrendidos().join(', ')||'ninguno (solo básico)'),'','PRODUCTOS:'];
  S.prods.filter(p=>p.n).forEach(p=>{L.push('- '+p.n+' — '+money(p.p)+(p.c?' ('+p.c+')':'')+(p.d?' · '+p.d:''));if(p.opts)p.opts.split('\n').forEach(o=>L.push('    '+o))});
+ if(lastLink)L.push('','Enlace vivo cliente: '+lastLink);
  L.push('','BASE $4,999 MXN pago único. EXTRAS precio por definir. https://lnk.bio/torreSZStore');return L.join('\n')}
 function download(name,content,type){const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([content],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();
@@ -484,8 +535,97 @@ function exportPage(){collect();const data=JSON.stringify({nombre:S.nombre,giro:
 function resetAll(){if(!confirm('¿Borrar los datos guardados en este celular y empezar de cero?'))return;
  localStorage.removeItem('demoEnUnToqueV2');S=ejemplo();S.nombre='';S.whatsapp='';S.prods=[{n:'',p:0,c:'',d:'',foto:-1,opts:''}];S.lineas=[];
  fill();go(1)}
-/* Inicio: recupera guardado o ejemplo editable */
-try{const saved=JSON.parse(localStorage.getItem('demoEnUnToqueV2'));S=saved&&saved.prods?saved:ejemplo();if(!Array.isArray(S.lineas))S.lineas=[];S.modulos=S.modulos||{};S.sellos=S.sellos||0;S.ordenDemo=S.ordenDemo||'';S.pantallaFoto=S.pantallaFoto||''}catch(e){S=ejemplo()}
-fill();go(1);
+
+/* ===== Enlace vivo cliente v2.2: datos dentro de la URL (#c=), sin servidor ===== */
+function b64urlEnc(str){return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64urlDec(str){str=str.replace(/-/g,'+').replace(/_/g,'/');while(str.length%4)str+='=';return decodeURIComponent(escape(atob(str)))}
+function thumb(dataUrl,max,q){return new Promise(res=>{if(!dataUrl)return res('');
+ const im=new Image();im.onload=()=>{const sc=Math.min(1,max/Math.max(im.width,im.height));
+ const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*sc));cv.height=Math.max(1,Math.round(im.height*sc));
+ cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',q))};
+ im.onerror=()=>res('');im.src=dataUrl})}
+async function generarEnlace(){collect();
+ if(!S.nombre)return alert('Falta el nombre del negocio (paso 1).');
+ if(waNum().length<12)return alert('Falta un WhatsApp de pedidos válido de 10 dígitos (paso 1).');
+ if(!S.prods.some(x=>x.n))return alert('Faltan productos (paso 3).');
+ const dias=parseInt($('link_dias').value)||7;
+ linkExp=Date.now()+dias*86400000;
+ const logoT=await thumb(S.logo,160,.55);
+ const fotosT=[];for(const f of S.fotos.slice(0,8))fotosT.push(await thumb(f,180,.5));
+ const base={v:22,exp:linkExp,n:S.nombre,g:S.giro,w:S.whatsapp,h:S.horarios,dir:S.direccion,suc:S.sucursales,
+  dom:S.dom?1:0,rec:S.rec?1:0,mesa:S.mesa?1:0,citas:S.citas?1:0,env:S.envio,min:S.minimo,mesas:S.mesas,
+  pagos:S.pagos,fb:S.fb,ig:S.ig,tk:S.tk,
+  mods:MODS.filter(m=>S.modulos[m[0]]).map(m=>m[0]),
+  prods:S.prods.filter(x=>x.n).map(x=>({n:x.n,p:x.p,c:x.c,d:x.d,f:x.foto,o:x.opts||''}))};
+ let nota='con logo y miniaturas de fotos';
+ let payload=Object.assign({},base,{logo:logoT,fotos:fotosT});
+ let enc=b64urlEnc(JSON.stringify(payload));
+ if(enc.length>9500&&fotosT.length){payload=Object.assign({},base,{logo:logoT,fotos:[],
+   prods:base.prods.map(x=>Object.assign({},x,{f:-1}))});enc=b64urlEnc(JSON.stringify(payload));
+  nota='con logo, sin fotos (pesaban mucho para el enlace; en la página formal sí van)'}
+ if(enc.length>9500&&logoT){payload=Object.assign({},base,{logo:'',fotos:[],
+   prods:base.prods.map(x=>Object.assign({},x,{f:-1}))});enc=b64urlEnc(JSON.stringify(payload));
+  nota='sin logo ni fotos (el enlace quedaba muy largo; en la página formal sí van)'}
+ lastLink=location.href.split('#')[0].split('?')[0]+'#c='+enc;
+ const vence=new Date(linkExp).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+ $('link_txt').value=lastLink;$('link_out').classList.remove('hidden');
+ $('link_info').textContent='✅ Enlace vivo '+nota+'. Vence el '+vence+'. Largo: '+lastLink.length+' caracteres.'+
+  (lastLink.length>14000?' ⚠️ Muy largo: algunas apps lo pueden cortar; quita productos/extras o usa vigencia y compártelo por WhatsApp directo.':'');
+ const texto='Hola, ya quedó tu página de prueba de '+S.nombre+' 👉 '+lastLink+
+  '\nÁbrela en tu celular y muévela tú: en Cliente compra agrega productos y prueba pedir; en Dueño cobra mira cómo cae en comandera y se cobra en POS. Es demo, vence el '+vence+'.';
+ $('link_wa').href='https://wa.me/?text='+encodeURIComponent(texto);
+ $('link_wa_cliente').href='https://wa.me/'+waNum()+'?text='+encodeURIComponent(texto);
+ $('link_abrir').href=lastLink;
+ renderMirror(true);save();
+ $('link_out').scrollIntoView({behavior:'smooth'})}
+function copiarEnlace(){if(!lastLink)return alert('Primero genera el enlace vivo.');
+ const done=()=>alert('📋 Enlace copiado. Pégalo donde quieras.');
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(lastLink).then(done,()=>{$('link_txt').select();document.execCommand('copy');done()});
+ else{$('link_txt').select();document.execCommand('copy');done()}}
+function compartirEnlace(){if(!lastLink)return alert('Primero genera el enlace vivo.');
+ const texto='Ya quedó tu página de prueba de '+(S.nombre||'tu negocio')+': ábrela y muévela tú 👉';
+ if(navigator.share)navigator.share({title:'Demo en un Toque — '+(S.nombre||''),text:texto,url:lastLink}).catch(()=>{});
+ else window.open('https://wa.me/?text='+encodeURIComponent(texto+' '+lastLink),'_blank')}
+function payloadAEstado(d){const e=ejemplo();
+ return Object.assign(e,{logo:d.logo||'',fotos:d.fotos||[],lineas:[],sellos:0,ordenDemo:'',orden:null,pantallaFoto:'',
+  modulos:Object.fromEntries((d.mods||[]).map(k=>[k,true])),
+  nombre:d.n||'',giro:d.g||'',responsable:'',whatsapp:d.w||'',horarios:d.h||'',direccion:d.dir||'',
+  sucursales:d.suc||'',dolor:'',envio:d.env||'40',minimo:d.min||'100',mesas:d.mesas||'',pagos:d.pagos||'',
+  fb:d.fb||'',ig:d.ig||'',tk:d.tk||'',dominio:'',correo:'',drive:'',
+  dom:!!d.dom,rec:!!d.rec,mesa:!!d.mesa,citas:!!d.citas,
+  prods:(d.prods||[]).map(x=>({n:x.n,p:x.p,c:x.c||'',d:x.d||'',foto:(x.f==null?-1:x.f),opts:x.o||''}))})}
+function iniciarCliente(){
+ const m=location.hash.match(/#c=([A-Za-z0-9_-]+)/);if(!m)return false;
+ let d;try{d=JSON.parse(b64urlDec(m[1]))}catch(e){return false}
+ CLIENTE=true;S=payloadAEstado(d);linkExp=d.exp||0;
+ $('editorWrap').classList.add('hidden');
+ const cv=$('clienteView');cv.classList.remove('hidden');
+ const vencido=linkExp&&Date.now()>linkExp;
+ const venceTxt=linkExp?new Date(linkExp).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}):'';
+ if(vencido){cv.innerHTML='<div class="logos"><span>🛡️ TorreSZStore</span><span>🏍️ Red Repas</span></div>'+
+  '<span class="badge">DEMO EN UN TOQUE</span><h1>Esta demo ya venció.</h1>'+
+  '<p class="sub">El enlace de prueba de '+esc(S.nombre||'tu negocio')+' venció el '+venceTxt+'. Pide uno nuevo o que te la armen bien: BASE $4,999 MXN pago único, prueba 7 días $2,500 + $2,499.</p>'+
+  '<a class="cta" href="https://wa.me/5218125807165?text='+encodeURIComponent('Hola TorreSZStore, venció mi demo de '+(S.nombre||'mi negocio')+' y quiero seguir.')+'" target="_blank" rel="noopener">💬 Pedir enlace nuevo por WhatsApp</a>'+
+  '<p><small>https://lnk.bio/torreSZStore</small></p>';return true}
+ cv.innerHTML='<div class="logos"><span>🛡️ TorreSZStore</span><span>🏍️ Red Repas</span></div>'+
+  '<span class="badge">DEMO VIVA · MUÉVELA TÚ</span>'+
+  '<h1>Así se vería tu página, '+esc(S.nombre||'tu negocio')+'.</h1>'+
+  '<p class="sub">No te la enseño yo: <b>interactúa tú</b>. En <b>Cliente compra</b> agrega productos, personaliza y prueba pedir. En <b>Dueño cobra</b> mira cómo cae el pedido en comandera, queda pendiente por validar pago y se cobra en POS liberando la mesa.'+(venceTxt?' Demo vigente hasta el '+venceTxt+'.':'')+'</p>'+
+  '<div class="tabs"><button onclick="document.getElementById(\'mirror\').scrollIntoView({behavior:\'smooth\'})">🛒 Cliente compra</button>'+
+  '<button onclick="document.getElementById(\'duenoPanel\').scrollIntoView({behavior:\'smooth\'})">🧾 Dueño cobra</button></div>'+
+  '<div id="clienteMirror"></div>'+
+  '<div class="card"><h2>¿Te gustó moverla?</h2><p class="sub">La formal lleva tu base de ventas en tu carpeta Drive, reseñas, QR/NFC y manual. <b>BASE $4,999 MXN pago único</b>, sin mensualidad ni comisión. Prueba 7 días: $2,500 + $2,499. EXTRAS precio por definir.</p>'+
+  '<a class="cta" href="https://wa.me/5218125807165?text='+encodeURIComponent('Hola TorreSZStore, ya moví mi página demo de '+(S.nombre||'mi negocio')+' y quiero que me la armen bien.')+'" target="_blank" rel="noopener">💬 Quiero que me la armen bien</a>'+
+  '<p><small>Demo Ejemplo, sin resultados garantizados. WhatsApp abre chat escrito; tú tocas enviar. https://lnk.bio/torreSZStore</small></p>'+
+  '<div class="logos" style="justify-content:center"><span>🛡️ TorreSZStore</span><span>🏍️ Red Repas</span></div></div>';
+ /* Mueve la página espejo a la vista cliente y la pinta con los datos del enlace */
+ $('clienteMirror').appendChild($('mirror'));
+ fill();renderMirror();
+ return true}
+
+/* Inicio: vista cliente si trae #c=, si no editor */
+if(!iniciarCliente()){
+try{const saved=JSON.parse(localStorage.getItem('demoEnUnToqueV2'));S=saved&&saved.prods?saved:ejemplo();if(!Array.isArray(S.lineas))S.lineas=[];S.modulos=S.modulos||{};S.sellos=S.sellos||0;S.ordenDemo=S.ordenDemo||'';S.pantallaFoto=S.pantallaFoto||'';S.orden=S.orden||null}catch(e){S=ejemplo()}
+fill();go(1)}
 </script>
 </body></html>
