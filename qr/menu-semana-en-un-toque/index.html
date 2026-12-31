@@ -49,6 +49,21 @@ a{color:#d4af37}footer{text-align:center;color:#bfb69d;padding:24px 8px}
 .swipe-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:14px auto 0}.swipe-btns .no{background:#3a1512;color:#ffb3a7;border:2px solid #8a4b2a}.swipe-btns .si{background:#14301a;color:#a7f3b8;border:2px solid #2e7d32}
 .resumen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.resumen-grid .opcion{cursor:default}.resumen-grid .opcion b{color:#d4af37;font-size:22px;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{width:auto;padding:10px 14px;border-radius:999px;background:#151515;color:#f5efe0;border:2px solid #3a3320;font-size:15px}.chip.sel{border-color:#ff8a65;background:#2a1508}
+
+/* Rutina por músculo v2 responsive escritorio+celular */
+.wrap{max-width:1280px;padding:clamp(14px,2.5vw,34px)}
+.muscle{background:linear-gradient(145deg,#101820,#0c0f12 58%,#17130a);border:2px solid #9be15d;border-radius:22px;padding:clamp(18px,3vw,34px);margin-top:18px}
+.muscle h2{font-size:clamp(28px,4vw,46px);margin:4px 0}.muscle h2 span{color:#b7f26d}.muscle .badge{background:#b7f26d}
+.muscle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.muscle-day{background:#121a20;border:1px solid #355044;border-radius:18px;padding:18px;min-height:230px}.muscle-day h3{font-size:24px;color:#b7f26d;margin:0 0 6px}.muscle-day.fixed{border:2px solid #d4af37}.muscle-day.glute{border:2px solid #ff9f7a}
+.muscle-day ul{margin:10px 0;padding-left:22px;font-size:17px;line-height:1.55}.target{font-weight:900;color:#fff;background:#24352b;border-radius:10px;padding:9px}
+.log-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:20px}.panel{background:#10151a;border:1px solid #355044;border-radius:18px;padding:20px}.panel h3{font-size:26px;margin:0 0 14px;color:#b7f26d}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.chart{width:100%;height:auto;min-height:300px;background:#0a0f13;border-radius:16px;border:1px solid #2c3b35}
+.history{max-height:360px;overflow:auto}.history table{font-size:16px}.history button{width:auto;padding:7px 10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.kpi{background:#121a20;border:1px solid #355044;border-radius:16px;padding:16px}.kpi b{display:block;font-size:34px;color:#b7f26d}
+@media(max-width:1000px){.muscle-grid{grid-template-columns:repeat(2,1fr)}.log-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.muscle-grid,.form-grid{grid-template-columns:1fr}.chart{min-height:240px}.muscle-day{min-height:0}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}#dias,#rutina{grid-template-columns:repeat(2,1fr)}}
 </style></head><body><div class="wrap">
 <header><div class="shield">SZS</div><div>
 <span class="badge">EJEMPLO · EXTRA · PRECIO POR DEFINIR</span>
@@ -107,6 +122,38 @@ a{color:#d4af37}footer{text-align:center;color:#bfb69d;padding:24px 8px}
 
 <div class="wiz-nav"><button type="button" class="alt" id="wizAtras">← Atrás</button><button type="button" id="wizSiguiente">Siguiente →</button></div>
 <p class="small">¿Prefieres el formulario completo? Está justo abajo, sigue funcionando igual.</p>
+</section>
+
+<section class="muscle no-print" id="rutinaMusculo">
+<span class="badge">NUEVO · RUTINA POR MÚSCULO · EJEMPLO</span>
+<h2>Cada músculo con <span>su día</span></h2>
+<p class="sub" style="font-size:19px;line-height:1.5">El dorsal tiene día fijo y el glúteo no vive de lo que sobra tras sentadilla: tiene sesión propia y segundo toque semanal. Ajusta lugar y nivel; registra series reales y mira volumen/progreso en gráficos grandes. Ejemplo educativo, no entrenador ni consejo médico.</p>
+<div class="form-grid">
+<div><label>Lugar</label><select id="rmLugar"><option value="gimnasio">Gimnasio</option><option value="casa">Casa</option></select></div>
+<div><label>Nivel</label><select id="rmNivel"><option>Principiante</option><option selected>Intermedio</option><option>Avanzado</option></select></div>
+<div><label>Semana</label><input id="rmSemana" type="week"></div>
+</div>
+<div class="kpis"><div class="kpi"><span>Series registradas</span><b id="rmKSeries">0</b></div><div class="kpi"><span>Volumen kg</span><b id="rmKVolumen">0</b></div><div class="kpi"><span>Días completados</span><b id="rmKDias">0/6</b></div><div class="kpi"><span>Músculo fuerte</span><b id="rmKFuerte" style="font-size:24px">—</b></div></div>
+<div class="muscle-grid" id="rmPlan"></div>
+<div class="log-grid">
+<div class="panel"><h3>Registrar entrenamiento</h3>
+<div class="form-grid">
+<div><label>Fecha</label><input id="rmFecha" type="date"></div>
+<div><label>Músculo</label><select id="rmMusculo"></select></div>
+<div><label>Ejercicio</label><input id="rmEjercicio" placeholder="Ej. Jalón al pecho"></div>
+<div><label>Series hechas</label><input id="rmSeries" type="number" min="1" max="30" value="4"></div>
+<div><label>Reps por serie</label><input id="rmReps" type="number" min="1" max="100" value="10"></div>
+<div><label>Peso kg (0 corporal)</label><input id="rmPeso" type="number" min="0" max="500" step="0.5" value="40"></div>
+</div>
+<button id="rmAgregar" style="margin-top:14px;background:#b7f26d">Guardar registro local</button>
+<div class="row" style="margin-top:10px"><button class="alt" id="rmCopiar">Copiar resumen</button><button class="alt" id="rmBorrar">Borrar registros</button></div>
+<p class="small">Solo se guarda en este navegador/celular (localStorage). No se envía a servidor; si cambias de aparato no se sincroniza.</p>
+<div class="history"><table><thead><tr><th>Fecha</th><th>Músculo / ejercicio</th><th>Series×reps×kg</th><th></th></tr></thead><tbody id="rmHistorial"></tbody></table></div>
+</div>
+<div class="panel"><h3>Volumen semanal por músculo</h3><div id="rmChartVolumen"></div>
+<h3 style="margin-top:24px">Progreso por ejercicio</h3><label>Ejercicio a graficar</label><select id="rmGrafEjercicio"></select><div id="rmChartProgreso" style="margin-top:12px"></div>
+<p class="small">Volumen = series × reps × kg. En peso corporal se cuentan reps como volumen de repeticiones.</p></div>
+</div>
 </section>
 <section class="card no-print"><h2>1. Cuéntanos cómo comen</h2>
 <div class="grid">
@@ -493,4 +540,69 @@ $("wizAtras").onclick=()=>{if(wiz.paso>1){wiz.paso--;wizPintar();wizRender()}};
 $("wizGenerar").onclick=()=>{wiz.tocado=true;wizSync();$("tipo").value="Gimnasio";$("tipo").onchange();wizSync();$("generar").click();};
 document.querySelectorAll("#wizard button,#wizard input").forEach(el=>{el.addEventListener("click",()=>wiz.tocado=true,true);el.addEventListener("input",()=>wiz.tocado=true,true)});
 wizPintar();wizRender();
+
+/* Rutina por músculo: registro local + gráficos SVG propios */
+const RM_MUSCULOS=["Dorsal","Glúteo","Pecho","Cuádriceps","Femoral","Hombro","Bíceps","Tríceps","Pantorrilla","Abdomen"];
+const RM_PLAN={
+ gimnasio:[
+  ["Lunes","Pecho + tríceps","Pecho 12 · Tríceps 8",["Press banca 4×8-12","Press inclinado 3×10","Aperturas polea 3×12-15","Extensión tríceps 4×10-15","Fondos asistidos 2×10"],""],
+  ["Martes","DORSAL · día fijo","Dorsal 16 · Bíceps 6",["Jalón al pecho 4×8-12","Remo pecho apoyado 4×10","Remo unilateral 3×10","Pullover polea 3×12-15","Curl inclinado 3×10-12"],"fixed"],
+  ["Miércoles","Cuádriceps + pantorrilla","Cuádriceps 14 · Pantorrilla 8",["Sentadilla/prensa 4×8-12","Extensión cuádriceps 4×12-15","Zancadas 3×10","Sentadilla búlgara 3×10","Pantorrilla de pie 4×12-20"],""],
+  ["Jueves","GLÚTEO · sesión propia","Glúteo 16 · Femoral 6",["Hip thrust 4×8-12","Peso muerto rumano 3×8-10","Patada polea 3×12-15","Abducción 3×15-20","Curl femoral 3×10-15"],"glute"],
+  ["Viernes","Hombro + brazos","Hombro 14 · Bíceps 8 · Tríceps 8",["Press militar 4×8-12","Elevaciones laterales 4×12-20","Pájaros/face pull 3×15","Curl barra 4×10","Extensión sobre cabeza 4×12"],""],
+  ["Sábado","Glúteo 2º toque + abdomen","Glúteo 8 · Abdomen 8",["Hip thrust ligero 3×12","Abducción 3×20","Puente unilateral 2×12","Plancha 3×40 seg","Dead bug 3×10"],"glute"]],
+ casa:[
+  ["Lunes","Pecho + tríceps","Pecho 12 · Tríceps 8",["Lagartijas 4×8-15","Lagartijas inclinadas 3×12","Fondos silla 4×10","Lagartijas diamante 2×10"],""],
+  ["Martes","DORSAL · día fijo","Dorsal 16 · Bíceps 6",["Remo mochila 4×10-15","Remo toalla puerta 4×12","Superman con pausa 3×12","Remo unilateral mochila 3×12","Curl mochila 3×12"],"fixed"],
+  ["Miércoles","Cuádriceps + pantorrilla","Cuádriceps 14 · Pantorrilla 8",["Sentadilla 4×12-20","Zancadas 3×12","Búlgara 3×10","Sentadilla pared 3×40 seg","Pantorrilla escalón 4×15-25"],""],
+  ["Jueves","GLÚTEO · sesión propia","Glúteo 16 · Femoral 6",["Hip thrust sofá 4×12-15","Puente unilateral 3×12","Patada glúteo 3×15","Abducción acostada 3×20","Peso muerto mochila 3×12"],"glute"],
+  ["Viernes","Hombro + brazos","Hombro 14 · Brazos 16",["Lagartijas pike 4×8-12","Elevaciones botellas 4×15","Curl botellas/mochila 4×12","Fondos silla 4×10"],""],
+  ["Sábado","Glúteo 2º toque + abdomen","Glúteo 8 · Abdomen 8",["Puente glúteo 3×15","Abducción 3×20","Patada 2×15","Plancha 3×40 seg","Dead bug 3×10"],"glute"]]};
+const RM_KEY="menuSemanaRutinaMusculoV1";
+let rmDatos=[];try{rmDatos=JSON.parse(localStorage.getItem(RM_KEY)||"[]")}catch(e){rmDatos=[]}
+function rmGuardar(){localStorage.setItem(RM_KEY,JSON.stringify(rmDatos))}
+function rmEsc(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function rmVol(r){return r.series*r.reps*(r.peso>0?r.peso:1)}
+function rmPlan(){
+ const lugar=$("rmLugar").value,nivel=$("rmNivel").value,ajuste=nivel==="Principiante"?"Principiante: quita 1 serie por ejercicio.":nivel==="Avanzado"?"Avanzado: +1 serie en primer ejercicio si recuperas bien.":"Intermedio: tal cual, progresa reps antes que peso.";
+ $("rmPlan").innerHTML=RM_PLAN[lugar].map(([dia,foco,target,ej,clase],i)=>`<article class="muscle-day ${clase}"><h3>${dia}</h3><b style="font-size:20px">${foco}</b><p class="target">Meta series/semana: ${target}</p><ul>${ej.map(x=>`<li>${x}</li>`).join("")}</ul><label style="font-size:16px;color:#fff"><input type="checkbox" data-rm-dia="${i}" style="width:auto"> Día completado</label></article>`).join("")+`<p class="note" style="grid-column:1/-1">${ajuste} Domingo descanso. Técnica primero; dolor articular = parar y consultar profesional.</p>`;
+ const hechos=JSON.parse(localStorage.getItem(RM_KEY+"Dias")||"[]");
+ document.querySelectorAll("[data-rm-dia]").forEach(c=>{c.checked=hechos.includes(+c.dataset.rmDia);c.onchange=()=>{let h=JSON.parse(localStorage.getItem(RM_KEY+"Dias")||"[]");h=c.checked?[...new Set([...h,+c.dataset.rmDia])]:h.filter(x=>x!==+c.dataset.rmDia);localStorage.setItem(RM_KEY+"Dias",JSON.stringify(h));rmRender()}});
+}
+function rmChartBarras(totales){
+ const max=Math.max(1,...Object.values(totales)),ancho=760,alto=380,base=320;
+ const barras=RM_MUSCULOS.map((m,i)=>{const v=totales[m]||0,h=v/max*250,x=35+i*72;return `<rect x="${x}" y="${base-h}" width="48" height="${h}" rx="8" fill="${m==="Dorsal"?"#d4af37":m==="Glúteo"?"#ff9f7a":"#b7f26d"}"/><text x="${x+24}" y="${base-h-10}" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">${Math.round(v).toLocaleString("es-MX")}</text><text x="${x+24}" y="${base+24}" text-anchor="middle" fill="#d7e6dc" font-size="13" transform="rotate(-28 ${x+24} ${base+24})">${m}</text>`}).join("");
+ return `<svg class="chart" viewBox="0 0 ${ancho} ${alto}" role="img" aria-label="Gráfica de volumen por músculo"><line x1="25" y1="${base}" x2="740" y2="${base}" stroke="#5b7568" stroke-width="3"/>${barras}</svg>`;
+}
+function rmChartLinea(ejercicio){
+ const rows=rmDatos.filter(r=>r.ejercicio===ejercicio).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+ if(!rows.length)return `<svg class="chart" viewBox="0 0 760 340"><text x="380" y="170" text-anchor="middle" fill="#d7e6dc" font-size="24">Registra este ejercicio para ver progreso</text></svg>`;
+ const vals=rows.map(rmVol),max=Math.max(...vals,1),pts=rows.map((r,i)=>[60+i*(640/Math.max(1,rows.length-1)),280-(rmVol(r)/max)*210]);
+ return `<svg class="chart" viewBox="0 0 760 340" role="img" aria-label="Progreso de ${rmEsc(ejercicio)}"><polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#b7f26d" stroke-width="6" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="#d4af37"/><text x="${p[0]}" y="${p[1]-18}" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">${Math.round(vals[i]).toLocaleString("es-MX")}</text><text x="${p[0]}" y="318" text-anchor="middle" fill="#d7e6dc" font-size="14">${rows[i].fecha.slice(5)}</text>`).join("")}</svg>`;
+}
+function rmRender(){
+ rmPlan();
+ const totales={};rmDatos.forEach(r=>totales[r.musculo]=(totales[r.musculo]||0)+rmVol(r));
+ $("rmKSeries").textContent=rmDatos.reduce((a,r)=>a+r.series,0);
+ $("rmKVolumen").textContent=Math.round(rmDatos.reduce((a,r)=>a+rmVol(r),0)).toLocaleString("es-MX");
+ $("rmKDias").textContent=JSON.parse(localStorage.getItem(RM_KEY+"Dias")||"[]").length+"/6";
+ $("rmKFuerte").textContent=Object.entries(totales).sort((a,b)=>b[1]-a[1])[0]?.[0]||"—";
+ $("rmChartVolumen").innerHTML=rmChartBarras(totales);
+ const ejercicios=[...new Set(rmDatos.map(r=>r.ejercicio))];
+ const actual=$("rmGrafEjercicio").value;
+ $("rmGrafEjercicio").innerHTML=ejercicios.map(e=>`<option>${rmEsc(e)}</option>`).join("")||"<option>Sin registros</option>";
+ if(ejercicios.includes(actual))$("rmGrafEjercicio").value=actual;
+ $("rmChartProgreso").innerHTML=rmChartLinea($("rmGrafEjercicio").value);
+ $("rmHistorial").innerHTML=[...rmDatos].reverse().map(r=>`<tr><td>${r.fecha}</td><td><b>${rmEsc(r.musculo)}</b><br>${rmEsc(r.ejercicio)}</td><td>${r.series}×${r.reps}×${r.peso} kg</td><td><button class="alt" data-rm-del="${r.id}">Borrar</button></td></tr>`).join("")||'<tr><td colspan="4">Sin registros todavía.</td></tr>';
+ document.querySelectorAll("[data-rm-del]").forEach(b=>b.onclick=()=>{rmDatos=rmDatos.filter(r=>String(r.id)!==b.dataset.rmDel);rmGuardar();rmRender()});
+}
+$("rmMusculo").innerHTML=RM_MUSCULOS.map(m=>`<option>${m}</option>`).join("");
+$("rmFecha").value=new Date().toISOString().slice(0,10);
+$("rmLugar").onchange=rmRender;$("rmNivel").onchange=rmRender;$("rmGrafEjercicio").onchange=rmRender;
+$("rmAgregar").onclick=()=>{const ejercicio=$("rmEjercicio").value.trim();if(!ejercicio){alert("Escribe el ejercicio");return}
+ rmDatos.push({id:Date.now(),fecha:$("rmFecha").value||new Date().toISOString().slice(0,10),musculo:$("rmMusculo").value,ejercicio,series:Math.max(1,+$("rmSeries").value||1),reps:Math.max(1,+$("rmReps").value||1),peso:Math.max(0,+$("rmPeso").value||0)});rmGuardar();rmRender();};
+$("rmBorrar").onclick=()=>{if(confirm("¿Borrar todos los registros locales de rutina?")){rmDatos=[];rmGuardar();localStorage.removeItem(RM_KEY+"Dias");rmRender()}};
+$("rmCopiar").onclick=async()=>{const txt="RUTINA POR MÚSCULO (Ejemplo)\n"+rmDatos.map(r=>`${r.fecha} · ${r.musculo} · ${r.ejercicio}: ${r.series}×${r.reps}×${r.peso} kg`).join("\n")+"\nhttps://lnk.bio/torreSZStore";await navigator.clipboard.writeText(txt);$("rmCopiar").textContent="✅ Resumen copiado";};
+rmRender();
+
 </script></body></html>
