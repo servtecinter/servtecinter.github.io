@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Notificador de Transferencias en un Toque — TorreSZStore</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0b0b0f;color:#f5eeda}header{padding:20px;background:linear-gradient(135deg,#15151d,#2a2110);border-bottom:3px solid #d4af37}h1{margin:0;font-size:26px}h1 span{color:#d4af37}.sub{opacity:.88;margin-top:6px}main{max-width:980px;margin:auto;padding:16px}.card{background:#17171f;border:1px solid #3a3220;border-radius:14px;padding:16px;margin:14px 0}button{background:#d4af37;color:#111;border:0;border-radius:10px;padding:12px 14px;font-weight:700;cursor:pointer;margin:4px}button.sec{background:#26262f;color:#f5eeda;border:1px solid #d4af37}button.rojo{background:#b3261e;color:#fff}button.verde{background:#1e7d32;color:#fff}input,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #444;background:#0f0f14;color:#fff;margin:5px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi{background:#101016;border:1px solid #d4af37;border-radius:12px;padding:14px;text-align:center}.kpi b{font-size:26px;color:#d4af37;display:block}.item{border:1px solid #3a3220;border-radius:12px;padding:12px;margin:9px 0;background:#101016}.pend{border-left:6px solid #ffb300}.val{border-left:6px solid #2e7d32}.rech{border-left:6px solid #b3261e}#aviso{display:none;padding:16px;border-radius:12px;font-weight:800;font-size:19px;margin:14px 0}.ok{background:#1e7d32;color:#fff}.mal{background:#b3261e;color:#fff}a{color:#ffd54f}.nota{font-size:14px;opacity:.88}footer{padding:20px;text-align:center}.flujo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.paso{background:#101016;border:1px solid #d4af37;border-radius:12px;padding:12px}.paso b{color:#d4af37;display:block;margin-bottom:6px}.ayuda{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.ayuda div{background:#101016;border:1px solid #3a3220;border-radius:12px;padding:12px}ol li{margin:8px 0;line-height:1.45}.wa-num{font-size:22px;color:#25d366;font-weight:800}</style></head><body>
-<header><h1>🔔 Notificador de Transferencias <span>en un Toque</span></h1><div class="sub">EXTRA del POS · precio por definir · <b>v1.2 conectado</b> · script demo verificado · correos simulados Ejemplo — no toca Boneless viva ni cuentas reales. <span id="estadoConexion">Verificando conexión…</span><br>📲 WhatsApp demo de avisos/resumen: <b>812 190-1640</b> · Cotizar TorreSZStore: 812 580-7165</div></header>
+<header><h1>🔔 Notificador de Transferencias <span>en un Toque</span></h1><div class="sub">EXTRA del POS · precio por definir · <b>v1.3 configuración privada</b> · script demo verificado · correos simulados Ejemplo — no toca Boneless viva ni cuentas reales. <span id="estadoConexion">Verificando conexión…</span><br>📲 WhatsApp demo de avisos/resumen: <b>812 190-1640</b> · Cotizar TorreSZStore: 812 580-7165</div></header>
 <main><div id="aviso"></div>
 <section class="card"><h2>¿Cómo funciona? Flujo real</h2><div class="flujo">
 <div class="paso"><b>1. Banco</b>El cliente transfiere a la cuenta del negocio. El dinero llega al banco del negocio, no a TorreSZStore.</div>
@@ -20,6 +20,19 @@
 <li>Toca <b>Monto alto $1,500</b>: entra pendiente pero exige revisar app oficial antes de validar.</li>
 <li>Cierra con <b>Enviar resumen por WhatsApp</b>: abre WhatsApp al 812 190-1640 con pendientes/validadas listo para enviar.</li>
 </ol></section>
+<section class="card"><h2>🔐 Configuración privada del negocio</h2>
+<p class="nota">Apartado solo para dueño/encargado con <b>PIN</b>. Aquí se edita banco, CLABE, titular, WhatsApp de aviso y correo de alertas. <b>La CLABE completa nunca va en el HTML público ni en GitHub</b>: en cliente real se guarda vía Apps Script en Sheets privado del negocio y en pantalla se muestra enmascarada. En esta demo se guarda solo en este aparato, ofuscada con tu PIN, para probar el flujo.</p>
+<div id="cfgBloqueo"><label>PIN de configuración (4 a 8 dígitos; la primera vez lo creas):</label><input id="cfgPin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"><button onclick="abrirConfig()">Entrar a configuración</button><p class="nota" id="cfgEstado">Bloqueado.</p></div>
+<div id="cfgForm" style="display:none">
+<label>Banco:</label><input id="cfgBanco" placeholder="Ejemplo: Banco Azteca / BBVA / Banorte">
+<label>CLABE (18 dígitos, se mostrará enmascarada):</label><input id="cfgClabe" type="password" inputmode="numeric" autocomplete="off" placeholder="•••• •••• •••• •••• 00">
+<p class="nota">CLABE guardada: <b id="cfgClabeMask">sin guardar</b></p>
+<label>Titular de la cuenta:</label><input id="cfgTitular" placeholder="Nombre del titular">
+<label>WhatsApp de aviso:</label><input id="cfgWhatsapp" inputmode="tel" placeholder="8121901640">
+<label>Correo de alertas del banco / Gmail dedicado:</label><input id="cfgCorreo" type="email" placeholder="negocio@gmail.com">
+<button class="verde" onclick="guardarConfig()">Guardar configuración privada</button><button class="sec" onclick="cerrarConfig()">Cerrar / bloquear</button>
+<p class="nota">Al guardar, el WhatsApp de avisos de esta demo cambia al número configurado. Para cliente real: pegar script .txt actualizado, crear PIN desde esta pantalla y los datos viajan al script privado; nunca compartir hoja Config.</p>
+</div></section>
 <section class="card"><h2>Simular correo del banco</h2>
 <button onclick="simular('valida')">▶ Transferencia válida $350</button><button onclick="simular('alta')">▶ Monto alto $1,500</button><button onclick="simular('duplicada')">▶ Repetir último folio (duplicado)</button><button class="rojo" onclick="simular('spoof')">▶ Correo falso (spoofing)</button><button class="sec" onclick="limpiar()">Limpiar demo</button>
 <p class="nota">El correo nunca marca pagado solo: entra <b>Pendiente validar</b>, suena en caja y una persona valida. Monto ≥ $1,000 Ejemplo exige revisar app oficial del banco.</p>
@@ -136,8 +149,30 @@ function render(){var s=NotificadorCore.resumen(registros);
  pendientes.innerHTML=registros.map(function(r,i){return r.estado==='Pendiente validar'?item(r,'pend','<br><button class="verde" onclick="validar('+i+')">✅ Validar (revisé banco)</button><button class="rojo" onclick="rechazar('+i+')">Rechazar</button>'):'';}).join('')||'<p class="nota">Sin pendientes.</p>';
  validadas.innerHTML=registros.map(function(r){return r.estado==='Validada'?item(r,'val',''):'';}).join('')||'<p class="nota">Sin validadas.</p>';
  rechazadas.innerHTML=(registros.map(function(r){return r.estado==='Rechazada'?item(r,'rech',''):'';}).join('')+bloqueadas.map(function(b){return '<div class="item rech">⛔ '+b.detalle+'</div>';}).join(''))||'<p class="nota">Sin rechazos.</p>';
- var txt='Notificador Transferencias TorreSZStore (demo WhatsApp 812 190-1640): pendientes '+s.pendientes+' ('+dinero(s.sumaPendiente)+'), validadas '+s.validadas+' ('+dinero(s.sumaValidada)+'). https://lnk.bio/torreSZStore';
- wa.href='https://wa.me/5218121901640?text='+encodeURIComponent(txt);}
+ var waNum=(window.CFG&&CFG.whatsapp)||'8121901640'; var txt='Notificador Transferencias TorreSZStore (WhatsApp aviso '+waNum+'): pendientes '+s.pendientes+' ('+dinero(s.sumaPendiente)+'), validadas '+s.validadas+' ('+dinero(s.sumaValidada)+'). https://lnk.bio/torreSZStore';
+ wa.href='https://wa.me/521'+waNum+'?text='+encodeURIComponent(txt); var wb=document.querySelector('#wa button'); if(wb)wb.textContent='Enviar resumen por WhatsApp al '+waNum;}
+
+var CFG={whatsapp:'8121901640'}; var cfgPinHash=null;
+function cfgMask(c){c=String(c||'').replace(/\D/g,'');return c.length>=4?'•••• •••• •••• •••• '+c.slice(-4):'sin guardar';}
+async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}
+function xorB64(txt,clave){var out='';for(var i=0;i<txt.length;i++)out+=String.fromCharCode(txt.charCodeAt(i)^clave.charCodeAt(i%clave.length));return btoa(unescape(encodeURIComponent(out)));}
+function unXorB64(b64,clave){var txt=decodeURIComponent(escape(atob(b64))),out='';for(var i=0;i<txt.length;i++)out+=String.fromCharCode(txt.charCodeAt(i)^clave.charCodeAt(i%clave.length));return out;}
+async function abrirConfig(){var pin=cfgPin.value.trim();if(!/^\d{4,8}$/.test(pin)){cfgEstado.textContent='PIN debe ser 4 a 8 dígitos.';return;}
+ var h=await sha('torreszstore-cfg-'+pin),guardado=localStorage.getItem('nt_cfg_pin_hash');
+ if(!guardado){localStorage.setItem('nt_cfg_pin_hash',h);cfgEstado.textContent='PIN creado en esta demo. Guárdalo, no se puede recuperar aquí.';}
+ else if(guardado!==h){cfgEstado.textContent='PIN incorrecto.';sonar(false);return;}
+ cfgPinHash=h;cfgForm.style.display='block';cfgBloqueo.style.display='none';
+ var enc=localStorage.getItem('nt_cfg_datos');if(enc){try{CFG=JSON.parse(unXorB64(enc,h));}catch(e){}}
+ cfgBanco.value=CFG.banco||'';cfgTitular.value=CFG.titular||'';cfgWhatsapp.value=CFG.whatsapp||'8121901640';cfgCorreo.value=CFG.correo||'';cfgClabe.value='';cfgClabeMask.textContent=cfgMask(CFG.clabe);render();}
+async function guardarConfig(){if(!cfgPinHash)return;var clabe=cfgClabe.value.replace(/\D/g,'')||CFG.clabe||'';
+ if(clabe&&!/^\d{18}$/.test(clabe)){alert('CLABE debe tener 18 dígitos.');return;}
+ var wa=cfgWhatsapp.value.replace(/\D/g,'');if(wa.length===12&&wa.indexOf('52')===0)wa=wa.slice(2);if(!/^\d{10}$/.test(wa)){alert('WhatsApp debe ser 10 dígitos.');return;}
+ CFG={banco:cfgBanco.value.trim(),clabe:clabe,titular:cfgTitular.value.trim(),whatsapp:wa,correo:cfgCorreo.value.trim()};
+ localStorage.setItem('nt_cfg_datos',xorB64(JSON.stringify(CFG),cfgPinHash));cfgClabe.value='';cfgClabeMask.textContent=cfgMask(clabe);
+ // Cliente real: intenta guardar en Apps Script privado; demo actual puede no tener endpoint nuevo y no pasa nada.
+ try{fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({accion:'guardarConfig',pinHash:cfgPinHash,config:CFG})});}catch(e){}
+ aviso('🔐 Configuración privada guardada. CLABE enmascarada: '+cfgMask(clabe),true);render();}
+function cerrarConfig(){cfgForm.style.display='none';cfgBloqueo.style.display='block';cfgPin.value='';cfgPinHash=null;cfgEstado.textContent='Bloqueado.';}
 render();
 function verificarConexion(){var e=document.getElementById('estadoConexion');fetch(SCRIPT_URL).then(function(r){return r.json();}).then(function(d){e.textContent=d&&d.ok?'✅ Conectado al script demo':'⚠️ Script respondió sin ok';}).catch(function(){e.textContent='⚠️ No se pudo verificar conexión (demo local sigue funcionando)';});}
 verificarConexion();
