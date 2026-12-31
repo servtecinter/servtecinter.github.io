@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Notificador de Transferencias en un Toque — TorreSZStore</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0b0b0f;color:#f5eeda}header{padding:20px;background:linear-gradient(135deg,#15151d,#2a2110);border-bottom:3px solid #d4af37}h1{margin:0;font-size:26px}h1 span{color:#d4af37}.sub{opacity:.88;margin-top:6px}main{max-width:980px;margin:auto;padding:16px}.card{background:#17171f;border:1px solid #3a3220;border-radius:14px;padding:16px;margin:14px 0}button{background:#d4af37;color:#111;border:0;border-radius:10px;padding:12px 14px;font-weight:700;cursor:pointer;margin:4px}button.sec{background:#26262f;color:#f5eeda;border:1px solid #d4af37}button.rojo{background:#b3261e;color:#fff}button.verde{background:#1e7d32;color:#fff}input,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #444;background:#0f0f14;color:#fff;margin:5px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi{background:#101016;border:1px solid #d4af37;border-radius:12px;padding:14px;text-align:center}.kpi b{font-size:26px;color:#d4af37;display:block}.item{border:1px solid #3a3220;border-radius:12px;padding:12px;margin:9px 0;background:#101016}.pend{border-left:6px solid #ffb300}.val{border-left:6px solid #2e7d32}.rech{border-left:6px solid #b3261e}#aviso{display:none;padding:16px;border-radius:12px;font-weight:800;font-size:19px;margin:14px 0}.ok{background:#1e7d32;color:#fff}.mal{background:#b3261e;color:#fff}a{color:#ffd54f}.nota{font-size:14px;opacity:.88}footer{padding:20px;text-align:center}</style></head><body>
-<header><h1>🔔 Notificador de Transferencias <span>en un Toque</span></h1><div class="sub">EXTRA del POS · precio por definir · <b>DEMO APARTE</b> con correos simulados Ejemplo — no toca Boneless viva ni cuentas reales.</div></header>
+<header><h1>🔔 Notificador de Transferencias <span>en un Toque</span></h1><div class="sub">EXTRA del POS · precio por definir · <b>v1.1 conectado</b> · script demo verificado · correos simulados Ejemplo — no toca Boneless viva ni cuentas reales. <span id="estadoConexion">Verificando conexión…</span></div></header>
 <main><div id="aviso"></div>
 <section class="card"><h2>Simular correo del banco</h2>
 <button onclick="simular('valida')">▶ Transferencia válida $350</button><button onclick="simular('alta')">▶ Monto alto $1,500</button><button onclick="simular('duplicada')">▶ Repetir último folio (duplicado)</button><button class="rojo" onclick="simular('spoof')">▶ Correo falso (spoofing)</button><button class="sec" onclick="limpiar()">Limpiar demo</button>
@@ -85,6 +85,7 @@
 })(typeof window!=='undefined'?window:globalThis);
 </script>
 <script>
+var SCRIPT_URL='https://script.google.com/macros/s/AKfycbwi-uHyDn3tdcP80lHPqsLQFnCj0T_hCg1MyeOiyfvkhT7BlPx0Mhd8l1-UcG1kY4QhLQ/exec';
 var registros=[],bloqueadas=[],contador=1,ultimoFolio=null;
 function dinero(n){return '$'+Number(n).toLocaleString('es-MX',{minimumFractionDigits:2});}
 function sonar(ok){try{var ctx=new (window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=ok?880:220;o.connect(g);g.connect(ctx.destination);g.gain.value=.18;o.start();o.stop(ctx.currentTime+.35);}catch(e){}}
@@ -114,4 +115,6 @@ function render(){var s=NotificadorCore.resumen(registros);
  var txt='Notificador Transferencias TorreSZStore: pendientes '+s.pendientes+' ('+dinero(s.sumaPendiente)+'), validadas '+s.validadas+' ('+dinero(s.sumaValidada)+'). https://lnk.bio/torreSZStore';
  wa.href='https://wa.me/5218125807165?text='+encodeURIComponent(txt);}
 render();
+function verificarConexion(){var e=document.getElementById('estadoConexion');fetch(SCRIPT_URL).then(function(r){return r.json();}).then(function(d){e.textContent=d&&d.ok?'✅ Conectado al script demo':'⚠️ Script respondió sin ok';}).catch(function(){e.textContent='⚠️ No se pudo verificar conexión (demo local sigue funcionando)';});}
+verificarConexion();
 </script></body></html>
