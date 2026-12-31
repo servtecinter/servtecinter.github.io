@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notificador de Transferencias en un Toque — TorreSZStore</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0b0b0f;color:#f5eeda}header{padding:20px;background:linear-gradient(135deg,#15151d,#2a2110);border-bottom:3px solid #d4af37}h1{margin:0;font-size:26px}h1 span{color:#d4af37}.sub{opacity:.88;margin-top:6px}main{max-width:980px;margin:auto;padding:16px}.card{background:#17171f;border:1px solid #3a3220;border-radius:14px;padding:16px;margin:14px 0}button{background:#d4af37;color:#111;border:0;border-radius:10px;padding:12px 14px;font-weight:700;cursor:pointer;margin:4px}button.sec{background:#26262f;color:#f5eeda;border:1px solid #d4af37}button.rojo{background:#b3261e;color:#fff}button.verde{background:#1e7d32;color:#fff}input,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #444;background:#0f0f14;color:#fff;margin:5px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi{background:#101016;border:1px solid #d4af37;border-radius:12px;padding:14px;text-align:center}.kpi b{font-size:26px;color:#d4af37;display:block}.item{border:1px solid #3a3220;border-radius:12px;padding:12px;margin:9px 0;background:#101016}.pend{border-left:6px solid #ffb300}.val{border-left:6px solid #2e7d32}.rech{border-left:6px solid #b3261e}#aviso{display:none;padding:16px;border-radius:12px;font-weight:800;font-size:19px;margin:14px 0}.ok{background:#1e7d32;color:#fff}.mal{background:#b3261e;color:#fff}a{color:#ffd54f}.nota{font-size:14px;opacity:.88}footer{padding:20px;text-align:center}</style></head><body>
+<header><h1>🔔 Notificador de Transferencias <span>en un Toque</span></h1><div class="sub">EXTRA del POS · precio por definir · <b>DEMO APARTE</b> con correos simulados Ejemplo — no toca Boneless viva ni cuentas reales.</div></header>
+<main><div id="aviso"></div>
+<section class="card"><h2>Simular correo del banco</h2>
+<button onclick="simular('valida')">▶ Transferencia válida $350</button><button onclick="simular('alta')">▶ Monto alto $1,500</button><button onclick="simular('duplicada')">▶ Repetir último folio (duplicado)</button><button class="rojo" onclick="simular('spoof')">▶ Correo falso (spoofing)</button><button class="sec" onclick="limpiar()">Limpiar demo</button>
+<p class="nota">El correo nunca marca pagado solo: entra <b>Pendiente validar</b>, suena en caja y una persona valida. Monto ≥ $1,000 Ejemplo exige revisar app oficial del banco.</p></section>
+<section class="card"><h2>Pegar correo manual (prueba parser)</h2><label>De:</label><input id="de" value="alertas@bbva.mx"><label>Asunto:</label><input id="asunto" value="BBVA: Transferencia recibida"><label>Cuerpo:</label><textarea id="cuerpo" rows="4">Abono SPEI recibido por $275.00. Folio: SPEI20261230001. Concepto: pedido Ejemplo.</textarea><button onclick="manual()">Procesar correo</button></section>
+<section class="grid"><div class="kpi">Pendientes<b id="kPend">0</b><span id="kPendSuma">$0</span></div><div class="kpi">Validadas<b id="kVal">0</b><span id="kValSuma">$0</span></div><div class="kpi">Suma caja validada<b id="kCaja">$0</b></div><div class="kpi">Rechazadas / bloqueadas<b id="kRech">0</b></div></section>
+<section class="card"><h2>Pendientes por validar</h2><div id="pendientes"></div></section>
+<section class="card"><h2>Validadas</h2><div id="validadas"></div></section>
+<section class="card"><h2>Rechazadas / bloqueadas</h2><div id="rechazadas"></div></section>
+<section class="card"><h2>Avisar por WhatsApp (escrito)</h2><p class="nota">Abre chat con mensaje listo; la persona toca Enviar. Automático CallMeBot/API solo con autorización y cotización.</p><a id="wa" target="_blank" rel="noopener" href="#"><button>Enviar resumen por WhatsApp</button></a></section>
+</main><footer>TorreSZStore · WhatsApp 812 580-7165 · <a href="https://lnk.bio/torreSZStore">https://lnk.bio/torreSZStore</a><br>BASE $4,999 MXN IVA incluido · Notificador EXTRA precio por definir</footer>
+<script>// Notificador de Transferencias en un Toque — núcleo propio TorreSZStore
+// Parser + anti-spoofing + anti-duplicado. Sin dependencias.
+(function (root) {
+  'use strict';
+  var REMITENTES_OFICIALES = [
+    'alertas@bbva.mx', 'notificaciones@bbva.mx',
+    'alertas@banorte.com', 'notificaciones@banorte.com',
+    'alertas@santander.com.mx', 'notificaciones@hsbc.com.mx',
+    'alertas@banamex.com'
+  ];
+  function normalizar(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function extraerRemitente(de){
+    var m=String(de||'').match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/);
+    return m?m[0].toLowerCase():'';
+  }
+  function parseCorreo(correo){
+    var texto=String((correo&&correo.asunto)||'')+'\n'+String((correo&&correo.cuerpo)||'');
+    var remitente=extraerRemitente(correo&&correo.de);
+    var monto=null, m=texto.match(/\$\s*([\d,]+\.\d{2}|[\d,]+)/);
+    if(m) monto=parseFloat(m[1].replace(/,/g,''));
+    var folio=null, f=texto.match(/(?:folio|clave de rastreo|referencia)[:\s#]*([A-Z0-9-]{6,})/i);
+    if(f) folio=f[1].toUpperCase();
+    var banco=null, b=normalizar(texto);
+    ['bbva','banorte','santander','hsbc','banamex'].forEach(function(x){ if(b.indexOf(x)>=0) banco=x.toUpperCase(); });
+    var esAbono=/(abono|transferencia recibida|deposito recibido|spei recibido)/i.test(normalizar(texto));
+    return {remitente:remitente,monto:monto,folio:folio,banco:banco,esAbono:esAbono,
+      fecha:(correo&&correo.fecha)||new Date().toISOString(),
+      idMensaje:(correo&&correo.idMensaje)||null};
+  }
+  function evaluar(correo, existentes, opts){
+    opts=opts||{}; existentes=existentes||[];
+    var p=parseCorreo(correo);
+    var oficial=REMITENTES_OFICIALES.indexOf(p.remitente)>=0;
+    if(!oficial) return {ok:false,motivo:'remitente_no_oficial',detalle:'Remitente no está en lista blanca: '+(p.remitente||'sin remitente'),parsed:p};
+    if(!p.esAbono) return {ok:false,motivo:'no_es_abono',detalle:'El correo no parece abono/transferencia recibida',parsed:p};
+    if(!(p.monto>0)) return {ok:false,motivo:'sin_monto',detalle:'No se encontró monto válido',parsed:p};
+    if(!p.folio) return {ok:false,motivo:'sin_folio',detalle:'Sin folio/clave de rastreo: revisar en banco, no registrar como pago',parsed:p};
+    var dup=existentes.some(function(e){return e.folio===p.folio||(p.idMensaje&&e.idMensaje===p.idMensaje);});
+    if(dup) return {ok:false,motivo:'duplicado',detalle:'Folio o mensaje ya registrado: '+p.folio,parsed:p};
+    var umbral=opts.umbralRevisionBanco||1000;
+    return {ok:true,parsed:p,registro:{
+      folio:p.folio,monto:p.monto,banco:p.banco||'—',remitente:p.remitente,
+      fecha:p.fecha,idMensaje:p.idMensaje,estado:'Pendiente validar',
+      requiereRevisionBanco:p.monto>=umbral,validadaPor:null,validadaEn:null,pedido:null}};
+  }
+  function validar(registro, quien){
+    if(!registro||registro.estado!=='Pendiente validar') return {ok:false,motivo:'estado_invalido'};
+    registro.estado='Validada'; registro.validadaPor=quien||'Caja';
+    registro.validadaEn=new Date().toISOString(); return {ok:true,registro:registro};
+  }
+  function rechazar(registro, quien){
+    if(!registro||registro.estado!=='Pendiente validar') return {ok:false,motivo:'estado_invalido'};
+    registro.estado='Rechazada'; registro.validadaPor=quien||'Caja';
+    registro.validadaEn=new Date().toISOString(); return {ok:true,registro:registro};
+  }
+  function resumen(registros){
+    var r={pendientes:0,validadas:0,rechazadas:0,sumaPendiente:0,sumaValidada:0};
+    (registros||[]).forEach(function(x){
+      if(x.estado==='Pendiente validar'){r.pendientes++;r.sumaPendiente+=x.monto;}
+      else if(x.estado==='Validada'){r.validadas++;r.sumaValidada+=x.monto;}
+      else if(x.estado==='Rechazada'){r.rechazadas++;}
+    });
+    r.sumaPendiente=Math.round(r.sumaPendiente*100)/100;
+    r.sumaValidada=Math.round(r.sumaValidada*100)/100;
+    return r;
+  }
+  var api={REMITENTES_OFICIALES:REMITENTES_OFICIALES,parseCorreo:parseCorreo,evaluar:evaluar,validar:validar,rechazar:rechazar,resumen:resumen};
+  if(typeof module!=='undefined'&&module.exports) module.exports=api;
+  root.NotificadorCore=api;
+})(typeof window!=='undefined'?window:globalThis);
+</script>
+<script>
+var registros=[],bloqueadas=[],contador=1,ultimoFolio=null;
+function dinero(n){return '$'+Number(n).toLocaleString('es-MX',{minimumFractionDigits:2});}
+function sonar(ok){try{var ctx=new (window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=ok?880:220;o.connect(g);g.connect(ctx.destination);g.gain.value=.18;o.start();o.stop(ctx.currentTime+.35);}catch(e){}}
+function hablar(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='es-MX';speechSynthesis.speak(u);}catch(e){}}
+function aviso(t,ok){var a=document.getElementById('aviso');a.textContent=t;a.className=ok?'ok':'mal';a.style.display='block';}
+function procesar(c){var r=NotificadorCore.evaluar(c,registros,{umbralRevisionBanco:1000});
+ if(!r.ok){bloqueadas.push({detalle:r.detalle});aviso('⛔ Bloqueada: '+r.detalle,false);sonar(false);hablar('Transferencia bloqueada. Revisar en banco.');render();return;}
+ registros.unshift(r.registro);ultimoFolio=r.registro.folio;
+ aviso('🔔 Transferencia recibida '+dinero(r.registro.monto)+' · Pendiente validar'+(r.registro.requiereRevisionBanco?' · REVISAR APP OFICIAL DEL BANCO':''),true);
+ sonar(true);hablar('Transferencia recibida, '+r.registro.monto+' pesos, pendiente validar.');render();}
+function simular(t){var n=contador++;
+ if(t==='valida')procesar({de:'BBVA <alertas@bbva.mx>',asunto:'Transferencia recibida',cuerpo:'Abono SPEI recibido por $350.00. Folio: SPEI-DEMO-'+n,idMensaje:'demo-'+n});
+ else if(t==='alta')procesar({de:'alertas@banorte.com',asunto:'Abono recibido',cuerpo:'Transferencia recibida Banorte $1,500.00 Clave de rastreo: BNRT-DEMO-'+n,idMensaje:'demo-'+n});
+ else if(t==='duplicada'){if(!ultimoFolio){aviso('Primero simula una válida.',false);return;}procesar({de:'alertas@bbva.mx',asunto:'Transferencia recibida',cuerpo:'Abono SPEI recibido por $350.00. Folio: '+ultimoFolio,idMensaje:'demo-dup-'+n});}
+ else procesar({de:'alertas@bbva-seguro.example.com',asunto:'Transferencia recibida',cuerpo:'Abono SPEI recibido por $9,999.00. Folio: FALSO-'+n,idMensaje:'demo-falso-'+n});}
+function manual(){procesar({de:de.value,asunto:asunto.value,cuerpo:cuerpo.value,idMensaje:'manual-'+Date.now()});}
+function validar(i){var r=registros[i];if(r.requiereRevisionBanco&&!confirm('Monto alto: ¿ya revisaste en la app oficial del banco?'))return;NotificadorCore.validar(r,'Caja demo');aviso('✅ Validada '+dinero(r.monto)+' · suma a caja',true);sonar(true);render();}
+function rechazar(i){NotificadorCore.rechazar(registros[i],'Caja demo');aviso('Rechazada, no suma a caja',false);render();}
+function limpiar(){registros=[];bloqueadas=[];ultimoFolio=null;avisoEl();render();}
+function avisoEl(){document.getElementById('aviso').style.display='none';}
+function item(r,cls,bot){return '<div class="item '+cls+'"><b>'+dinero(r.monto)+'</b> · '+r.banco+' · Folio '+r.folio+'<br><span class="nota">'+r.estado+' · '+new Date(r.fecha).toLocaleString('es-MX')+' · '+r.remitente+(r.requiereRevisionBanco?' · ⚠️ revisar banco':'')+(r.validadaPor?' · por '+r.validadaPor:'')+'</span>'+bot+'</div>';}
+function render(){var s=NotificadorCore.resumen(registros);
+ kPend.textContent=s.pendientes;kPendSuma.textContent=dinero(s.sumaPendiente);kVal.textContent=s.validadas;kValSuma.textContent=dinero(s.sumaValidada);kCaja.textContent=dinero(s.sumaValidada);kRech.textContent=s.rechazadas+bloqueadas.length;
+ pendientes.innerHTML=registros.map(function(r,i){return r.estado==='Pendiente validar'?item(r,'pend','<br><button class="verde" onclick="validar('+i+')">✅ Validar (revisé banco)</button><button class="rojo" onclick="rechazar('+i+')">Rechazar</button>'):'';}).join('')||'<p class="nota">Sin pendientes.</p>';
+ validadas.innerHTML=registros.map(function(r){return r.estado==='Validada'?item(r,'val',''):'';}).join('')||'<p class="nota">Sin validadas.</p>';
+ rechazadas.innerHTML=(registros.map(function(r){return r.estado==='Rechazada'?item(r,'rech',''):'';}).join('')+bloqueadas.map(function(b){return '<div class="item rech">⛔ '+b.detalle+'</div>';}).join(''))||'<p class="nota">Sin rechazos.</p>';
+ var txt='Notificador Transferencias TorreSZStore: pendientes '+s.pendientes+' ('+dinero(s.sumaPendiente)+'), validadas '+s.validadas+' ('+dinero(s.sumaValidada)+'). https://lnk.bio/torreSZStore';
+ wa.href='https://wa.me/5218125807165?text='+encodeURIComponent(txt);}
+render();
+</script></body></html>
