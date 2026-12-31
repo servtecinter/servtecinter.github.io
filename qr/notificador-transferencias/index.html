@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Notificador de Transferencias en un Toque — TorreSZStore</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0b0b0f;color:#f5eeda}header{padding:20px;background:linear-gradient(135deg,#15151d,#2a2110);border-bottom:3px solid #d4af37}h1{margin:0;font-size:26px}h1 span{color:#d4af37}.sub{opacity:.88;margin-top:6px}main{max-width:980px;margin:auto;padding:16px}.card{background:#17171f;border:1px solid #3a3220;border-radius:14px;padding:16px;margin:14px 0}button{background:#d4af37;color:#111;border:0;border-radius:10px;padding:12px 14px;font-weight:700;cursor:pointer;margin:4px}button.sec{background:#26262f;color:#f5eeda;border:1px solid #d4af37}button.rojo{background:#b3261e;color:#fff}button.verde{background:#1e7d32;color:#fff}input,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #444;background:#0f0f14;color:#fff;margin:5px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi{background:#101016;border:1px solid #d4af37;border-radius:12px;padding:14px;text-align:center}.kpi b{font-size:26px;color:#d4af37;display:block}.item{border:1px solid #3a3220;border-radius:12px;padding:12px;margin:9px 0;background:#101016}.pend{border-left:6px solid #ffb300}.val{border-left:6px solid #2e7d32}.rech{border-left:6px solid #b3261e}#aviso{display:none;padding:16px;border-radius:12px;font-weight:800;font-size:19px;margin:14px 0}.ok{background:#1e7d32;color:#fff}.mal{background:#b3261e;color:#fff}a{color:#ffd54f}.nota{font-size:14px;opacity:.88}footer{padding:20px;text-align:center}.flujo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.paso{background:#101016;border:1px solid #d4af37;border-radius:12px;padding:12px}.paso b{color:#d4af37;display:block;margin-bottom:6px}.ayuda{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.ayuda div{background:#101016;border:1px solid #3a3220;border-radius:12px;padding:12px}ol li{margin:8px 0;line-height:1.45}.wa-num{font-size:22px;color:#25d366;font-weight:800}</style></head><body>
-<header><h1>🔔 Notificador de Transferencias <span>en un Toque</span></h1><div class="sub">EXTRA del POS · precio por definir · <b>v1.3.2 Banco Azteca · remitente real notificaciones@bazdigital.com · excluye rechazo por saldo insuficiente</b> · script demo verificado · correos simulados Ejemplo — no toca Boneless viva ni cuentas reales. <span id="estadoConexion">Verificando conexión…</span><br>📲 WhatsApp demo de avisos/resumen: <b>812 190-1640</b> · Cotizar TorreSZStore: 812 580-7165</div></header>
+<header><h1>🔔 Notificador de Transferencias <span>en un Toque</span></h1><div class="sub">EXTRA del POS · precio por definir · <b>v1.4 Sheets real · Banco Azteca TRASPASO/Envio · remitente notificaciones@bazdigital.com</b> · lee pendientes reales vía exec · botones simulan Ejemplo — no toca Boneless viva ni cuentas reales. <span id="estadoConexion">Verificando conexión…</span><br>📲 WhatsApp demo de avisos/resumen: <b>812 190-1640</b> · Cotizar TorreSZStore: 812 580-7165</div></header>
 <main><div id="aviso"></div>
 <section class="card"><h2>¿Cómo funciona? Flujo real</h2><div class="flujo">
 <div class="paso"><b>1. Banco</b>El cliente transfiere a la cuenta del negocio. El dinero llega al banco del negocio, no a TorreSZStore.</div>
@@ -9,7 +9,7 @@
 <div class="paso"><b>3. Script</b>Apps Script revisa Gmail, verifica remitente oficial, monto y folio, bloquea duplicados/falsos y registra en Sheets.</div>
 <div class="paso"><b>4. Aviso en caja</b>Suena y anuncia: “Transferencia recibida, pendiente validar”. También se puede avisar por WhatsApp al <b>812 190-1640</b> en esta demo.</div>
 <div class="paso"><b>5. Validar en POS</b>Una persona revisa banco/pedido y toca Validar. Solo entonces suma a caja/corte. El correo solo nunca marca pagado.</div>
-</div><p class="nota"><b>Importante:</b> en esta demo no hay banco ni Gmail real conectados: los botones simulan el correo que llegaría. WhatsApp hoy es escrito: abre chat con mensaje listo al 812 190-1640 y la persona toca Enviar; automático sería extra con API/autorización y cotización.</p></section>
+</div><p class="nota"><b>Importante:</b> v1.4 sí lee Sheets real vía exec (listarTransferencias) y refresca pendientes; los botones siguen simulando Ejemplo aparte. WhatsApp hoy es escrito: abre chat con mensaje listo al 812 190-1640 y la persona toca Enviar; automático sería extra con API/autorización y cotización.</p></section>
 <section class="card"><h2>Guía demo para enseñar al cliente (2 minutos)</h2><ol>
 <li>Dile: “Esto simula que tu banco ya mandó el correo de una transferencia recibida”.</li>
 <li>Toca <b>Transferencia válida $350</b>: suena, anuncia y queda <b>Pendiente validar</b>, todavía no suma a caja.</li>
@@ -21,6 +21,7 @@
 <li>Toca <b>Monto alto $1,500</b>: entra pendiente pero exige revisar app oficial antes de validar.</li>
 <li>Cierra con <b>Enviar resumen por WhatsApp</b>: abre WhatsApp al 812 190-1640 con pendientes/validadas listo para enviar.</li>
 </ol></section>
+<section class="card"><h2>🩺 Diagnóstico revisión Gmail/Sheets</h2><p class="nota" id="diagnostico">Consultando script…</p><button onclick="refrescarReales(false)">↻ Refrescar pendientes reales</button><button class="verde" onclick="refrescarReales(true)">▶ Revisar Gmail ahora</button><p class="nota">Revisar ahora ejecuta revisarCorreosBanco en el script: lee etiqueta Transferencia/Banco, registra nuevos en Sheets y devuelve última revisión, nuevos y bloqueados. Se refresca solo cada 30 segundos.</p></section>
 <section class="card"><h2>🔐 Configuración privada del negocio</h2>
 <p class="nota">Apartado solo para dueño/encargado con <b>PIN</b>. Aquí se edita banco, CLABE, titular, WhatsApp de aviso y correo de alertas. <b>La CLABE completa nunca va en el HTML público ni en GitHub</b>: en cliente real se guarda vía Apps Script en Sheets privado del negocio y en pantalla se muestra enmascarada. En esta demo se guarda solo en este aparato, ofuscada con tu PIN, para probar el flujo.</p>
 <div id="cfgBloqueo"><label>PIN de configuración (4 a 8 dígitos; la primera vez lo creas):</label><input id="cfgPin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"><button onclick="abrirConfig()">Entrar a configuración</button><p class="nota" id="cfgEstado">Bloqueado.</p></div>
@@ -71,9 +72,9 @@
   function parseCorreo(correo){
     var texto=String((correo&&correo.asunto)||'')+'\n'+String((correo&&correo.cuerpo)||'');
     var remitente=extraerRemitente(correo&&correo.de);
-    var monto=null, m=texto.match(/(?:monto|importe|abono|transferencia(?: recibida)?|deposito)[^$]{0,40}\$\s*([\d,]+\.\d{2}|[\d,]+)/i)||texto.match(/\$\s*([\d,]+\.\d{2}|[\d,]+)/);
+    var monto=null, m=texto.match(/(?:monto|importe|abono|transferencia(?: recibida)?|deposito|traspaso)[^\d$]{0,40}\$?\s*([\d,]+(?:\.\d{1,2})?)/i)||texto.match(/\$\s*([\d,]+(?:\.\d{1,2})?)/)||texto.match(/([\d,]+(?:\.\d{1,2})?)\s*(?:mxn|pesos)/i);
     if(m) monto=parseFloat(m[1].replace(/,/g,''));
-    var folio=null, f=texto.match(/(?:folio|clave de rastreo|referencia|autorizaci[oó]n|n[uú]mero de operaci[oó]n|no\.? de operaci[oó]n|operaci[oó]n)[:\s#]*([A-Z0-9-]{6,})/i);
+    var folio=null, f=texto.match(/(?:folio|clave de rastreo|referencia|autorizaci[oó]n|n[uú]mero de operaci[oó]n|no\.? de operaci[oó]n|id de operaci[oó]n)[:\s#]*([A-Z0-9-]{4,})/i);
     if(f) folio=f[1].toUpperCase();
     var banco=null, b=normalizar(texto);
     ['bbva','banorte','santander','hsbc','banamex'].forEach(function(x){ if(b.indexOf(x)>=0) banco=x.toUpperCase(); });
@@ -81,7 +82,9 @@
     var plano=normalizar(texto);
     var esRechazoSaldo=/(rechazo por saldo insuficiente|saldo insuficiente)/i.test(plano);
     var esNoAbono=esRechazoSaldo||/(rechazo|cargo|compra|retiro|pago realizado|transferencia enviada|transferencia realizada|disposicion)/i.test(plano);
-    var esAbono=!esNoAbono&&/(abono|transferencia recibida|deposito recibido|spei recibido|recibiste una transferencia|te depositaron|ingreso por transferencia)/i.test(plano);
+    var esTraspasoAzteca=remitente==='notificaciones@bazdigital.com'&&/tipo de operacion\s*:?\s*traspaso/.test(plano)&&/concepto\s*:?\s*envio/.test(plano);
+    var esAbono=!esNoAbono&&(esTraspasoAzteca||/(abono|transferencia recibida|deposito recibido|spei recibido|recibiste una transferencia|te depositaron|ingreso por transferencia|notificacion banco azteca)/i.test(plano));
+    if(esAbono&&!folio&&correo&&correo.idMensaje) folio='AZT-'+String(correo.idMensaje).replace(/[^A-Za-z0-9]/g,'').slice(-12).toUpperCase();
     return {remitente:remitente,monto:monto,folio:folio,banco:banco,esAbono:esAbono,esRechazoSaldo:esRechazoSaldo,
       fecha:(correo&&correo.fecha)||new Date().toISOString(),
       idMensaje:(correo&&correo.idMensaje)||null};
@@ -131,7 +134,8 @@
 </script>
 <script>
 var SCRIPT_URL='https://script.google.com/macros/s/AKfycbwi-uHyDn3tdcP80lHPqsLQFnCj0T_hCg1MyeOiyfvkhT7BlPx0Mhd8l1-UcG1kY4QhLQ/exec';
-var registros=[],bloqueadas=[],contador=1,ultimoFolio=null;
+var registros=[],registrosReales=[],bloqueadas=[],contador=1,ultimoFolio=null,diagnostico=null;
+function todos(){return registrosReales.concat(registros);}
 function dinero(n){return '$'+Number(n).toLocaleString('es-MX',{minimumFractionDigits:2});}
 function sonar(ok){try{var ctx=new (window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=ok?880:220;o.connect(g);g.connect(ctx.destination);g.gain.value=.18;o.start();o.stop(ctx.currentTime+.35);}catch(e){}}
 function hablar(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='es-MX';speechSynthesis.speak(u);}catch(e){}}
@@ -148,16 +152,16 @@ function simular(t){var n=contador++;
  else if(t==='rechazo')procesar({de:'Banco Azteca <notificaciones@bazdigital.com>',asunto:'Rechazo por saldo insuficiente',cuerpo:'Rechazo por saldo insuficiente. Tarjeta: Ejemplo. Monto intentado: $20.00. Folio: RECHAZO-'+n,idMensaje:'demo-rechazo-'+n});
  else procesar({de:'Banco Azteca <notificaciones@bazdigital-seguro.example.com>',asunto:'Transferencia recibida',cuerpo:'Recibiste una transferencia. Monto: $9,999.00. Clave de rastreo: FALSO-'+n,idMensaje:'demo-falso-'+n});}
 function manual(){procesar({de:de.value,asunto:asunto.value,cuerpo:cuerpo.value,idMensaje:'manual-'+Date.now()});}
-function validar(i){var r=registros[i];if(r.requiereRevisionBanco&&!confirm('Monto alto: ¿ya revisaste en la app oficial del banco?'))return;NotificadorCore.validar(r,'Caja demo');aviso('✅ Validada '+dinero(r.monto)+' · suma a caja',true);sonar(true);render();}
-function rechazar(i){NotificadorCore.rechazar(registros[i],'Caja demo');aviso('Rechazada, no suma a caja',false);render();}
+function validar(i){var r=todos()[i];if(r.fuente==='real'){if(r.requiereRevisionBanco&&!confirm('Monto alto: ¿ya revisaste en la app oficial del banco?'))return;fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({accion:'validarTransferencia',folio:r.folio,quien:'Caja'})}).then(function(){refrescarReales(false);});return;}if(r.requiereRevisionBanco&&!confirm('Monto alto: ¿ya revisaste en la app oficial del banco?'))return;NotificadorCore.validar(r,'Caja demo');aviso('✅ Validada '+dinero(r.monto)+' · suma a caja',true);sonar(true);render();}
+function rechazar(i){var r=todos()[i];if(r.fuente==='real'){fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({accion:'rechazarTransferencia',folio:r.folio,quien:'Caja'})}).then(function(){refrescarReales(false);});return;}NotificadorCore.rechazar(r,'Caja demo');aviso('Rechazada, no suma a caja',false);render();}
 function limpiar(){registros=[];bloqueadas=[];ultimoFolio=null;avisoEl();render();}
 function avisoEl(){document.getElementById('aviso').style.display='none';}
-function item(r,cls,bot){return '<div class="item '+cls+'"><b>'+dinero(r.monto)+'</b> · '+r.banco+' · Folio '+r.folio+'<br><span class="nota">'+r.estado+' · '+new Date(r.fecha).toLocaleString('es-MX')+' · '+r.remitente+(r.requiereRevisionBanco?' · ⚠️ revisar banco':'')+(r.validadaPor?' · por '+r.validadaPor:'')+'</span>'+bot+'</div>';}
-function render(){var s=NotificadorCore.resumen(registros);
+function item(r,cls,bot){return '<div class="item '+cls+'"><b>'+dinero(r.monto)+'</b> · '+r.banco+' · Folio '+r.folio+(r.fuente==='real'?' · <b>REAL Sheets</b>':' · Ejemplo')+'<br><span class="nota">'+r.estado+' · '+new Date(r.fecha).toLocaleString('es-MX')+' · '+r.remitente+(r.requiereRevisionBanco?' · ⚠️ revisar banco':'')+(r.validadaPor?' · por '+r.validadaPor:'')+'</span>'+bot+'</div>';}
+function render(){var lista=todos(),s=NotificadorCore.resumen(lista);
  kPend.textContent=s.pendientes;kPendSuma.textContent=dinero(s.sumaPendiente);kVal.textContent=s.validadas;kValSuma.textContent=dinero(s.sumaValidada);kCaja.textContent=dinero(s.sumaValidada);kRech.textContent=s.rechazadas+bloqueadas.length;
- pendientes.innerHTML=registros.map(function(r,i){return r.estado==='Pendiente validar'?item(r,'pend','<br><button class="verde" onclick="validar('+i+')">✅ Validar (revisé banco)</button><button class="rojo" onclick="rechazar('+i+')">Rechazar</button>'):'';}).join('')||'<p class="nota">Sin pendientes.</p>';
- validadas.innerHTML=registros.map(function(r){return r.estado==='Validada'?item(r,'val',''):'';}).join('')||'<p class="nota">Sin validadas.</p>';
- rechazadas.innerHTML=(registros.map(function(r){return r.estado==='Rechazada'?item(r,'rech',''):'';}).join('')+bloqueadas.map(function(b){return '<div class="item rech">⛔ '+b.detalle+'</div>';}).join(''))||'<p class="nota">Sin rechazos.</p>';
+ pendientes.innerHTML=lista.map(function(r,i){return r.estado==='Pendiente validar'?item(r,'pend','<br><button class="verde" onclick="validar('+i+')">✅ Validar (revisé banco)</button><button class="rojo" onclick="rechazar('+i+')">Rechazar</button>'):'';}).join('')||'<p class="nota">Sin pendientes.</p>';
+ validadas.innerHTML=lista.map(function(r){return r.estado==='Validada'?item(r,'val',''):'';}).join('')||'<p class="nota">Sin validadas.</p>';
+ rechazadas.innerHTML=(lista.map(function(r){return r.estado==='Rechazada'?item(r,'rech',''):'';}).join('')+bloqueadas.map(function(b){return '<div class="item rech">⛔ '+b.detalle+'</div>';}).join(''))||'<p class="nota">Sin rechazos.</p>';
  var waNum=(window.CFG&&CFG.whatsapp)||'8121901640'; var txt='Notificador Transferencias TorreSZStore (WhatsApp aviso '+waNum+'): pendientes '+s.pendientes+' ('+dinero(s.sumaPendiente)+'), validadas '+s.validadas+' ('+dinero(s.sumaValidada)+'). https://lnk.bio/torreSZStore';
  wa.href='https://wa.me/521'+waNum+'?text='+encodeURIComponent(txt); var wb=document.querySelector('#wa button'); if(wb)wb.textContent='Enviar resumen por WhatsApp al '+waNum;}
 
@@ -184,5 +188,13 @@ async function guardarConfig(){if(!cfgPinHash)return;var clabe=cfgClabe.value.re
 function cerrarConfig(){cfgForm.style.display='none';cfgBloqueo.style.display='block';cfgPin.value='';cfgPinHash=null;cfgEstado.textContent='Bloqueado.';}
 render();
 function verificarConexion(){var e=document.getElementById('estadoConexion');fetch(SCRIPT_URL).then(function(r){return r.json();}).then(function(d){e.textContent=d&&d.ok?'✅ Conectado al script demo':'⚠️ Script respondió sin ok';}).catch(function(){e.textContent='⚠️ No se pudo verificar conexión (demo local sigue funcionando)';});}
-verificarConexion();
+function pintarDiagnostico(){var e=document.getElementById('diagnostico');if(!e)return;if(!diagnostico){e.textContent='Sin diagnóstico: pega script v1.4 y despliega nueva versión.';return;}
+ e.innerHTML='Última revisión: <b>'+(diagnostico.ultimaRevision?new Date(diagnostico.ultimaRevision).toLocaleString('es-MX'):'nunca')+'</b> · Revisados: <b>'+(diagnostico.revisados||0)+'</b> · Nuevos: <b>'+(diagnostico.nuevos||0)+'</b> · Bloqueados: <b>'+(diagnostico.bloqueados||0)+'</b><br>'+(diagnostico.detalle||'');}
+function refrescarReales(revisar){var url=SCRIPT_URL+'?accion='+(revisar?'revisarAhora':'listarTransferencias');
+ fetch(url).then(function(r){return r.json();}).then(function(d){
+  if(d&&d.ok&&Array.isArray(d.transferencias)){registrosReales=d.transferencias;diagnostico=d.diagnostico||diagnostico;
+   document.getElementById('estadoConexion').textContent='✅ Conectado v1.4 · Sheets real: '+registrosReales.length+' registro(s)';}
+  else{document.getElementById('estadoConexion').textContent='⚠️ Script aún sin v1.4: pega script nuevo y despliega nueva versión';}
+  pintarDiagnostico();render();}).catch(function(){document.getElementById('estadoConexion').textContent='⚠️ No se pudo leer Sheets real';pintarDiagnostico();});}
+verificarConexion();refrescarReales(false);setInterval(function(){refrescarReales(false);},30000);
 </script></body></html>
