@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Notificador de Transferencias en un Toque — TorreSZStore</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0b0b0f;color:#f5eeda}header{padding:20px;background:linear-gradient(135deg,#15151d,#2a2110);border-bottom:3px solid #d4af37}h1{margin:0;font-size:26px}h1 span{color:#d4af37}.sub{opacity:.88;margin-top:6px}main{max-width:980px;margin:auto;padding:16px}.card{background:#17171f;border:1px solid #3a3220;border-radius:14px;padding:16px;margin:14px 0}button{background:#d4af37;color:#111;border:0;border-radius:10px;padding:12px 14px;font-weight:700;cursor:pointer;margin:4px}button.sec{background:#26262f;color:#f5eeda;border:1px solid #d4af37}button.rojo{background:#b3261e;color:#fff}button.verde{background:#1e7d32;color:#fff}input,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #444;background:#0f0f14;color:#fff;margin:5px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi{background:#101016;border:1px solid #d4af37;border-radius:12px;padding:14px;text-align:center}.kpi b{font-size:26px;color:#d4af37;display:block}.item{border:1px solid #3a3220;border-radius:12px;padding:12px;margin:9px 0;background:#101016}.pend{border-left:6px solid #ffb300}.val{border-left:6px solid #2e7d32}.rech{border-left:6px solid #b3261e}#aviso{display:none;padding:16px;border-radius:12px;font-weight:800;font-size:19px;margin:14px 0}.ok{background:#1e7d32;color:#fff}.mal{background:#b3261e;color:#fff}a{color:#ffd54f}.nota{font-size:14px;opacity:.88}footer{padding:20px;text-align:center}.flujo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.paso{background:#101016;border:1px solid #d4af37;border-radius:12px;padding:12px}.paso b{color:#d4af37;display:block;margin-bottom:6px}.ayuda{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.ayuda div{background:#101016;border:1px solid #3a3220;border-radius:12px;padding:12px}ol li{margin:8px 0;line-height:1.45}.wa-num{font-size:22px;color:#25d366;font-weight:800}</style></head><body>
-<header><h1>🔔 Notificador de Transferencias <span>en un Toque</span></h1><div class="sub">EXTRA del POS · precio por definir · <b>v1.3.1 configuración privada · Gmail acepta Transferencia/Banco o Transferencias/Banco</b> · script demo verificado · correos simulados Ejemplo — no toca Boneless viva ni cuentas reales. <span id="estadoConexion">Verificando conexión…</span><br>📲 WhatsApp demo de avisos/resumen: <b>812 190-1640</b> · Cotizar TorreSZStore: 812 580-7165</div></header>
+<header><h1>🔔 Notificador de Transferencias <span>en un Toque</span></h1><div class="sub">EXTRA del POS · precio por definir · <b>v1.3.2 Banco Azteca · remitente real notificaciones@bazdigital.com · excluye rechazo por saldo insuficiente</b> · script demo verificado · correos simulados Ejemplo — no toca Boneless viva ni cuentas reales. <span id="estadoConexion">Verificando conexión…</span><br>📲 WhatsApp demo de avisos/resumen: <b>812 190-1640</b> · Cotizar TorreSZStore: 812 580-7165</div></header>
 <main><div id="aviso"></div>
 <section class="card"><h2>¿Cómo funciona? Flujo real</h2><div class="flujo">
 <div class="paso"><b>1. Banco</b>El cliente transfiere a la cuenta del negocio. El dinero llega al banco del negocio, no a TorreSZStore.</div>
@@ -17,6 +17,7 @@
 <li>Toca <b>Validar (revisé banco)</b> en la pendiente: pasa a Validadas y suma $350 a caja.</li>
 <li>Toca <b>Repetir último folio</b>: se bloquea, para que el mismo comprobante no se cobre dos veces.</li>
 <li>Toca <b>Correo falso</b>: se bloquea porque el remitente no es oficial del banco.</li>
+<li>Toca <b>Rechazo saldo insuficiente</b>: se excluye; ese correo de Banco Azteca no es transferencia recibida.</li>
 <li>Toca <b>Monto alto $1,500</b>: entra pendiente pero exige revisar app oficial antes de validar.</li>
 <li>Cierra con <b>Enviar resumen por WhatsApp</b>: abre WhatsApp al 812 190-1640 con pendientes/validadas listo para enviar.</li>
 </ol></section>
@@ -34,16 +35,17 @@
 <p class="nota">Al guardar, el WhatsApp de avisos de esta demo cambia al número configurado. Para cliente real: pegar script .txt actualizado, crear PIN desde esta pantalla y los datos viajan al script privado; nunca compartir hoja Config.</p>
 </div></section>
 <section class="card"><h2>Simular correo del banco</h2>
-<button onclick="simular('valida')">▶ Transferencia válida $350</button><button onclick="simular('alta')">▶ Monto alto $1,500</button><button onclick="simular('duplicada')">▶ Repetir último folio (duplicado)</button><button class="rojo" onclick="simular('spoof')">▶ Correo falso (spoofing)</button><button class="sec" onclick="limpiar()">Limpiar demo</button>
+<button onclick="simular('valida')">▶ Transferencia válida $350</button><button onclick="simular('alta')">▶ Monto alto $1,500</button><button onclick="simular('duplicada')">▶ Repetir último folio (duplicado)</button><button class="rojo" onclick="simular('spoof')">▶ Correo falso (spoofing)</button><button class="rojo" onclick="simular('rechazo')">▶ Rechazo saldo insuficiente</button><button class="sec" onclick="limpiar()">Limpiar demo</button>
 <p class="nota">El correo nunca marca pagado solo: entra <b>Pendiente validar</b>, suena en caja y una persona valida. Monto ≥ $1,000 Ejemplo exige revisar app oficial del banco.</p>
 <div class="ayuda">
 <div><b>Transferencia válida $350</b><br>Simula correo oficial del banco por un abono normal. Sirve para ver sonido, voz y pendiente.</div>
 <div><b>Monto alto $1,500</b><br>Simula abono grande. Sirve para mostrar la regla de seguridad: revisar app oficial antes de validar.</div>
 <div><b>Repetir último folio</b><br>Simula que llega otra vez el mismo comprobante/folio. Debe bloquearse para no duplicar cobro.</div>
 <div><b>Correo falso</b><br>Simula remitente parecido pero no oficial. Debe bloquearse en rojo: no es prueba de pago.</div>
+<div><b>Rechazo saldo insuficiente</b><br>Simula la alerta real de Banco Azteca desde notificaciones@bazdigital.com. Debe excluirse: no entró dinero.</div>
 <div><b>Limpiar demo</b><br>Borra solo esta pantalla de prueba para empezar de nuevo frente al cliente. No borra banco ni Sheets real.</div>
 </div></section>
-<section class="card"><h2>Pegar correo manual (prueba parser)</h2><p class="nota">Sirve para probar cómo leería un correo real sin conectar Gmail: <b>De</b> = remitente que dice ser el banco, <b>Asunto</b> = título del correo, <b>Cuerpo</b> = texto donde vienen monto y folio. <b>Procesar correo</b> aplica las mismas reglas: remitente oficial + abono + monto + folio; si pasa, queda Pendiente validar.</p><label>De:</label><input id="de" value="alertas@bbva.mx"><label>Asunto:</label><input id="asunto" value="BBVA: Transferencia recibida"><label>Cuerpo:</label><textarea id="cuerpo" rows="4">Abono SPEI recibido por $275.00. Folio: SPEI20261230001. Concepto: pedido Ejemplo.</textarea><button onclick="manual()">Procesar correo</button></section>
+<section class="card"><h2>Pegar correo manual (prueba parser)</h2><p class="nota">Sirve para probar cómo leería un correo real sin conectar Gmail: <b>De</b> = remitente que dice ser el banco, <b>Asunto</b> = título del correo, <b>Cuerpo</b> = texto donde vienen monto y folio. <b>Procesar correo</b> aplica las mismas reglas: remitente oficial + abono + monto + folio; si pasa, queda Pendiente validar.</p><label>De:</label><input id="de" value="Banco Azteca <notificaciones@bazdigital.com>"><label>Asunto:</label><input id="asunto" value="Transferencia recibida"><label>Cuerpo:</label><textarea id="cuerpo" rows="4">Banco Azteca: recibiste una transferencia. Monto: $275.00. Clave de rastreo: AZT20261230001. Concepto: pedido Ejemplo.</textarea><button onclick="manual()">Procesar correo</button></section>
 <section class="grid"><div class="kpi">Pendientes<b id="kPend">0</b><span id="kPendSuma">$0</span></div><div class="kpi">Validadas<b id="kVal">0</b><span id="kValSuma">$0</span></div><div class="kpi">Suma caja validada<b id="kCaja">$0</b></div><div class="kpi">Rechazadas / bloqueadas<b id="kRech">0</b></div></section>
 <section class="card"><h2>Pendientes por validar</h2><p class="nota">Aquí caen transferencias avisadas por correo pero <b>todavía no confirmadas por una persona</b>. No suman a caja. Validar = ya revisé banco/pedido. Rechazar = no coincide/no llegó.</p><div id="pendientes"></div></section>
 <section class="card"><h2>Validadas</h2><div id="validadas"></div></section>
@@ -55,6 +57,7 @@
 (function (root) {
   'use strict';
   var REMITENTES_OFICIALES = [
+    'notificaciones@bazdigital.com', // Banco Azteca, remitente real verificado por el dueño
     'alertas@bbva.mx', 'notificaciones@bbva.mx',
     'alertas@banorte.com', 'notificaciones@banorte.com',
     'alertas@santander.com.mx', 'notificaciones@hsbc.com.mx',
@@ -68,14 +71,18 @@
   function parseCorreo(correo){
     var texto=String((correo&&correo.asunto)||'')+'\n'+String((correo&&correo.cuerpo)||'');
     var remitente=extraerRemitente(correo&&correo.de);
-    var monto=null, m=texto.match(/\$\s*([\d,]+\.\d{2}|[\d,]+)/);
+    var monto=null, m=texto.match(/(?:monto|importe|abono|transferencia(?: recibida)?|deposito)[^$]{0,40}\$\s*([\d,]+\.\d{2}|[\d,]+)/i)||texto.match(/\$\s*([\d,]+\.\d{2}|[\d,]+)/);
     if(m) monto=parseFloat(m[1].replace(/,/g,''));
-    var folio=null, f=texto.match(/(?:folio|clave de rastreo|referencia)[:\s#]*([A-Z0-9-]{6,})/i);
+    var folio=null, f=texto.match(/(?:folio|clave de rastreo|referencia|autorizaci[oó]n|n[uú]mero de operaci[oó]n|no\.? de operaci[oó]n|operaci[oó]n)[:\s#]*([A-Z0-9-]{6,})/i);
     if(f) folio=f[1].toUpperCase();
     var banco=null, b=normalizar(texto);
     ['bbva','banorte','santander','hsbc','banamex'].forEach(function(x){ if(b.indexOf(x)>=0) banco=x.toUpperCase(); });
-    var esAbono=/(abono|transferencia recibida|deposito recibido|spei recibido)/i.test(normalizar(texto));
-    return {remitente:remitente,monto:monto,folio:folio,banco:banco,esAbono:esAbono,
+    if(remitente==='notificaciones@bazdigital.com'||b.indexOf('banco azteca')>=0||b.indexOf('bazdigital')>=0) banco='BANCO AZTECA';
+    var plano=normalizar(texto);
+    var esRechazoSaldo=/(rechazo por saldo insuficiente|saldo insuficiente)/i.test(plano);
+    var esNoAbono=esRechazoSaldo||/(rechazo|cargo|compra|retiro|pago realizado|transferencia enviada|transferencia realizada|disposicion)/i.test(plano);
+    var esAbono=!esNoAbono&&/(abono|transferencia recibida|deposito recibido|spei recibido|recibiste una transferencia|te depositaron|ingreso por transferencia)/i.test(plano);
+    return {remitente:remitente,monto:monto,folio:folio,banco:banco,esAbono:esAbono,esRechazoSaldo:esRechazoSaldo,
       fecha:(correo&&correo.fecha)||new Date().toISOString(),
       idMensaje:(correo&&correo.idMensaje)||null};
   }
@@ -84,6 +91,7 @@
     var p=parseCorreo(correo);
     var oficial=REMITENTES_OFICIALES.indexOf(p.remitente)>=0;
     if(!oficial) return {ok:false,motivo:'remitente_no_oficial',detalle:'Remitente no está en lista blanca: '+(p.remitente||'sin remitente'),parsed:p};
+    if(p.esRechazoSaldo) return {ok:false,motivo:'rechazo_saldo_insuficiente',detalle:'Excluido: rechazo por saldo insuficiente, no es transferencia recibida',parsed:p};
     if(!p.esAbono) return {ok:false,motivo:'no_es_abono',detalle:'El correo no parece abono/transferencia recibida',parsed:p};
     if(!(p.monto>0)) return {ok:false,motivo:'sin_monto',detalle:'No se encontró monto válido',parsed:p};
     if(!p.folio) return {ok:false,motivo:'sin_folio',detalle:'Sin folio/clave de rastreo: revisar en banco, no registrar como pago',parsed:p};
@@ -134,10 +142,11 @@ function procesar(c){var r=NotificadorCore.evaluar(c,registros,{umbralRevisionBa
  aviso('🔔 Transferencia recibida '+dinero(r.registro.monto)+' · Pendiente validar'+(r.registro.requiereRevisionBanco?' · REVISAR APP OFICIAL DEL BANCO':''),true);
  sonar(true);hablar('Transferencia recibida, '+r.registro.monto+' pesos, pendiente validar.');render();}
 function simular(t){var n=contador++;
- if(t==='valida')procesar({de:'BBVA <alertas@bbva.mx>',asunto:'Transferencia recibida',cuerpo:'Abono SPEI recibido por $350.00. Folio: SPEI-DEMO-'+n,idMensaje:'demo-'+n});
+ if(t==='valida')procesar({de:'Banco Azteca <notificaciones@bazdigital.com>',asunto:'Transferencia recibida',cuerpo:'Banco Azteca: recibiste una transferencia. Monto: $350.00. Clave de rastreo: AZT-DEMO-'+n,idMensaje:'demo-'+n});
  else if(t==='alta')procesar({de:'alertas@banorte.com',asunto:'Abono recibido',cuerpo:'Transferencia recibida Banorte $1,500.00 Clave de rastreo: BNRT-DEMO-'+n,idMensaje:'demo-'+n});
- else if(t==='duplicada'){if(!ultimoFolio){aviso('Primero simula una válida.',false);return;}procesar({de:'alertas@bbva.mx',asunto:'Transferencia recibida',cuerpo:'Abono SPEI recibido por $350.00. Folio: '+ultimoFolio,idMensaje:'demo-dup-'+n});}
- else procesar({de:'alertas@bbva-seguro.example.com',asunto:'Transferencia recibida',cuerpo:'Abono SPEI recibido por $9,999.00. Folio: FALSO-'+n,idMensaje:'demo-falso-'+n});}
+ else if(t==='duplicada'){if(!ultimoFolio){aviso('Primero simula una válida.',false);return;}procesar({de:'Banco Azteca <notificaciones@bazdigital.com>',asunto:'Transferencia recibida',cuerpo:'Banco Azteca: recibiste una transferencia. Monto: $350.00. Clave de rastreo: '+ultimoFolio,idMensaje:'demo-dup-'+n});}
+ else if(t==='rechazo')procesar({de:'Banco Azteca <notificaciones@bazdigital.com>',asunto:'Rechazo por saldo insuficiente',cuerpo:'Rechazo por saldo insuficiente. Tarjeta: Ejemplo. Monto intentado: $20.00. Folio: RECHAZO-'+n,idMensaje:'demo-rechazo-'+n});
+ else procesar({de:'Banco Azteca <notificaciones@bazdigital-seguro.example.com>',asunto:'Transferencia recibida',cuerpo:'Recibiste una transferencia. Monto: $9,999.00. Clave de rastreo: FALSO-'+n,idMensaje:'demo-falso-'+n});}
 function manual(){procesar({de:de.value,asunto:asunto.value,cuerpo:cuerpo.value,idMensaje:'manual-'+Date.now()});}
 function validar(i){var r=registros[i];if(r.requiereRevisionBanco&&!confirm('Monto alto: ¿ya revisaste en la app oficial del banco?'))return;NotificadorCore.validar(r,'Caja demo');aviso('✅ Validada '+dinero(r.monto)+' · suma a caja',true);sonar(true);render();}
 function rechazar(i){NotificadorCore.rechazar(registros[i],'Caja demo');aviso('Rechazada, no suma a caja',false);render();}
