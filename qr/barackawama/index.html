@@ -2072,4 +2072,93 @@ var reloj=setInterval(function(){
  window.__sesionMesa905=function(){return leerLS()||ses;};
 })();
 </script>
+<script>
+/* v9.0.7 notas 2027-01-01: QR mesa marca sucursal+mesa y las bloquea;
+   TODAS las promos de abajo entran al carrito (nunca WhatsApp directo). */
+(function(){
+  function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+  function sucursalNorm(v){var s=norm(v).trim();
+    if(s==="alianza")return "alianza";
+    if(s==="ruiz"||s==="ruiz-cortines"||s==="ruiz cortines"||s==="cortines")return "ruiz";
+    if(s==="roca"||s.indexOf("julio")===0)return "roca";
+    return "";}
+  function params(){var q=new URLSearchParams(window.location.search);
+    if(!q.get("mesa")&&window.location.hash){var h=new URLSearchParams(window.location.hash.replace(/^#/,""));
+      h.forEach(function(v,k){if(!q.get(k))q.set(k,v);});}
+    return q;}
+  var q=params();
+  var mesaQR=String(q.get("mesa")||"").trim();
+  var sucQR=sucursalNorm(q.get("sucursal")||q.get("sucursal_id")||"");
+  var LABEL={roca:"Julio A. Roca (Principal)",alianza:"Alianza",ruiz:"Ruiz Cortines"};
+  function aplicarQR(){
+    if(!mesaQR&&!sucQR)return;
+    if(sucQR&&typeof BRANCHES!=="undefined"&&BRANCHES[sucQR])branch=sucQR;
+    if(mesaQR){
+      delivery="mesa";
+      ["mesaInput","mesaBarInput","pvMesa"].forEach(function(id){
+        var i=document.getElementById(id); if(i){i.value=mesaQR;i.readOnly=true;i.setAttribute("aria-readonly","true");}});
+      var mf=document.getElementById("mesaField"); if(mf)mf.hidden=false;
+      var af=document.getElementById("addressField"); if(af)af.hidden=true;
+    }
+    var seg=document.getElementById("branchSeg");
+    if(seg)Array.prototype.forEach.call(seg.querySelectorAll("button"),function(b){
+      var es=b.getAttribute("data-branch")===branch;
+      b.classList.toggle("active",es);
+      if(mesaQR){b.disabled=true;b.title="Sucursal fijada por el QR de tu mesa";}});
+    var ds=document.getElementById("deliverySeg");
+    if(ds&&mesaQR)Array.prototype.forEach.call(ds.querySelectorAll("button"),function(b){
+      var es=b.getAttribute("data-delivery")==="mesa";
+      b.classList.toggle("active",es); b.disabled=!es;});
+    var b=document.getElementById("qrMesaBanner907");
+    if(!b){b=document.createElement("div");b.id="qrMesaBanner907";
+      b.style.cssText="position:fixed;top:0;left:0;right:0;z-index:10002;background:#111;color:#fff;border-bottom:3px solid #f5c518;padding:10px 14px;font-weight:900;text-align:center;font-size:18px;box-shadow:0 4px 18px rgba(0,0,0,.45)";
+      document.body.appendChild(b);document.body.style.paddingTop="54px";}
+    b.textContent="📍 Estás en "+(LABEL[branch]||branch)+(mesaQR?" · Mesa "+mesaQR:"")+" · sucursal y mesa ya vienen del QR";
+    try{var LS="barackawamaSesionMesa_v1";var ses=JSON.parse(localStorage.getItem(LS)||"{}");
+      if(mesaQR)ses.mesa=mesaQR; if(sucQR)ses.sucursal_id=sucQR;
+      localStorage.setItem(LS,JSON.stringify(ses));}catch(e){}
+    if(typeof updateTotals==="function")updateTotals();
+  }
+  aplicarQR();setInterval(aplicarQR,700);
+  document.addEventListener("click",function(e){
+    if(mesaQR&&e.target.closest&&e.target.closest("#branchSeg button,#deliverySeg button")){
+      e.preventDefault();e.stopPropagation();aplicarQR();}},true);
+
+  var PROMOS907=[
+    {id:"promo-martes-2-jarrotas",name:"Promo MARTES: 2 jarrotas x $300 (envio gratis, no incluye camaron)",price:300,cat:"promos",desc:"Promo martes"},
+    {id:"promo-jueves-jarrota",name:"Promo JUEVES: Jarrota con 2 toppings",price:150,cat:"promos",desc:"Promo jueves"},
+    {id:"promo-hora-feliz-jarrota",name:"Promo HORA FELIZ (6 a 8 pm): Jarrota con 2 toppings",price:150,cat:"promos",desc:"Hora feliz"},
+    {id:"promo-hora-feliz-2-jarrotas",name:"Promo HORA FELIZ (10 pm a 12 am): 2 jarrotas con 2 toppings",price:300,cat:"promos",desc:"Hora feliz"},
+    {id:"promo-3x2-litros",name:"Promo 3x2 EN LITROS (3 litros sin toppings, pagas 2)",price:240,cat:"promos",desc:"3x2 litros"}];
+  function asegurar(){if(typeof PRODUCTS==="undefined")return;
+    PROMOS907.forEach(function(pr){if(!PRODUCTS.some(function(p){return p.id===pr.id;}))PRODUCTS.push(pr);});}
+  function promoId(txt){var s=norm(txt);
+    if(s.indexOf("3x2")!==-1)return "promo-3x2-litros";
+    if(s.indexOf("martes")!==-1)return "promo-martes-2-jarrotas";
+    if(s.indexOf("jueves")!==-1)return "promo-jueves-jarrota";
+    if(s.indexOf("hora feliz")!==-1&&(s.indexOf("10")!==-1||s.indexOf("2 jarrotas")!==-1))return "promo-hora-feliz-2-jarrotas";
+    if(s.indexOf("hora feliz")!==-1)return "promo-hora-feliz-jarrota";
+    return "";}
+  function relabel(){Array.prototype.forEach.call(document.querySelectorAll("[data-promo],.promo-card button,.promo-card a"),function(b){
+    if(promoId((b.getAttribute("data-promo")||"")+" "+b.textContent))b.textContent="🛒 Agregar promo al carrito";});}
+  asegurar();relabel();setInterval(function(){asegurar();relabel();},1500);
+  document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("button,a,[data-promo]");if(!b)return;
+    var card=b.closest&&b.closest(".promo-card");
+    var txt=(b.getAttribute("data-promo")||"")+" "+b.textContent+" "+(card?card.textContent:"");
+    var id=promoId(txt);
+    if(!id||(!b.hasAttribute("data-promo")&&!card&&norm(b.textContent).indexOf("promo")===-1))return;
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    asegurar();
+    if(typeof cart!=="undefined")cart[id]=(cart[id]||0)+1;
+    aplicarQR();
+    if(typeof renderCartLines==="function")renderCartLines();
+    if(typeof updateTotals==="function")updateTotals();
+    if(typeof openCart==="function")openCart();
+    var err=document.getElementById("cartErr");
+    if(err)err.textContent="✅ Promo agregada al carrito. Al confirmar entra a comandera y caja (POS); no va directo a WhatsApp.";
+  },true);
+})();
+</script>
 </body></html>
+
