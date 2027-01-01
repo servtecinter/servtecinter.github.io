@@ -39,7 +39,7 @@ details{background:#1d1d1d;border:2px solid #f5c518;border-radius:16px;padding:1
 <div class="card"><b id="quien"></b> <span class="badge extra">EXTRA · precio por definir</span>
 <button id="salir" class="sec" style="float:right">Salir</button>
 <div id="switches" class="grid" style="margin-top:14px"></div>
-<p class="small">Solo el dueño prende/apaga. Apagado no toca pedidos, comandera ni POS.</p>
+<p id="switchNote" class="small">Solo el dueño prende/apaga. Apagado no toca pedidos, comandera ni POS.</p>
 <button id="guardarSwitches" class="green">Guardar interruptores</button> <span id="switchMsg"></span></div>
 
 <nav class="tabs">
@@ -50,7 +50,7 @@ details{background:#1d1d1d;border:2px solid #f5c518;border-radius:16px;padding:1
 </nav>
 <div id="contenido"></div>
 </section>
-<footer class="small" style="text-align:center;padding:20px">Panel Módulos EXTRA v1 · TorreSZStore · https://lnk.bio/torreSZStore</footer>
+<footer class="small" style="text-align:center;padding:20px">Panel Módulos EXTRA v1.2 · TorreSZStore · https://lnk.bio/torreSZStore</footer>
 </main>
 <script>
 var CONFIG={EXEC:"https://script.google.com/macros/s/AKfycbyC0Nh-7wIa-LubSyjLsSdVisbqgKLWF2EclwJXEthqZc2GA8gTiKkvlSMAVUm2pT8Z/exec"};
@@ -85,12 +85,18 @@ $("entrar").onclick=function(){
  }).catch(function(){$("entrar").disabled=false;$("loginErr").textContent="Sin conexión con el script."});
 };
 function mostrarApp(){$("login").classList.add("hidden");$("app").classList.remove("hidden");
- /* v11.11.1 Mesero/Cocina no ven Recordatorios ni telefono/WhatsApp */
+ /* v11.11.1 Mesero/Cocina no ven Recordatorios ni telefono/WhatsApp; v1.2 Mesero/Cocina tampoco ven interruptores */
  document.querySelectorAll("[data-tab=recordatorios]").forEach(function(b){b.style.display=puede(["dueno","encargado"])?"":"none"}); if(TAB==="recordatorios"&&!puede(["dueno","encargado"]))TAB="resenas";
  $("quien").textContent=SESION.nombre+" · "+SESION.rol+(DEMO?" · DEMO SIMULADA":"");
  pintarSwitches();cargar(TAB)}
 $("salir").onclick=function(){location.reload()};
 function pintarSwitches(){
+ var verInterruptores=puede(["dueno","encargado"]);
+ $("switches").style.display=verInterruptores?"":"none";
+ $("switchNote").style.display=verInterruptores?"":"none";
+ $("guardarSwitches").style.display=verInterruptores?"":"none";
+ $("switchMsg").style.display=verInterruptores?"":"none";
+ if(!verInterruptores){$("switches").innerHTML="";return}
  var nombres={pantalla_manana:"☀️ Pantalla mañana",margen_costos:"💰 Margen/Costos",borradores_resenas:"⭐ Borradores reseñas",recordatorios:"🔔 Recordatorios"};
  $("switches").innerHTML=Object.keys(nombres).map(function(k){
   return '<label class="switch"><span>'+nombres[k]+'<br><span class="badge extra">EXTRA</span></span><input type="checkbox" id="sw-'+k+'" '+(MOD[k]?"checked":"")+(puede(["dueno"])?"":" disabled")+'></label>'}).join("");
