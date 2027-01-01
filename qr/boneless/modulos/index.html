@@ -85,6 +85,8 @@ $("entrar").onclick=function(){
  }).catch(function(){$("entrar").disabled=false;$("loginErr").textContent="Sin conexión con el script."});
 };
 function mostrarApp(){$("login").classList.add("hidden");$("app").classList.remove("hidden");
+ /* v11.11.1 Mesero/Cocina no ven Recordatorios ni telefono/WhatsApp */
+ document.querySelectorAll("[data-tab=recordatorios]").forEach(function(b){b.style.display=puede(["dueno","encargado"])?"":"none"}); if(TAB==="recordatorios"&&!puede(["dueno","encargado"]))TAB="resenas";
  $("quien").textContent=SESION.nombre+" · "+SESION.rol+(DEMO?" · DEMO SIMULADA":"");
  pintarSwitches();cargar(TAB)}
 $("salir").onclick=function(){location.reload()};
@@ -104,6 +106,7 @@ document.querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function()
 function apagado(nombre){return '<div class="card"><h2>'+esc(nombre)+' apagado</h2><p>Es EXTRA opcional. El dueño lo prende arriba cuando quiera; apagado no afecta pedidos/POS.</p></div>'}
 function cargar(tab){
  TAB=tab;
+ if(tab==="recordatorios"&&!puede(["dueno","encargado"])){$("contenido").innerHTML='<div class="card"><h2>🔔 Recordatorios</h2><p>Solo Dueño y Encargado. Mesero y Cocina no ven teléfonos ni WhatsApp.</p></div>';return}
  if(!MOD[tab==="manana"?"pantalla_manana":tab==="margen"?"margen_costos":tab==="resenas"?"borradores_resenas":"recordatorios"]){
   $("contenido").innerHTML=apagado(tab);return}
  if(DEMO){DATOS[tab]=JSON.parse(JSON.stringify(DEMO_DATOS[tab]));pintar();return}
